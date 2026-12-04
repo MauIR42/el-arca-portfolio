@@ -1,11 +1,11 @@
 'use client';
 
 import clsx from "clsx";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
-import { useDebouncedCallback } from "use-debounce";
+import { ReadonlyURLSearchParams, usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useState } from "react";
 import DualRangeSlider from "../ui/DualRangeSlider";
 import { FilterConfig, ListFilterConfig, RangeFilterConfig } from "@/app/types/filter";
+import TagList from "./pill";
 
 
 function useFilterParam(filterName: string) {
@@ -28,6 +28,28 @@ function useFilterParam(filterName: string) {
   return { values, setValues };
 }
 
+
+export function getActivePills(
+  filters: FilterConfig[],
+  searchParams: ReadonlyURLSearchParams
+): ActivePill[] {
+  return filters.flatMap((filter) => {
+    const selectedValues = searchParams.getAll(filter.key);
+    return selectedValues.map((val) => {
+      const displayValue =
+        filter.type === "list"
+          ? filter.options.find((opt) => opt.key === val)?.label ?? val
+          : val;
+
+      return {
+        filterKey: filter.key,
+        value: val,
+        label: `${filter.label}: ${displayValue}`,
+      };
+    });
+  });
+}
+
 export function FilterList({filter}: {filter: ListFilterConfig}) {
     const { values, setValues } = useFilterParam(filter.key.toString());
     const options = Array.isArray(filter.options) ? filter.options : [];
@@ -39,7 +61,7 @@ export function FilterList({filter}: {filter: ListFilterConfig}) {
                 setValues([...values, value]);
             }
         } else 
-            setValues([value]);
+            setValues(values.length && values[0] == value ? [] : [value]);
     }
     return (<div className="flex flex-col gap-2">
         {
@@ -71,7 +93,6 @@ export function FilterRange({ filter }: { filter: RangeFilterConfig }) {
   const max = filter.max ?? 1000;
   
   const { values, setValues } = useFilterParam(filter.key.toString());
-  const { values:valuesRange, setValues:setValuesRange } = useFilterParam(filter.label.toString()+'range');
     const urlValue = values[0];
     let ranges = urlValue?.split("-") ?? [min,max];
     let start = Number(ranges[0]);
@@ -135,15 +156,58 @@ export function FilterInput({filter}: {filter: FilterConfig;}) {
 }
 
 export default function Filter({ className, filters }: { className?: string, filters: FilterConfig[] }) {
+    const pathname = usePathname();
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const activeCount = getActivePills(filters,searchParams).length;
+    function deleteFilters(){
+        const params = new URLSearchParams();
+        params.set("page","1")
+        router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+    }
+
     return (<div className={` ${className || ''}`}> 
                 <div className="rounded-3xl p-6 shadow-lg sticky top-20 space-y-6  gap-4 p-6 bg-white  shadow-md">
                     <div className="flex justify-between">
                         <h3 className="text-xl font-bold text-gray-800">Filters</h3>
-                        <button className="text-primary text-xs my-auto cursor-pointer" type="button"> Borrar filtros</button>
+                        <button className="text-primary text-xs my-auto cursor-pointer" type="button" onClick={deleteFilters}> Borrar filtros {activeCount > 0 && `(${activeCount})`}</button>
                     </div>
                     {filters.map((filter) => {
                         return (<FilterInput filter={filter} key={filter.key}></FilterInput>)
                     })}
                 </div>
             </div>)
+}
+
+
+type ActivePill = {
+  filterKey: string;
+  value: string;
+  label: string;
+};
+
+export function FilterPills({filters, className}: {filters: FilterConfig[], className: string}){
+    const searchParams = useSearchParams();
+    const pathname = usePathname();
+    const router = useRouter();
+    const activePills : ActivePill[] = getActivePills(filters,searchParams);
+    if (activePills.length === 0) return <div className={className}></div>;
+    function removeFilter(pill: ActivePill) {
+        const params = new URLSearchParams(searchParams.toString());
+        const remaining = params.getAll(pill.filterKey).filter((v) => v !== pill.value);
+        params.delete(pill.filterKey);
+        remaining.forEach((v) => params.append(pill.filterKey, v));
+        params.set("page", "1");
+        router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+    }
+    return (
+        <>
+            <p className="shrink-0">Filtros activos:</p>
+            <TagList items={activePills} getKey={(filter)=> `${filter.filterKey}_${filter.value}`} 
+            getLabel={(filter)=>filter.label} variant="primary" onRemove={removeFilter}
+            className={`${className}`} wrap={false}>
+
+            </TagList>
+        </>)
+
 }

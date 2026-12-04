@@ -37,6 +37,9 @@ export default function Home() {
                             <ContactElement icon="location" text="Av. Chapultepec 19, Lomas de las Torres, 52918 Cdad. López Mateos, Méx."  title="Ubicación"></ContactElement>
                         </div>
                     </div>
+                    <div className="rounded-4xl bg-white px-12 py-8 ">
+                        
+                    </div>
                 </div>
                 <div className="bg-white rounded-3xl p-8 shadow-lg">
                     <h3 className="text-2xl text-gray-900 font-bold mb-4">Envíanos un mensaje</h3>

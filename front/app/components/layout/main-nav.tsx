@@ -4,6 +4,8 @@ import { TbUser } from "react-icons/tb";
 import { PiSignIn } from "react-icons/pi";
 import { RiUserAddLine } from "react-icons/ri";
 import { FloatingMenu } from '../ui/floatingMenu';
+import { useOrderDraft } from '@/app/context/order-context';
+import { OrderBadgeCount } from './order-count-badge';
 
 
 // export function FloatingMenu({ children, className }: { children: React.ReactNode, className?:string}){
@@ -21,7 +23,8 @@ export default  function MainNav() {
                 <nav className="flex  gap-4 items-center space-x-4 lg:space-x-6 text-gray-700 list-none justify-end m-0 me-4 pe-2 border-r-2  border-gray-100">
                     <li className="m-0 hover:text-primaryhover"><Link href="/">Inicio</Link></li>
                     <li className="m-0 hover:text-primaryhover"><Link href="/gallery">Galería</Link></li>
-                    <li className="m-0 hover:text-primaryhover"><Link href="/contact">Contacto</Link></li>
+
+                    <li className="m-0 hover:text-primaryhover"><Link href="/contact">Contacto <OrderBadgeCount></OrderBadgeCount></Link></li>
                 </nav> 
                 <SocialMedias ></SocialMedias>
                 <FloatingMenu
@@ -52,5 +55,6 @@ export default  function MainNav() {
         </div>)
 
     }
+
 
 

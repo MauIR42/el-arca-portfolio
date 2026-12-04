@@ -26,9 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable}  h-full antialiased`}
     >
       <body className="min-h-dvh flex flex-col bg-gradient-to-br from-[#FFE5EC] to-[#E5F4FF]">
-        {/* <MainNav /> */}
         {children}
-        {/* <Footer /> */}
       </body>
     </html>
   );

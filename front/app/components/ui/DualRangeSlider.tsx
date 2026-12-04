@@ -15,8 +15,6 @@ interface DualRangeSliderProps {
 }
 
 export default function DualRangeSlider({ min, max, step = 1, onChange, start=0, end=0 }: DualRangeSliderProps) {
-  console.log("entra")
-  console.log(start,end)
   const [minVal, setMinVal] = useState( start);
   const [maxVal, setMaxVal] = useState( end);
 

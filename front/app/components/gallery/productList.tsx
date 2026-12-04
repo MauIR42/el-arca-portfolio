@@ -5,15 +5,16 @@ import useEmblaCarousel from 'embla-carousel-react'
 import Image from "next/image";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa";
 import clsx from "clsx";
-import type { Product } from "../../types/product";
+import type { Product, Tag } from "../../types/product";
 import { FaHeart } from "react-icons/fa";
 import { FaRegHeart } from "react-icons/fa";
+import TagList from "./pill";
+import { useOrderDraft } from "@/app/context/order-context";
 
 
 function ProductCarousel({images, name}: {images: Product["images"], name:string}) {
     const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false });
     const [selectedIndex, setSelectedIndex] = useState(0);
-    console.log(images);
     useEffect(() => {
       if (!emblaApi) return;
 
@@ -72,15 +73,13 @@ function ProductCarousel({images, name}: {images: Product["images"], name:string
 }
 
 export function ProductCard({product} : { product: Product }){
-  const [selected, setSelected] = useState(false);
-  const maxPills = 4;
-  const visiblePills = product.tags.slice(0,maxPills);
-  const extraTags = product.tags.length - maxPills;
+  const { isSelected, toggleProduct } = useOrderDraft();
+  let selected = isSelected(product.id);
   return (<div  className="bg-white rounded-2xl shadow-md w-full">
       <div className="relative">
         <ProductCarousel images={product.images} name={`${product.name}-${product.id} ` } />
         <button className={clsx("absolute top-3 right-3 w-9 h-9 rounded-full cursor-pointer transition-colors duration-200 ease-in-out", {"bg-primary": selected, "bg-white/90": !selected})} 
-                onClick={() => setSelected(selected => !selected)}>{(selected) ? <FaHeart className="mx-auto text-white"></FaHeart> : <FaRegHeart className="mx-auto"></FaRegHeart>}</button>
+                onClick={() => toggleProduct(product)}>{(selected) ? <FaHeart className="mx-auto text-white"></FaHeart> : <FaRegHeart className="mx-auto"></FaRegHeart>}</button>
       </div>
       
       <div className="px-5 py-2">
@@ -93,24 +92,19 @@ export function ProductCard({product} : { product: Product }){
           <p className="text-gray-600 text-sm leading-relaxed">{product.description} </p>
       </div>
       <div className="flex mx-5 my-4">
-        {visiblePills.map((tag)=> {
-          return <span className="px-3 py-1 bg-[#FFF8E7] text-gray-700 text-xs rounded-full">{tag.name}</span>
-        })}
-        {extraTags > 0 && <span className="px-3 py-1 bg-[#FFF8E7] text-gray-700 text-xs rounded-full">+ {extraTags}</span>}
+        <TagList<Tag> items={product.tags} getKey={(tag)=>tag.id} getLabel={(tag)=>tag.name} maxVisible={4}></TagList>
       </div>  
   </div>)
 
 }
 
-export default function ProductList({products}: { products: Product[] }) {
-    const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false })
-
-  const goToPrev = () => emblaApi?.scrollPrev()
-  const goToNext = () => emblaApi?.scrollNext()
-  let totalPages = 2;
+export default  function ProductList( {products}: {products : Product[]}) {
+    // const products: Product[] =  productsPromie;
+    let totalPages = 2;
     
     return (<div>
-            <div className="flex flex-col gap-4 mt-5 align-center justify-center">
+            {
+              (products.length) ? <div className="flex flex-col gap-4 mt-5 align-center justify-center">
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4 w-full">
                     {products.map((product) => {
                         return <ProductCard key={product.id} product={product}></ProductCard>
@@ -119,9 +113,11 @@ export default function ProductList({products}: { products: Product[] }) {
                 <Suspense fallback={<div>Cargando búsqueda...</div>}>
                     <Pagination totalPages={totalPages}></Pagination>
                 </Suspense>
-            </div>
+            </div> : <p>no hay productos</p>
+            }
+            
         </div>)
 }
 
 
-// excport default function 
+// export default function 

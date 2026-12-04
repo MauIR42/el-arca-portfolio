@@ -1,7 +1,7 @@
 
 
 import { Suspense } from "react";
-import Filter from "../../components/gallery/filter";
+import Filter, { FilterPills } from "../../components/gallery/filter";
 import Search from "../../components/gallery/search-bar";
 import ProductList from "../../components/gallery/productList";
 import type { Product } from "../../types/product";
@@ -11,22 +11,21 @@ import { productsPromie } from "@/app/mocks/products";
 
 
 
-
-// export type products = any;
-
-
-export default async function Home(props: {
+type Props = {
   searchParams?: Promise<{
     query?: string;
     page?: string;
   }>;
-}) {
-    let activeFilters: any = [];
-    const searchParams = await props.searchParams;
-    console.log(searchParams);
-    let products: Product[] = await productsPromie;
-    let filters: FilterConfig[] = await filterPromise;
-    let filteredProducts: Product[] = products;
+}
+
+
+export default function Home(props: Props) {
+    // let activeFilters: any = [];
+    // const searchParams = await props.searchParams;
+    // console.log(searchParams);
+    let products: Promise<Product[]> = productsPromie;
+    let filters: Promise<FilterConfig[]> =  filterPromise;
+    // let filteredProducts: Product[] = products;
     return (<div className=" min-h-screen bg-gradient-to-br from-[#FFF5F7] via-[#FFF8E7] to-[#F0F4FF] text-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <div className="text-center">
@@ -43,31 +42,45 @@ export default async function Home(props: {
             
             <div className="lg:grid lg:grid-cols-4 lg:gap-8 gap-2 mt-5">
                 <Suspense fallback={<div>Cargando filtros...</div>}>
-                    <Filter className="lg:col-span-1 mb-8 lg:mb-0 hidden lg:block" filters= {filters}></Filter>
+                    <FilterSection promise={filters}></FilterSection>
                 </Suspense>
                 
-                <div className="lg:col-span-3">
-                    <div className="flex flex-col gap-2">
-                        <p>Filtros activos:</p>
+                <div className="lg:col-span-3  min-w-0">
+                    <div className="flex flex-col gap-2">                        
                         <div>
-                            {activeFilters.map((filter: any) => {
-                                return (<div key={filter.id}>
-                                    <p>{filter.name}</p>
-                                </div>)
-                            })}
+                            <Suspense fallback={<div>Cargando productos...</div>}>
+                                <ActiveFilterSection promise={filters}></ActiveFilterSection>
+                            </Suspense>
                         </div>
                     </div>
                     
                     <div>
-                        {filteredProducts.length > 0 ? (
-                            <ProductList products={filteredProducts}></ProductList>
-                        ) : (
-                            <p>No se encontraron productos.</p>
-                        )}
+                        <Suspense fallback={<div>Cargando productos...</div>}>
+                            <ProductSection promise={products} ></ProductSection>
+                        </Suspense>
                     </div>
                 </div>
 
             </div>
         </div>
+    </div>)
+}
+
+export async function FilterSection({promise}: {promise: Promise<FilterConfig[]>}){
+    let filters: FilterConfig[] = await promise;
+    return <Filter className="lg:col-span-1 mb-8 lg:mb-0 hidden lg:block" filters= {filters}></Filter>
+} 
+
+export async function ProductSection({promise}: {promise: Promise<Product[]>}){
+    let products: Product[] = await promise;
+    return <ProductList products={products}></ProductList>
+} 
+
+export async function ActiveFilterSection({promise}: {promise: Promise<FilterConfig[]>}){
+    let filters = await promise;
+
+    return (<div className="flex min-w-0 items-center gap-2 ">
+        <FilterPills filters={filters} 
+        className="min-w-0 flex-1 overflow-x-auto min-h-10 items-center"></FilterPills>
     </div>)
 }
