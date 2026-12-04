@@ -122,3 +122,6 @@ export default function ProductList({products}: { products: Product[] }) {
             </div>
         </div>)
 }
+
+
+excport default function 

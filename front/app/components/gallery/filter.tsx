@@ -5,29 +5,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useDebouncedCallback } from "use-debounce";
 import DualRangeSlider from "../ui/DualRangeSlider";
+import { FilterConfig, ListFilterConfig, RangeFilterConfig } from "@/app/types/filter";
 
-export type FilterD =  {
-    id: number;
-    name: string;
-    type: "list" | "range" | "boolean";
-    values?: string[] | number[]; //options available for list filters
-    min?: number;
-    max?: number;
-    options?: string[];
-    multiple?: boolean; //for multiple list
-    style?: "select" | "list" | "capsules";
-} 
-
-
-
-
-export type FilterSelected = {
-    name: string;
-    value: string;
-    id: number;
-}
-
-export type SelectedFilters = Record<number, string[]>; // filter ID -> selected values
 
 function useFilterParam(filterName: string) {
   const searchParams = useSearchParams();
@@ -49,9 +28,8 @@ function useFilterParam(filterName: string) {
   return { values, setValues };
 }
 
-export function FilterList({filter}: {filter: FilterD}) {
-    // const [selected, setSelected] = useState<string[]>([]);
-    const { values, setValues } = useFilterParam(filter.name.toString());
+export function FilterList({filter}: {filter: ListFilterConfig}) {
+    const { values, setValues } = useFilterParam(filter.key.toString());
     const options = Array.isArray(filter.options) ? filter.options : [];
     const handleSelect = (value: string) => {
         if (filter.multiple) {
@@ -66,54 +44,34 @@ export function FilterList({filter}: {filter: FilterD}) {
     return (<div className="flex flex-col gap-2">
         {
             options.map((value) => {
-                return (<div key={value.toString()} className="flex items-center gap-2 text-sm">
+                return filter.style == 'list' ?(<div key={value.key} className="flex items-center gap-2 text-sm">
                     {
                     <button 
-                        className={clsx("w-full rounded-lg bg-gray-100 py-1 px-4 text-left", values?.includes(value) && "bg-primary text-white")}
-                        onClick={() => handleSelect(value)}>
-                        {value}
+                        className={clsx("w-full rounded-lg bg-gray-100 py-1 px-4 text-left", values?.includes(value.key) && "bg-primary text-white")}
+                        onClick={() => handleSelect(value.key)}>
+                        {value.label}
                     </button>
                     }
-                </div>)
+                </div>) :
+                (<div key={value.key} className="flex items-center gap-2 text-sm">
+                        <button className={clsx("rounded-full bg-gray-100 py-1 px-4 text-left", values?.includes(value.key) && "bg-primary text-white")} onClick={() => handleSelect(value.key)}>
+                            {value.label}
+                        </button>
+                    </div>)
             })
         }
             </div>)
 }
 
-export function FilterCapsules({filter}: {filter: FilterD}) {
-    let options: string[] = Array.isArray(filter.options) ? filter.options : [];
 
-    const { values, setValues } = useFilterParam(filter.name.toString());
-    const handleSelect = (value: string) => {
-        if (filter.multiple) {
-            if (values.includes(value)) {
-                setValues(values.filter((v) => v !== value));
-            } else {
-                setValues([...values, value]);
-            }
-        } else 
-            setValues([value]);
-    }
-    return (<div className="flex flex-wrap gap-2">
-            {
-                options.map((value) => {
-                    return (<div key={value.toString()} className="flex items-center gap-2 text-sm">
-                        <button className={clsx("rounded-full bg-gray-100 py-1 px-4 text-left", values?.includes(value) && "bg-primary text-white")} onClick={() => handleSelect(value)}>
-                            {value}
-                        </button>
-                    </div>)
-                })
-            }
-            </div>)
-}
 
-export function FilterRange({ filter }: { filter: FilterD }) {
+export function FilterRange({ filter }: { filter: RangeFilterConfig }) {
 
   const min = filter.min ?? 0;
   const max = filter.max ?? 1000;
   
-  const { values, setValues } = useFilterParam(filter.name.toString());
-  const { values:valuesRange, setValues:setValuesRange } = useFilterParam(filter.name.toString()+'range');
+  const { values, setValues } = useFilterParam(filter.key.toString());
+  const { values:valuesRange, setValues:setValuesRange } = useFilterParam(filter.label.toString()+'range');
     const urlValue = values[0];
     let ranges = urlValue?.split("-") ?? [min,max];
     let start = Number(ranges[0]);
@@ -124,7 +82,6 @@ export function FilterRange({ filter }: { filter: FilterD }) {
 
   function commit(min:number, max:number) {
     setValues([`${min.toString()}-${max.toString()}`]);
-    // setValues([min]);
   }
 
   function handleRange(newStart: number, newEnd:number){
@@ -158,11 +115,11 @@ export function FilterRange({ filter }: { filter: FilterD }) {
   );
 }
 
-export function FilterInput({filter}: {filter: FilterD;}) {
+export function FilterInput({filter}: {filter: FilterConfig;}) {
     let inputElement;
     switch(filter.type) {
         case "list":
-            inputElement = filter.style !== "list" ? <FilterCapsules filter={filter}/> : <FilterList filter={filter}/>;
+            inputElement = <FilterList filter={filter}/>;
             break;
         case 'range':
             inputElement = <FilterRange filter={filter}/>;
@@ -172,24 +129,12 @@ export function FilterInput({filter}: {filter: FilterD;}) {
             break;
     }
     return (<div className="flex flex-col gap-2">
-                <label htmlFor={`filter-${filter.id}`} className="text-xs font-bold text-gray-700">{filter.name}</label>    
+                <label htmlFor={`filter-${filter.key}`} className="text-xs font-bold text-gray-700">{filter.label}</label>    
                 {inputElement}
             </div>)
 }
 
-export default function Filter({ className }: { className?: string; }) {
-    const searchParams = useSearchParams();
-    let filters: FilterD[] = [
-        {id: 1, name: "Categoría", type:"list", options: ["Muebles", "Decoración", "Accesorios"], style: "list", values: []},
-        {id: 2, name: "Precio base", type:"range", min: 0, max: 1000, values: [500]},
-        {id: 3, name: "Ocasión", type:"list", options: ["Navidad", "Año Nuevo", "Cumpleaños"], values: [], multiple: true},
-    ];
-    filters.forEach((filter) => {
-        const paramValue = searchParams.getAll(filter.name.toLowerCase()) ?? [];
-        filter.values = paramValue;
-    })
-    
-
+export default function Filter({ className, filters }: { className?: string, filters: FilterConfig[] }) {
     return (<div className={` ${className || ''}`}> 
                 <div className="rounded-3xl p-6 shadow-lg sticky top-20 space-y-6  gap-4 p-6 bg-white  shadow-md">
                     <div className="flex justify-between">
@@ -197,7 +142,7 @@ export default function Filter({ className }: { className?: string; }) {
                         <button className="text-primary text-xs my-auto cursor-pointer" type="button"> Borrar filtros</button>
                     </div>
                     {filters.map((filter) => {
-                        return (<FilterInput filter={filter} key={filter.id}></FilterInput>)
+                        return (<FilterInput filter={filter} key={filter.key}></FilterInput>)
                     })}
                 </div>
             </div>)

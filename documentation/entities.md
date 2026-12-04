@@ -54,7 +54,7 @@
     - seller_id: foreignkey(user)
     - can_share: bool
     - delivery_date: timestamp
-    - current_quote: foreignKey(quote)
+    - current_quote_id: foreignKey(quote)
 
 - quote:
     - id: int
@@ -64,6 +64,7 @@
     - version: int
     - notes: varchar
     - minimum_payment: int
+    - active : bool
 
 - order_status (catalog)
     values:
@@ -157,8 +158,8 @@
     - material_id: foreignkey(material)
     - active: bool
 
-- order_item_reference
+- quote_item_reference
     - id: int
     - storage_key: varchar(255) (for S3)
-    - order_item_id: foreignKey(order_item)
+    - quote_item_id: foreignKey(quote_item)
     - note: varchar(255)

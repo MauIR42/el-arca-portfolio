@@ -79,7 +79,7 @@ function PaginationNumber({
     'flex h-10 w-10 items-center justify-center text-sm border gap-1 rounded-full',
     {
       'z-10 bg-primary border-primary text-white': isActive,
-      'hover:bg-primary hover:border-primary': !isActive && position !== 'middle',
+      'hover:bg-primary hover:border-primary hover:text-white': !isActive && position !== 'middle',
       'text-gray-300': position === 'middle',
     },
   );
