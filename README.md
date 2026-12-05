@@ -38,25 +38,25 @@ The strongest points of the site will be:
 
 
 ### Entities
-- User: Refers to the user that can use the platform.
+- users: Refers to the user that can use the platform.
     - id
-    - Email: varchar
-    - Password: varchar
-    - Name: varchar
-    - Phone: varchar
+    - email: varchar
+    - password: varchar
+    - name: varchar
+    - phone: varchar
     - created_at: timestamp
     - updated_at: timestamp
 
-- restorePasswordToken
+- password_reset_tokens
     - token: varchar
     - user_id: int
     - expires_at: timestamp
     - created_at: timestamp
 
 
-- User_role
-    - user_id: foreignkey(number)
-    - role_id: foreignkey(number)
+- user_roles
+    - user_id: foreign key (users.id)
+    - role_id: foreign key (roles.id)
 
 - roles (catalog)
     values:
@@ -77,25 +77,27 @@ The strongest points of the site will be:
         - generate order: for clients after adding products
         - manage orders: for sellers
 
-- roles_permissions:
-    - role_id: foreignkey(role)
-    - permissions_id foreignkey(permissions)
+- role_permissions
+    - role_id: foreign key (roles.id)
+    - permission_id: foreign key (permissions.id)
 
-- order
-    - id : number
-    - status : foreignkey( order status )
+- orders
+    - id: number
+    - name: varchar
+    - cover_media_id: nullable foreign key (media.id)
+    - status_id: foreign key (order_statuses.id)
     - total_paid: int
-    - final price: int
-    - client_id: foreignkey(user)
-    - review: varchar
-    - seller_id: foreignkey(user)
+    - final_price: int
+    - client_id: foreign key (users.id)
+    - seller_id: foreign key (users.id)
     - estimated_delivery_date: timestamp
     - delivery_date: timestamp
     - notes: varchar
     - minimum_payment: int
     - can_share: bool
+    - cancellation_reason: nullable text
 
-- order status (catalog)
+- order_statuses (catalog)
     values:
         id: int
         name: varchar
@@ -110,7 +112,7 @@ The strongest points of the site will be:
     - done
     - reviewed
 
-- Payment status (catalog)
+- payment_statuses (catalog)
     values:
         id: int
         name: varchar
@@ -119,26 +121,55 @@ The strongest points of the site will be:
         - rejected
         - pending to approve
 
-- Payments
+- payments
     - id: int
-    - order_id: foreignkey(order)
+    - order_id: foreign key (orders.id)
     - amount: int
-    - proof (image save in S3?): varchar
-    - status: foreignkey(payment_status)
+    - proof_media_id: nullable foreign key (media.id)
+    - status_id: foreign key (payment_statuses.id)
 
-- product
+- products
+    - id: int primary key
+    - category_id: required foreign key (categories.id)
     - name: varchar
     - dimensions: json
-    - minimum quantity: int
+    - minimum_quantity: int
     - description: varchar
     - base_price: int
     - active: bool
 
-- product_material
-    - material_id: foreignkey(material)
-    - product_id: foreignkey(product)
+- categories
+    - id: int primary key
+    - name: varchar
+    - slug: unique varchar
+    - created_at: timestamp
+    - updated_at: timestamp
 
-- material (catalog)
+- media
+    - id: int primary key
+    - bucket: varchar
+    - object_key: varchar
+    - content_type: varchar
+    - size_bytes: bigint
+    - original_filename: varchar
+    - width: nullable int in pixels
+    - height: nullable int in pixels
+    - created_at: timestamp
+    - unique (bucket, object_key)
+
+- product_images
+    - id: int primary key
+    - product_id: foreign key (products.id)
+    - media_id: foreign key (media.id)
+    - sort_order: int
+    - alt_text: nullable varchar
+    - unique (product_id, sort_order)
+
+- product_materials
+    - material_id: foreign key (materials.id)
+    - product_id: foreign key (products.id)
+
+- materials (catalog)
     - values:
         - id: int
         - name: varchar
@@ -147,25 +178,78 @@ The strongest points of the site will be:
         - pino
         - etc
 
-- product tags
-    - tag_id: foreignkey(product)
-    - product_id: foreignkey(product)
+- product_tags
+    - tag_id: foreign key (tags.id)
+    - product_id: foreign key (products.id)
+    - primary key (product_id, tag_id)
 
 - tags
+    - id: int primary key
     - name: varchar
+    - slug: unique varchar
     - active: boolean
-    - created at: timestamp
-    - updated at: timestamp
+    - created_at: timestamp
+    - updated_at: timestamp
 
-- order_item
-    - order_id: foreignKey(order)
-    - product_id: foreignKey(product)
+- order_items
+    - order_id: foreign key (orders.id)
+    - product_id: foreign key (products.id)
     - id (maybe we can have multiple products but with different descriptions, colors or texts): int
     - description: varchar
-    - image_reference (image in S3): varchar
     - customizations (search for an front end engine to design easily some products): color, size, pattern, etc.: JSON
     - unit_final_price: int
     - quantity: int
+
+- order_item_attachments
+    - order_item_id: foreign key (order_items.id)
+    - media_id: foreign key (media.id)
+    - uploaded_by_user_id: foreign key (users.id)
+    - created_at: timestamp
+    - primary key (order_item_id, media_id)
+
+- order_messages
+    - id: int primary key
+    - order_id: foreign key (orders.id)
+    - sender_id: foreign key (users.id)
+    - body: text
+    - created_at: timestamp
+
+- reviews
+    - id: int primary key
+    - order_id: unique foreign key (orders.id)
+    - body: text
+    - created_at: timestamp
+    - updated_at: timestamp
+
+- review_media
+    - review_id: foreign key (reviews.id)
+    - media_id: foreign key (media.id)
+    - primary key (review_id, media_id)
+
+- quotes
+    - id: int primary key
+    - order_id: foreign key (orders.id)
+    - seller_id: foreign key (users.id)
+    - version: int
+    - total_price: int
+    - minimum_payment: int
+    - notes: nullable text
+    - estimated_delivery_date: nullable timestamp
+    - pdf_media_id: nullable foreign key (media.id)
+    - created_at: timestamp
+    - accepted_at: nullable timestamp
+    - unique (order_id, version)
+
+- quote_items
+    - id: int primary key
+    - quote_id: foreign key (quotes.id)
+    - product_name: varchar copied from the product at quote time
+    - description: text
+    - customizations: json
+    - quantity: int
+    - unit_price: int
+
+Quote items capture the details sent to the customer so later order edits do not change earlier quotes.
     
 ### Processes
 
@@ -298,7 +382,118 @@ Pending of design.
 ### User
 
 
+## Contract
 
+This section explains what are we going to ask from the backend and expected response: 
+
+### Products
+
+```
+url: v1/products?page={page}&category={category}&price={price}&tag={tag}&tag={tag}&query={query}
+
+response: {
+    items: [
+        id: number
+        name: string
+        dimensions: { // the measures are in cm
+            width: number
+            height: number
+            depth?: number
+        }
+        minimumQuantity: number
+        description: string
+        basePrice: number
+        active: boolean
+        tags: [{
+            id: number;
+            name: string;
+            slug?: string;
+            active?: boolean;
+            createdAt?: Timestamp;
+            updatedAt?: Timestamp;
+        }],
+        images: [{
+            url: string
+            name: string
+            width?: number
+            height?: number
+        }],
+        category : {
+            name: string,
+            id: number
+        }
+    ],
+    totalPages: number,
+    page: number
+    
+
+}
+
+Example: 
+
+{
+    items: [
+        id: 1,
+        name: "closet",
+        dimensions: {
+            width: 10,
+            height: 10,
+            depth?: 10,
+        },
+        minimumQuantity: 1,
+        description: "closet para ropa",
+        basePrice: 2500,
+        active: true,
+        category : {
+            name: "muebles",
+            id: 1
+        },
+        tags: [
+            {
+                id: 1,
+                name: "estante",
+                slug?: "estante",
+                active?: true,
+            },
+            {
+                id: 1,
+                name: "para el cuarto",
+                slug?: "for-room",
+                active?: true,
+            }
+        ],
+        images: [
+            {
+                "url":"/images/creation1.jpg", "name":"test1",
+                "width": 500,
+                "height": 700
+            },
+            {
+                "url":"/images/creation1.jpg", "name":"test1",
+                "width": 500,
+                "height": 700
+            },
+            {
+                "url":"/images/creation1.jpg", "name":"test1",
+                "width": 500,
+                "height": 700
+            },
+        ]
+    ],
+    totalPages: number,
+    page: number
+
+}
+
+
+
+
+```
+
+
+## TODO future features
+- concurrency change on products values
+- i18n changes
 
 
 

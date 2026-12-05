@@ -17,3 +17,10 @@ export type JsonValue =
         width?: number
         height?: number
     }
+
+export interface BaseCatalog {
+    name: string,
+    id: number,
+    createdAt?: Timestamp,
+    updatedAt?: Timestamp
+}

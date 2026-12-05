@@ -38,7 +38,7 @@ export type OrderItem = {
     productId: Product["id"];
     id: number;
     description: string;
-    imageReference: string;
+    imageReference: Image;
     customizations: { [key: string]: JsonValue };
     unitFinalPrice: number;
     quantity: number;

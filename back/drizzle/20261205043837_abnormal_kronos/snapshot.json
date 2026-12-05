@@ -1,0 +1,213 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "97c10a4f-c960-42a6-aff1-85e0504731ab",
+  "prevIds": [
+    "479a9668-e90e-41db-bcd0-5481e5bada7f"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "category",
+        "created_at"
+      ],
+      "writes": [
+        "s|colprop|public.category.created_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.category",
+        "n|sch|public",
+        "n|col|public.category.created_at"
+      ],
+      "sqlHash": "750153252bad127d"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "category",
+        "updated_at"
+      ],
+      "writes": [
+        "s|colprop|public.category.updated_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.category",
+        "n|sch|public",
+        "n|col|public.category.updated_at"
+      ],
+      "sqlHash": "827f5733919e5782"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "media",
+        "created_at"
+      ],
+      "writes": [
+        "s|colprop|public.media.created_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.media",
+        "n|sch|public",
+        "n|col|public.media.created_at"
+      ],
+      "sqlHash": "e940ca12142caef6"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "media",
+        "updated_at"
+      ],
+      "writes": [
+        "s|colprop|public.media.updated_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.media",
+        "n|sch|public",
+        "n|col|public.media.updated_at"
+      ],
+      "sqlHash": "e53efefcae592d33"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "product_image",
+        "created_at"
+      ],
+      "writes": [
+        "s|colprop|public.product_image.created_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.product_image",
+        "n|sch|public",
+        "n|col|public.product_image.created_at"
+      ],
+      "sqlHash": "1ad98f7d9451cdd9"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "product_image",
+        "updated_at"
+      ],
+      "writes": [
+        "s|colprop|public.product_image.updated_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.product_image",
+        "n|sch|public",
+        "n|col|public.product_image.updated_at"
+      ],
+      "sqlHash": "dab08dfecf93519e"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "tag",
+        "created_at"
+      ],
+      "writes": [
+        "s|colprop|public.tag.created_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.tag",
+        "n|sch|public",
+        "n|col|public.tag.created_at"
+      ],
+      "sqlHash": "0458fc7ef50b8042"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "tag",
+        "updated_at"
+      ],
+      "writes": [
+        "s|colprop|public.tag.updated_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.tag",
+        "n|sch|public",
+        "n|col|public.tag.updated_at"
+      ],
+      "sqlHash": "2afc62422b22955f"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"category\",\"created_at\"]",
+      "set": {
+        "default": "now()"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"category\",\"updated_at\"]",
+      "set": {
+        "default": "now()"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"media\",\"created_at\"]",
+      "set": {
+        "default": "now()"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"media\",\"updated_at\"]",
+      "set": {
+        "default": "now()"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"product_image\",\"created_at\"]",
+      "set": {
+        "default": "now()"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"product_image\",\"updated_at\"]",
+      "set": {
+        "default": "now()"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"tag\",\"created_at\"]",
+      "set": {
+        "default": "now()"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"tag\",\"updated_at\"]",
+      "set": {
+        "default": "now()"
+      }
+    }
+  ]
+}

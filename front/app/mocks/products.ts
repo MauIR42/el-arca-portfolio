@@ -13,7 +13,12 @@ export const products: Product[] =[{
             {"url":"/images/creation1.jpg", "name":"test1"},
             {"url":"/images/creation2.jpg", "name":"test1"},
             {"url":"/images/creation3.jpg", "name":"test1"}
-        ]
+        ],
+        category: {
+            id: 1,
+            name: "Muebles"
+        }
+
     },{
         id: 2,
         dimensions: { width: 20, height: 25, depth: 2 },
@@ -27,7 +32,11 @@ export const products: Product[] =[{
             { url: "/images/creation1.jpg", name: "Product front view" },
             { url: "/images/creation2.jpg", name: "Product side view" },
             { url: "/images/creation3.jpg", name: "Product detail" }
-        ]
+        ],
+        category: {
+            id: 1,
+            name: "Muebles"
+        }
     },{
         id: 3,
         dimensions: { width: 20, height: 25, depth: 2 },
@@ -41,7 +50,11 @@ export const products: Product[] =[{
             { url: "/images/creation1.jpg", name: "Product front view" },
             { url: "/images/creation2.jpg", name: "Product side view" },
             { url: "/images/creation3.jpg", name: "Product detail" }
-        ]
+        ],
+        category: {
+            id: 1,
+            name: "Muebles"
+        }
     },{
         id: 4,
         dimensions: { width: 20, height: 25, depth: 2 },
@@ -55,7 +68,11 @@ export const products: Product[] =[{
             { url: "/images/creation1.jpg", name: "Product front view" },
             { url: "/images/creation2.jpg", name: "Product side view" },
             { url: "/images/creation3.jpg", name: "Product detail" }
-        ]
+        ],
+        category: {
+            id: 1,
+            name: "Muebles"
+        }
     },{
         id: 5,
         dimensions: { width: 20, height: 25, depth: 2 },
@@ -69,7 +86,11 @@ export const products: Product[] =[{
             { url: "/images/creation1.jpg", name: "Product front view" },
             { url: "/images/creation2.jpg", name: "Product side view" },
             { url: "/images/creation3.jpg", name: "Product detail" }
-        ]
+        ],
+        category: {
+            id: 1,
+            name: "Muebles"
+        }
     },{
         id: 6,
         dimensions: { width: 20, height: 25, depth: 2 },
@@ -83,7 +104,11 @@ export const products: Product[] =[{
             { url: "/images/creation1.jpg", name: "Product front view" },
             { url: "/images/creation2.jpg", name: "Product side view" },
             { url: "/images/creation3.jpg", name: "Product detail" }
-        ]
+        ],
+        category: {
+            id: 1,
+            name: "Muebles"
+        }
     },{
         id: 7,
         dimensions: { width: 20, height: 25, depth: 2 },
@@ -97,7 +122,11 @@ export const products: Product[] =[{
             { url: "/images/creation1.jpg", name: "Product front view" },
             { url: "/images/creation2.jpg", name: "Product side view" },
             { url: "/images/creation3.jpg", name: "Product detail" }
-        ]
+        ],
+        category: {
+            id: 1,
+            name: "Muebles"
+        }
     }]
 
     export const productsPromie = Promise.resolve(products)

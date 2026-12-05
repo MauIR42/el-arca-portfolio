@@ -1,0 +1,1 @@
+ALTER TABLE "product_material" RENAME CONSTRAINT "product_material_comp_pk" TO "product_material_pk";

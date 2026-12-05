@@ -1,0 +1,42 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "479a9668-e90e-41db-bcd0-5481e5bada7f",
+  "prevIds": [
+    "a3cd579f-1306-4d7c-ae45-df33bae603f2"
+  ],
+  "footprints": [
+    {
+      "statementType": "rename_constraint",
+      "statementTarget": [
+        "table",
+        "public",
+        "product_material"
+      ],
+      "writes": [
+        "s|pk|public.product_material",
+        "n|pk|public.product_material",
+        "n|con|public.product_material.product_material_comp_pk",
+        "n|rel|public.product_material_comp_pk",
+        "n|con|public.product_material.product_material_pk",
+        "n|rel|public.product_material_pk"
+      ],
+      "reads": [
+        "n|tbl|public.product_material",
+        "n|sch|public",
+        "e|col|public.product_material.product_id",
+        "e|col|public.product_material.material_id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "pks\u0000[\"public\",\"product_material\",\"product_material_comp_pk\"]",
+      "set": {
+        "name": "product_material_pk"
+      }
+    }
+  ]
+}

@@ -1,4 +1,5 @@
-﻿import type { Timestamp, Image } from "./common";
+﻿import type { Timestamp, Image, BaseCatalog } from "./common";
+
 
 export type Tag ={
     id: number;
@@ -19,16 +20,16 @@ export type Product = {
     active: boolean
     tags: Tag[]
     images: Image[]
+    category: Category
 }
+
+export type Category = BaseCatalog
 
 export type Dimension = {
     width: number
     height: number
     depth?: number
 }
-
-
-
 
 export type ProductMaterial = {
     materialId: Material["id"];
