@@ -43,8 +43,8 @@ export const productImageTable = pgTable("product_image", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   sortOrder: integer("sort_order"),
   altText: varchar("alt_text",{ length: 255 }),
-  productId: integer("product_id").notNull().references(()=> categoryTable.id),
-  mediaId: integer("media_id").notNull().references(()=> categoryTable.id),
+  productId: integer("product_id").notNull().references(()=> productTable.id),
+  mediaId: integer("media_id").notNull().references(()=> mediaTable.id),
   createdAt: timestamp("created_at",{precision: 3, withTimezone: true }).defaultNow(), //precision es el numero de fraccionales
   updatedAt: timestamp("updated_at",{precision: 3, withTimezone: true }).defaultNow() //precision es el numero de fraccionales
 }, (table)=>[
@@ -54,7 +54,7 @@ export const productImageTable = pgTable("product_image", {
 export const materialTable = pgTable("material", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   name: varchar({ length: 255 }).notNull(),
-  active: boolean()
+  active: boolean().default(true)
 });
 
 //     - catalog:

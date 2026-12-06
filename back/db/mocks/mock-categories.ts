@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { eq } from 'drizzle-orm';
-import { categoryTable } from './schema.ts';
+import { categoryTable } from '../schema.ts';
 
 
 const db = drizzle(process.env.DATABASE_URL!);

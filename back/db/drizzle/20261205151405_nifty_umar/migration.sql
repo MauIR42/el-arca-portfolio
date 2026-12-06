@@ -1,0 +1,1 @@
+ALTER TABLE "material" ALTER COLUMN "active" SET DEFAULT true;

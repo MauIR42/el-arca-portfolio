@@ -91,18 +91,19 @@ export function FilterRange({ filter }: { filter: RangeFilterConfig }) {
 
   const min = filter.min ?? 0;
   const max = filter.max ?? 1000;
-  
-  const { values, setValues } = useFilterParam(filter.key.toString());
-    const urlValue = values[0];
-    let ranges = urlValue?.split("-") ?? [min,max];
-    let start = Number(ranges[0]);
-    let end = Number(ranges[1]);
+  const { values:minValues, setValues:setMin } = useFilterParam(`${filter.key.toString()}_min`);
+  const { values:maxValues, setValues:setMax } = useFilterParam(`${filter.key.toString()}_min`);
+    // const urlValue = values[0];
+    // let ranges = urlValue?.split("-") ?? [min,max];
+    let start = Number(minValues);
+    let end = Number(maxValues);
     const [minValue, setMinValue] = useState(min);
     const [maxValue, setMaxValue] = useState(max);
 
 
   function commit(min:number, max:number) {
-    setValues([`${min.toString()}-${max.toString()}`]);
+    setMin([min.toString()]);
+    setMax([max.toString()]);
   }
 
   function handleRange(newStart: number, newEnd:number){
@@ -115,7 +116,7 @@ export function FilterRange({ filter }: { filter: RangeFilterConfig }) {
 
     setMinValue(nextMin);
     setMaxValue(nextMax);
-    setValues([`${nextStart}-${nextEnd}`]);
+    // setValues([`${nextStart}-${nextEnd}`]);
 
   }
 

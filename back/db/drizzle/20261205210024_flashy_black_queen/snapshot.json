@@ -1,0 +1,131 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "898b6ac6-f144-4f26-aa98-be4f8246dd8f",
+  "prevIds": [
+    "601953a3-ee55-4b4a-bda6-87b9ec128e33"
+  ],
+  "footprints": [
+    {
+      "statementType": "rename_constraint",
+      "statementTarget": [
+        "table",
+        "public",
+        "product_image"
+      ],
+      "writes": [
+        "s|fk|public.product_image.product_image_product_id_category_id_fkey",
+        "n|fk|public.product_image.product_image_product_id_category_id_fkey",
+        "n|con|public.product_image.product_image_product_id_category_id_fkey",
+        "s|fk|public.product_image.product_image_product_id_product_id_fkey",
+        "n|fk|public.product_image.product_image_product_id_product_id_fkey",
+        "n|con|public.product_image.product_image_product_id_product_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.product_image",
+        "n|sch|public",
+        "e|col|public.product_image.product_id"
+      ]
+    },
+    {
+      "statementType": "rename_constraint",
+      "statementTarget": [
+        "table",
+        "public",
+        "product_image"
+      ],
+      "writes": [
+        "s|fk|public.product_image.product_image_media_id_category_id_fkey",
+        "n|fk|public.product_image.product_image_media_id_category_id_fkey",
+        "n|con|public.product_image.product_image_media_id_category_id_fkey",
+        "s|fk|public.product_image.product_image_media_id_media_id_fkey",
+        "n|fk|public.product_image.product_image_media_id_media_id_fkey",
+        "n|con|public.product_image.product_image_media_id_media_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.product_image",
+        "n|sch|public",
+        "e|col|public.product_image.media_id"
+      ]
+    },
+    {
+      "statementType": "recreate_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "product_image"
+      ],
+      "writes": [
+        "s|fk|public.product_image.product_image_product_id_product_id_fkey",
+        "n|fk|public.product_image.product_image_product_id_product_id_fkey",
+        "e|fk|public.product_image.product_image_product_id_product_id_fkey",
+        "n|con|public.product_image.product_image_product_id_product_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.product_image",
+        "n|sch|public",
+        "n|tbl|public.product",
+        "n|sch|public",
+        "n|col|public.product_image.product_id",
+        "n|col|public.product.id",
+        "e|uniqueness|public.product.id"
+      ],
+      "sqlHash": "d13f3cbc6a55d7ad"
+    },
+    {
+      "statementType": "recreate_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "product_image"
+      ],
+      "writes": [
+        "s|fk|public.product_image.product_image_media_id_media_id_fkey",
+        "n|fk|public.product_image.product_image_media_id_media_id_fkey",
+        "e|fk|public.product_image.product_image_media_id_media_id_fkey",
+        "n|con|public.product_image.product_image_media_id_media_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.product_image",
+        "n|sch|public",
+        "n|tbl|public.media",
+        "n|sch|public",
+        "n|col|public.product_image.media_id",
+        "n|col|public.media.id",
+        "e|uniqueness|public.media.id"
+      ],
+      "sqlHash": "38b5a6f4deca1683"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "fks\u0000[\"public\",\"product_image\",\"product_image_product_id_category_id_fkey\"]",
+      "set": {
+        "name": "product_image_product_id_product_id_fkey"
+      }
+    },
+    {
+      "op": "rename",
+      "key": "fks\u0000[\"public\",\"product_image\",\"product_image_media_id_category_id_fkey\"]",
+      "set": {
+        "name": "product_image_media_id_media_id_fkey"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "fks\u0000[\"public\",\"product_image\",\"product_image_product_id_product_id_fkey\"]",
+      "set": {
+        "tableTo": "product"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "fks\u0000[\"public\",\"product_image\",\"product_image_media_id_media_id_fkey\"]",
+      "set": {
+        "tableTo": "media"
+      }
+    }
+  ]
+}

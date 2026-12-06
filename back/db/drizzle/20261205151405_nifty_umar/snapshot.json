@@ -1,0 +1,38 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "601953a3-ee55-4b4a-bda6-87b9ec128e33",
+  "prevIds": [
+    "97c10a4f-c960-42a6-aff1-85e0504731ab"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "material",
+        "active"
+      ],
+      "writes": [
+        "s|colprop|public.material.active.default"
+      ],
+      "reads": [
+        "n|tbl|public.material",
+        "n|sch|public",
+        "n|col|public.material.active"
+      ],
+      "sqlHash": "eec6fb3ef76d0cdf"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"material\",\"active\"]",
+      "set": {
+        "default": "true"
+      }
+    }
+  ]
+}
