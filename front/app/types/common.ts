@@ -12,15 +12,29 @@ export type JsonValue =
 
 
     export type Image = {
+        id: number
         url: string
         name: string
         width?: number
         height?: number
+        order?:number
     }
 
 export interface BaseCatalog {
     name: string,
     id: number,
+    slug?: string,
     createdAt?: Timestamp,
     updatedAt?: Timestamp
+}
+
+export type PagginationResponse<T> = {
+    items: T[],
+    pagination: {
+        page:number
+        limit: number
+        totalItems: number
+        totalPages: number
+    }
+
 }

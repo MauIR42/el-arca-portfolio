@@ -34,7 +34,31 @@ export function getActivePills(
   searchParams: ReadonlyURLSearchParams
 ): ActivePill[] {
   return filters.flatMap((filter) => {
+    console.log(filter)
+
+    if (filter.type === "range") {
+        const minKey = `${filter.key}_min`;
+        const maxKey = `${filter.key}_max`;
+        const min = searchParams.get(minKey);
+        const max = searchParams.get(maxKey);
+
+        if (min === null && max === null) return [];
+
+        const display =
+            min === null ? `hasta $${max}` :
+            max === null ? `desde $${min}` :
+            `$${min}–$${max}`;
+
+        return [{
+            filterKey: filter.key,
+            value: display,
+            label: `${filter.label}: ${display}`,
+            paramKeys: [minKey, maxKey],
+        }];
+    }
     const selectedValues = searchParams.getAll(filter.key);
+    
+    console.log(selectedValues);
     return selectedValues.map((val) => {
       const displayValue =
         filter.type === "list"
@@ -91,10 +115,11 @@ export function FilterRange({ filter }: { filter: RangeFilterConfig }) {
 
   const min = filter.min ?? 0;
   const max = filter.max ?? 1000;
+  const searchParams = useSearchParams();
+    const pathname = usePathname();
+    const router = useRouter();
   const { values:minValues, setValues:setMin } = useFilterParam(`${filter.key.toString()}_min`);
-  const { values:maxValues, setValues:setMax } = useFilterParam(`${filter.key.toString()}_min`);
-    // const urlValue = values[0];
-    // let ranges = urlValue?.split("-") ?? [min,max];
+  const { values:maxValues, setValues:setMax } = useFilterParam(`${filter.key.toString()}_max`);
     let start = Number(minValues);
     let end = Number(maxValues);
     const [minValue, setMinValue] = useState(min);
@@ -102,8 +127,13 @@ export function FilterRange({ filter }: { filter: RangeFilterConfig }) {
 
 
   function commit(min:number, max:number) {
-    setMin([min.toString()]);
-    setMax([max.toString()]);
+    const params = new URLSearchParams(searchParams.toString());
+
+    params.set(`${filter.key}_min`, String(min));
+    params.set(`${filter.key}_max`, String(max));
+    params.set("page", "1");
+
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
   }
 
   function handleRange(newStart: number, newEnd:number){
@@ -185,6 +215,7 @@ type ActivePill = {
   filterKey: string;
   value: string;
   label: string;
+  paramKeys? : string[]
 };
 
 export function FilterPills({filters, className}: {filters: FilterConfig[], className: string}){
@@ -195,6 +226,14 @@ export function FilterPills({filters, className}: {filters: FilterConfig[], clas
     if (activePills.length === 0) return <div className={className}></div>;
     function removeFilter(pill: ActivePill) {
         const params = new URLSearchParams(searchParams.toString());
+        if (pill.paramKeys) {
+          pill.paramKeys.forEach((key) => params.delete(key));
+        } else {
+            params.delete(pill.filterKey, pill.value);
+        }
+
+        params.set("page", "1");
+        router.replace(`${pathname}?${params.toString()}`, { scroll: false });
         const remaining = params.getAll(pill.filterKey).filter((v) => v !== pill.value);
         params.delete(pill.filterKey);
         remaining.forEach((v) => params.append(pill.filterKey, v));

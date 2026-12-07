@@ -12,6 +12,16 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    remotePatterns : [
+      {
+      protocol: "https",
+      hostname: "pub-d00f1a53e61b4c498b7f6e0eb6a98cf0.r2.dev",
+      port: "",
+      pathname: "/**",
+      search: "",
+    }]
+  }
 };
 
 export default nextConfig;

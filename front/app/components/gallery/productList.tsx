@@ -10,6 +10,7 @@ import { FaHeart } from "react-icons/fa";
 import { FaRegHeart } from "react-icons/fa";
 import TagList from "./pill";
 import { useOrderDraft } from "@/app/context/order-context";
+import { PagginationResponse } from "@/app/types/common";
 
 
 function ProductCarousel({images, name}: {images: Product["images"], name:string}) {
@@ -36,12 +37,13 @@ function ProductCarousel({images, name}: {images: Product["images"], name:string
       <div className="embla__viewport grow" ref={emblaRef}>
         <div className="embla__container h-full">
           {images.map((image, index) => (
-            <div className="embla__slide " key={image.url} >
+            <div className="embla__slide " key={image.id} >
                 <div className="relative h-full w-full group">
                     <Image
                         src={image.url}
                         alt={image.name || `${name} - ${index + 1}`}
-                        fill={true}
+                        width={image.width}
+                        height={image.height}
                         className="w-full object-cover rounded-tl-3xl rounded-tr-3xl "
                     />
                     
@@ -59,7 +61,7 @@ function ProductCarousel({images, name}: {images: Product["images"], name:string
 
                     <div className="absolute bottom-1 left-1/2 flex mb-5 gap-3 -translate-x-1/2">
                       {images.map((image, index)=>(
-                          <button key={image.url} className={clsx("w-2 h-2 bg-white/70 rounded-full", {"w-4  bg-white": selectedIndex == index})}></button>
+                          <button key={image.id} className={clsx("w-2 h-2 bg-white/70 rounded-full", {"w-4  bg-white": selectedIndex == index})}></button>
                           // {index} 
                       ))}
                     </div>
@@ -84,8 +86,8 @@ export function ProductCard({product} : { product: Product }){
       
       <div className="px-5 py-2">
           <div className="flex justify-between">
-            <p className="text-primary text-xs my-auto">Custom Crafts</p>
-            <p className="my-auto">$120</p>
+            <p className="text-primary text-xs my-auto">{product.category.name}</p>
+            <p className="my-auto text-sm">desde: ${product.basePrice} mxn</p>
           </div>
           
           <h3 className="text-lg font-semibold my-4">{product.name}</h3>
@@ -98,9 +100,10 @@ export function ProductCard({product} : { product: Product }){
 
 }
 
-export default  function ProductList( {products}: {products : Product[]}) {
-    // const products: Product[] =  productsPromie;
-    let totalPages = 2;
+export default  function ProductList( {productsResponse}: {productsResponse : PagginationResponse<Product>}) {
+    console.log(productsResponse)
+    const products: Product[] =  productsResponse.items;
+    let totalPages = productsResponse.pagination.totalPages;
     
     return (<div>
             {

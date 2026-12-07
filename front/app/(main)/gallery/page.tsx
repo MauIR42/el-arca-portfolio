@@ -4,28 +4,18 @@ import { Suspense } from "react";
 import Filter, { FilterPills } from "../../components/gallery/filter";
 import Search from "../../components/gallery/search-bar";
 import ProductList from "../../components/gallery/productList";
-import type { Product } from "../../types/product";
 import { FilterConfig } from "@/app/types/filter";
-import { filterPromise } from "@/app/mocks/filter";
-import { productsPromie } from "@/app/mocks/products";
+import { getProducts, getGalleryFilters, type GallerySearchParams } from "@/app/lib/catalog-api";
 
 
-
-type Props = {
-  searchParams?: Promise<{
-    query?: string;
-    page?: string;
-  }>;
+export type ProductUrlProps = {
+  searchParams?: Promise<GallerySearchParams>;
 }
 
 
-export default function Home(props: Props) {
-    // let activeFilters: any = [];
-    // const searchParams = await props.searchParams;
-    // console.log(searchParams);
-    let products: Promise<Product[]> = productsPromie;
-    let filters: Promise<FilterConfig[]> =  filterPromise;
-    // let filteredProducts: Product[] = products;
+export default function Home(props: ProductUrlProps) {
+    let filters: Promise<FilterConfig[]> =  getGalleryFilters();
+
     return (<div className=" min-h-screen bg-gradient-to-br from-[#FFF5F7] via-[#FFF8E7] to-[#F0F4FF] text-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <div className="text-center">
@@ -56,7 +46,7 @@ export default function Home(props: Props) {
                     
                     <div>
                         <Suspense fallback={<div>Cargando productos...</div>}>
-                            <ProductSection promise={products} ></ProductSection>
+                            <ProductSection searchParams={props.searchParams} ></ProductSection>
                         </Suspense>
                     </div>
                 </div>
@@ -71,9 +61,10 @@ export async function FilterSection({promise}: {promise: Promise<FilterConfig[]>
     return <Filter className="lg:col-span-1 mb-8 lg:mb-0 hidden lg:block" filters= {filters}></Filter>
 } 
 
-export async function ProductSection({promise}: {promise: Promise<Product[]>}){
-    let products: Product[] = await promise;
-    return <ProductList products={products}></ProductList>
+export async function ProductSection({searchParams}: ProductUrlProps){
+    const params = (await searchParams) ?? {};
+    const products = await getProducts(params);
+    return <ProductList productsResponse={products}></ProductList>
 } 
 
 export async function ActiveFilterSection({promise}: {promise: Promise<FilterConfig[]>}){

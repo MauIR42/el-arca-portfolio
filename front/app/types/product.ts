@@ -6,8 +6,6 @@ export type Tag ={
     name: string;
     slug?: string;
     active?: boolean;
-    createdAt?: Timestamp;
-    updatedAt?: Timestamp;
 }
 
 export type Product = {
