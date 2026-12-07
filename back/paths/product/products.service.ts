@@ -1,15 +1,34 @@
+import { buildPublicImageUrl } from "@/utils/formatters";
 import type { ProductListQuery } from "./product.schemas";
 import * as productsRepository from "./products.repository";
 
 export async function listPublic(query: ProductListQuery){
-    return productsRepository.findManyDetailed({
+    const response = await productsRepository.findManyDetailed({
     page: query.page,
     limit: query.limit,
     filters: {
         search: query.query,
         category: query.category,
         tags: query.tags,
+        priceMin: query.price_min,
+        priceMax: query.price_max,
     }
   });
+  const products = response.items.map((product) => ({
+    ...product,
+    images: product.images.map(({ id, sortOrder, altText, media }) => ({
+      id,
+      order: sortOrder ?? undefined,
+      name: altText ?? "",
+      width: media.width ?? undefined,
+      height: media.height ?? undefined,
+      url: buildPublicImageUrl(media.objectKey),
+    })),
+  }));;
+
+  return {
+    ...response,
+    items: products
+  }
     
 }

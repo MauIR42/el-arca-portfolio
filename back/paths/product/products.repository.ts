@@ -1,33 +1,34 @@
 import { db } from "@/db/client"
-import { categoryTable, productTable, tagTable } from "@/db/schema"
-import { and, asc, eq, gte, ilike, inArray, lte, or } from "drizzle-orm"
+import { categoryTable, productTable, productTagsTable, tagTable } from "@/db/schema"
+import { and, eq, exists, gte, ilike, inArray, lte, or, sql } from "drizzle-orm"
 import type { repositoryOptions } from "./product.schemas";
 
-export function findManyDetailed({
+export async function findManyDetailed({
   page,
   limit,
   filters
 }: repositoryOptions) {
-    let {activeOnly,search,category,tags,priceMax,priceMin} = filters!;
-priceMin = priceMin ?? priceMax;
-priceMax = priceMax ?? priceMin;
-let query = {
-  where: {
-    ...(activeOnly ? {active: true} : {}),
-    ...(search ? {name: { ilike: `%${search}%` } } : {}),
-    ...(category ? {"category": {
-        OR: [
-            {name: { ilike : `%${category}%` }},
-            {slug: { ilike : `%${category}%` }},
-        ]}} : {} ),
-    ...(tags ? {"tags": {
-        OR: [
-            {name: { in : tags }},
-            {slug: { in : tags }},
-        ]}} : {} ),
-    ...(priceMax ? { basePrice: { gte: priceMax, lte: priceMin } }: {})
-
-  },
+const { activeOnly, search, category, tags, priceMax, priceMin } = filters ?? {};
+console.log( activeOnly, search, category, tags, priceMax, priceMin );
+const productFilter = (table: typeof productTable) => and(
+    activeOnly ? eq(table.active, true) : undefined,
+    search ? ilike(table.name, `%${search}%`) : undefined,
+    category ? exists(db.select({ id: categoryTable.id }).from(categoryTable).where(and(
+        eq(categoryTable.id, table.categoryId),
+        or(ilike(categoryTable.name, `%${category}%`), ilike(categoryTable.slug, `%${category}%`)),
+    ))) : undefined,
+    tags?.length ? exists(db.select({ id: productTagsTable.tagId }).from(productTagsTable)
+        .innerJoin(tagTable, eq(tagTable.id, productTagsTable.tagId))
+        .where(and(
+            eq(productTagsTable.productId, table.id),
+            or(inArray(tagTable.name, tags), inArray(tagTable.slug, tags)),
+        ))) : undefined,
+    priceMin !== undefined ? gte(table.basePrice, priceMin) : undefined,
+    priceMax !== undefined ? lte(table.basePrice, priceMax) : undefined,
+);
+const [items, totalItems] = await Promise.all([
+  db.query.productTable.findMany({
+    where: { RAW: (table) => productFilter(table) ?? sql`true` },
   with: { 
         category: {
             columns: {id:true,name: true, slug: true}
@@ -36,11 +37,11 @@ let query = {
             columns: {id:true,name: true, slug: true}
         }, 
         images: {
-            columns: {altText:true, sortOrder:true, id:true},
+            columns: { altText: true, sortOrder: true, id: true } as const,
             orderBy: { sortOrder: "asc" as const},
             with: {
                 media: {
-                    columns: { objectKey: true, width: true, height: true, bucket: true}
+                    columns: { objectKey: true, width: true, height: true, bucket: true } as const,
                 }
             }
         },
@@ -48,9 +49,18 @@ let query = {
     orderBy: { id: "asc" as const },
     limit,
     offset: (page - 1) * limit,
-}
-// console.log(query)
-return db.query.productTable.findMany(query);
+  }),
+  db.$count(productTable, productFilter(productTable)),
+])
+return {
+    items,
+    pagination: {
+        page,
+        limit,
+        totalItems,
+        totalPages: Math.ceil(totalItems / limit)
+    }
+};
 
   
 }
