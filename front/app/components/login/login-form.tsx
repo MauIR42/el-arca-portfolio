@@ -28,7 +28,7 @@ export function LoginForm(){
                 <input type="password" name="pass" className="
                 w-full pl-10 pr-12 py-3 border-2 border-gray-200 rounded-xl focus:border-[#D4516A] focus:outline-none transition-colors"
                 placeholder="********"></input>
-                <button type="button" className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                <button type="button" className="absolute right-1 top-1/2 grid size-10 -translate-y-1/2 place-items-center text-gray-400 hover:text-gray-600"
                     onClick={()=>setShowPass((show: boolean) =>!show)}>
                     {/* <FiLock ></FiLock> */}
                     {!showPass &&<FaRegEye className="text-gray-400  hover:text-gray-600"></FaRegEye>}

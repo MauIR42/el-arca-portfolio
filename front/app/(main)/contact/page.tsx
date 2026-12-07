@@ -10,26 +10,26 @@ export function ContactElement(contact: {icon:string, text: string, title:string
         "location": <SlLocationPin className="mx-auto text-center my-auto" size={24}></SlLocationPin>,
         "mail": <MdOutlineMail className="mx-auto text-center my-auto" size={24}></MdOutlineMail>
     }
-    return (<div className="flex gap-2">
-        <div className="text-primary  bg-pinkgradientstop rounded-full h-10 w-10 flex justify-center ">{icons[contact.icon]}</div>
-        <div>
+    return (<div className="flex items-start gap-3">
+        <div className="flex size-10 shrink-0 justify-center rounded-full bg-pinkgradientstop text-primary">{icons[contact.icon]}</div>
+        <div className="min-w-0">
             <p className="text-xs text-black">{contact.title}</p>
-            <p>{contact.text}</p>
+            <p className="wrap-anywhere">{contact.text}</p>
         </div>
     </div>)
 }
 
 export default function Home() {
     return <div className="min-h-screen  bg-gradient-to-br from-[#FFF5F7] via-[#FFF8E7] to-[#F0F4FF] text-black">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
             <div className="mb-8">
-                <h1 className="font-bold text-5xl text-center mb-4">Contactanos</h1>
-                <p className="text-xl text-gray-600 max-w-2xl mx-auto text-center"> ¿Lista para iniciar tu proyecto de carpintería a la medida? 
+                <h1 className="mb-4 text-center text-3xl font-bold sm:text-5xl">Contactanos</h1>
+                <p className="mx-auto max-w-2xl text-center text-base text-gray-600 sm:text-xl"> ¿Lista para iniciar tu proyecto de carpintería a la medida?
                     Mandanos un mensaje y estaremos de vuelta contigo muy pronto.</p>
             </div>
-            <div className="grid lg:grid-cols-2 gap-12">
+            <div className="grid items-start gap-6 lg:grid-cols-2 lg:gap-12">
                 <div className="space-y-8">
-                    <div className="rounded-4xl bg-white px-12 py-8 ">
+                    <div className="rounded-3xl bg-white p-5 sm:p-8 xl:px-12">
                         <h3 className="font-bold text-2xl text-gray-900">Información de contacto</h3>
                         <div className="flex flex-col gap-3 mt-5">
                             <ContactElement icon="mail" text="elarca.manualidades@gmail.com"  title="Correo"></ContactElement>
@@ -37,11 +37,8 @@ export default function Home() {
                             <ContactElement icon="location" text="Av. Chapultepec 19, Lomas de las Torres, 52918 Cdad. López Mateos, Méx."  title="Ubicación"></ContactElement>
                         </div>
                     </div>
-                    <div className="rounded-4xl bg-white px-12 py-8 ">
-                        
-                    </div>
                 </div>
-                <div className="bg-white rounded-3xl p-8 shadow-lg">
+                <div className="min-w-0 rounded-3xl bg-white p-5 shadow-lg sm:p-8">
                     <h3 className="text-2xl text-gray-900 font-bold mb-4">Envíanos un mensaje</h3>
                     <form>
                         <div className="flex flex-col mb-2">
@@ -67,7 +64,7 @@ export default function Home() {
                                 rows={5}
                                 required
                                 maxLength={2000}
-                                className="min-h-32 resize-y rounded-md border border-gray-300 p-3"
+                                className="min-h-32 w-full resize-y rounded-md border border-gray-300 p-3"
                                 placeholder="Escríbenos tus dudas por aquí"
                             />
                         </div>

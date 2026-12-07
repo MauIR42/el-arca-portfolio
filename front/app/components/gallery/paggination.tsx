@@ -26,14 +26,14 @@ export default function Pagination({ totalPages }: { totalPages: number }) {
     <>
       {/*  NOTE: Uncomment this code in Chapter 10 */}
 
-      <div className="inline-flex mx-auto">
+      <div className="mx-auto flex w-fit max-w-full items-center gap-1 overflow-x-auto py-1 sm:gap-2">
         <PaginationArrow
           direction="left"
           href={createPageURL(currentPage - 1)}
           isDisabled={currentPage <= 1}
         />
 
-        <div className="flex gap-2">
+        <div className="flex shrink-0 gap-1 sm:gap-2">
           {allPages.map((page, index) => {
             let position: 'first' | 'last' | 'single' | 'middle' | undefined;
 
@@ -76,7 +76,7 @@ function PaginationNumber({
   isActive: boolean;
 }) {
   const className = clsx(
-    'flex h-10 w-10 items-center justify-center text-sm border gap-1 rounded-full',
+    'flex size-8 shrink-0 items-center justify-center sm:size-10 text-sm border gap-1 rounded-full',
     {
       'z-10 bg-primary border-primary text-white': isActive,
       'hover:bg-primary hover:border-primary hover:text-white': !isActive && position !== 'middle',
@@ -103,12 +103,12 @@ function PaginationArrow({
   isDisabled?: boolean;
 }) {
   const className = clsx(
-    'flex h-10 w-10 items-center justify-center rounded-full border',
+    'flex size-8 shrink-0 items-center justify-center sm:size-10 rounded-full border',
     {
       'pointer-events-none text-gray-300': isDisabled,
       'hover:bg-gray-100': !isDisabled,
-      'mr-2 md:mr-4': direction === 'left',
-      'ml-2 md:ml-4': direction === 'right',
+      'sm:mr-1 md:mr-2': direction === 'left',
+      'sm:ml-1 md:ml-2': direction === 'right',
     },
   );
 

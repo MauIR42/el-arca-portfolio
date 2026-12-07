@@ -33,8 +33,8 @@ function ProductCarousel({images, name}: {images: Product["images"], name:string
     }, [emblaApi]);
 
   return (
-    <div className="embla relative w-full h-72 flex flex-col">
-      <div className="embla__viewport grow" ref={emblaRef}>
+    <div className="embla relative flex aspect-[4/3] w-full min-w-0 flex-col overflow-hidden rounded-t-2xl bg-gray-50">
+      <div className="embla__viewport h-full w-full" ref={emblaRef}>
         <div className="embla__container h-full">
           {images.map((image, index) => (
             <div className="embla__slide " key={image.id} >
@@ -44,7 +44,7 @@ function ProductCarousel({images, name}: {images: Product["images"], name:string
                         alt={image.name || `${name} - ${index + 1}`}
                         width={image.width}
                         height={image.height}
-                        className="w-full object-cover rounded-tl-3xl rounded-tr-3xl "
+                        className="h-full w-full object-contain"
                     />
                     
                     {emblaApi?.canScrollPrev && <button type="button" onClick={() => emblaApi?.scrollPrev()}  
@@ -59,9 +59,9 @@ function ProductCarousel({images, name}: {images: Product["images"], name:string
                             <FaAngleRight className="relative text-black grow"></FaAngleRight>
                     </button>}
 
-                    <div className="absolute bottom-1 left-1/2 flex mb-5 gap-3 -translate-x-1/2">
+                    <div className="absolute inset-x-2 bottom-2 flex flex-wrap justify-center gap-2">
                       {images.map((image, index)=>(
-                          <button key={image.id} className={clsx("w-2 h-2 bg-white/70 rounded-full", {"w-4  bg-white": selectedIndex == index})}></button>
+                          <button key={image.id} className={clsx("size-2 shrink-0 rounded-full bg-gray-500/60", {"w-4  bg-white": selectedIndex == index})}></button>
                           // {index} 
                       ))}
                     </div>
@@ -77,23 +77,23 @@ function ProductCarousel({images, name}: {images: Product["images"], name:string
 export function ProductCard({product} : { product: Product }){
   const { isSelected, toggleProduct } = useOrderDraft();
   let selected = isSelected(product.id);
-  return (<div  className="bg-white rounded-2xl shadow-md w-full">
+  return (<div  className="h-full w-full min-w-0 overflow-hidden rounded-2xl bg-white shadow-md">
       <div className="relative">
         <ProductCarousel images={product.images} name={`${product.name}-${product.id} ` } />
         <button className={clsx("absolute top-3 right-3 w-9 h-9 rounded-full cursor-pointer transition-colors duration-200 ease-in-out", {"bg-primary": selected, "bg-white/90": !selected})} 
                 onClick={() => toggleProduct(product)}>{(selected) ? <FaHeart className="mx-auto text-white"></FaHeart> : <FaRegHeart className="mx-auto"></FaRegHeart>}</button>
       </div>
       
-      <div className="px-5 py-2">
-          <div className="flex justify-between">
+      <div className="px-4 py-3 sm:px-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
             <p className="text-primary text-xs my-auto">{product.category.name}</p>
             <p className="my-auto text-sm">desde: ${product.basePrice} mxn</p>
           </div>
           
-          <h3 className="text-lg font-semibold my-4">{product.name}</h3>
-          <p className="text-gray-600 text-sm leading-relaxed">{product.description} </p>
+          <h3 className="my-3 text-lg font-semibold wrap-anywhere">{product.name}</h3>
+          <p className="text-sm leading-relaxed wrap-anywhere text-gray-600">{product.description} </p>
       </div>
-      <div className="flex mx-5 my-4">
+      <div className="mx-4 my-4 flex min-w-0 sm:mx-5">
         <TagList<Tag> items={product.tags} getKey={(tag)=>tag.id} getLabel={(tag)=>tag.name} maxVisible={4}></TagList>
       </div>  
   </div>)
@@ -108,7 +108,7 @@ export default  function ProductList( {productsResponse}: {productsResponse : Pa
     return (<div>
             {
               (products.length) ? <div className="flex flex-col gap-4 mt-5 align-center justify-center">
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4 w-full">
+                <div className="grid w-full min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                     {products.map((product) => {
                         return <ProductCard key={product.id} product={product}></ProductCard>
                     })}
@@ -123,4 +123,4 @@ export default  function ProductList( {productsResponse}: {productsResponse : Pa
 }
 
 
-// export default function 
+// export default function

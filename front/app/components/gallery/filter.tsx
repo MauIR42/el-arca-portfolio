@@ -87,20 +87,20 @@ export function FilterList({filter}: {filter: ListFilterConfig}) {
         } else 
             setValues(values.length && values[0] == value ? [] : [value]);
     }
-    return (<div className="flex flex-col gap-2">
+    return (<div className="flex flex-wrap gap-2 lg:flex-col">
         {
             options.map((value) => {
                 return filter.style == 'list' ?(<div key={value.key} className="flex items-center gap-2 text-sm">
                     {
                     <button 
-                        className={clsx("w-full rounded-lg bg-gray-100 py-1 px-4 text-left", values?.includes(value.key) && "bg-primary text-white")}
+                        className={clsx("min-h-9 w-full rounded-lg bg-gray-100 px-3 py-1.5 text-left wrap-anywhere", values?.includes(value.key) && "bg-primary text-white")}
                         onClick={() => handleSelect(value.key)}>
                         {value.label}
                     </button>
                     }
                 </div>) :
                 (<div key={value.key} className="flex items-center gap-2 text-sm">
-                        <button className={clsx("rounded-full bg-gray-100 py-1 px-4 text-left", values?.includes(value.key) && "bg-primary text-white")} onClick={() => handleSelect(value.key)}>
+                        <button className={clsx("min-h-9 max-w-full rounded-full bg-gray-100 px-3 py-1.5 text-left wrap-anywhere", values?.includes(value.key) && "bg-primary text-white")} onClick={() => handleSelect(value.key)}>
                             {value.label}
                         </button>
                     </div>)
@@ -152,12 +152,12 @@ export function FilterRange({ filter }: { filter: RangeFilterConfig }) {
 
   return (
     <div className="flex flex-col">
-        <div className="flex gap-2 justify-center align-center">
-            <input type="number" className="w-full px-3 py-2 border border-gray-300 
+        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+            <input type="number" className="w-full min-w-0 px-2 py-2 text-base border border-gray-300
             rounded-lg focus:outline-none focus:ring-2 
             focus:ring-[#D4516A]" onChange={e =>handleRange(Number(e.target.value),maxValue)} value={minValue} ></input>
             <p className="mx-auto">-</p>
-            <input type="number" className="w-full px-3 py-2 border 
+            <input type="number" className="w-full min-w-0 px-2 py-2 text-base border
             border-gray-300 rounded-lg focus:outline-none focus:ring-2 
             focus:ring-[#D4516A]" onChange={e =>handleRange(minValue,Number(e.target.value))} value={maxValue}></input>
         </div>
@@ -198,8 +198,8 @@ export default function Filter({ className, filters }: { className?: string, fil
     }
 
     return (<div className={` ${className || ''}`}> 
-                <div className="rounded-3xl p-6 shadow-lg sticky top-20 space-y-6  gap-4 p-6 bg-white  shadow-md">
-                    <div className="flex justify-between">
+                <div className="grid gap-4 rounded-3xl bg-white p-4 shadow-md sm:grid-cols-2 sm:p-5 lg:max-h-[calc(100dvh-6rem)] lg:grid-cols-1 lg:overflow-y-auto">
+                    <div className="flex flex-wrap items-center justify-between gap-2 sm:col-span-2 lg:col-span-1">
                         <h3 className="text-xl font-bold text-gray-800">Filters</h3>
                         <button className="text-primary text-xs my-auto cursor-pointer" type="button" onClick={deleteFilters}> Borrar filtros {activeCount > 0 && `(${activeCount})`}</button>
                     </div>

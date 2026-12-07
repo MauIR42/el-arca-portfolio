@@ -17,25 +17,25 @@ export default function Home(props: ProductUrlProps) {
     let filters: Promise<FilterConfig[]> =  getGalleryFilters();
 
     return (<div className=" min-h-screen bg-gradient-to-br from-[#FFF5F7] via-[#FFF8E7] to-[#F0F4FF] text-black">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
             <div className="text-center">
-                <h1 className="text-4xl font-bold mb-2 ">Galería de productos</h1>
-                <p className="text-lg text-gray-600">Busca entre nuestro catálogo de productos, agrega productos para crear una orden <br></br>
+                <h1 className="mb-2 text-3xl font-bold sm:text-4xl">Galería de productos</h1>
+                <p className="mx-auto max-w-3xl text-base text-gray-600 sm:text-lg">Busca entre nuestro catálogo de productos, agrega productos para crear una orden <br className="hidden sm:block" />
                     y ¡Empieza a explorar la personalización y futura entrega de tu pedido!
                 </p>
             </div>
-            <div className="max-w-2xl mx-auto mt-8">
+            <div className="mx-auto mt-5 max-w-2xl sm:mt-8">
                 <Suspense fallback={<div>Cargando búsqueda...</div>}>
                     <Search placeholder="Buscar productos por nombre..." ></Search>
                 </Suspense>
             </div>
             
-            <div className="lg:grid lg:grid-cols-4 lg:gap-8 gap-2 mt-5">
+            <div className="mt-5 grid min-w-0 grid-cols-1 items-start gap-5 lg:grid-cols-[14rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)] xl:gap-8">
                 <Suspense fallback={<div>Cargando filtros...</div>}>
                     <FilterSection promise={filters}></FilterSection>
                 </Suspense>
                 
-                <div className="lg:col-span-3  min-w-0">
+                <div className="min-w-0">
                     <div className="flex flex-col gap-2">                        
                         <div>
                             <Suspense fallback={<div>Cargando productos...</div>}>
@@ -58,7 +58,7 @@ export default function Home(props: ProductUrlProps) {
 
 export async function FilterSection({promise}: {promise: Promise<FilterConfig[]>}){
     let filters: FilterConfig[] = await promise;
-    return <Filter className="lg:col-span-1 mb-8 lg:mb-0 hidden lg:block" filters= {filters}></Filter>
+    return <Filter className="min-w-0 lg:sticky lg:top-20" filters= {filters}></Filter>
 } 
 
 export async function ProductSection({searchParams}: ProductUrlProps){
@@ -70,8 +70,8 @@ export async function ProductSection({searchParams}: ProductUrlProps){
 export async function ActiveFilterSection({promise}: {promise: Promise<FilterConfig[]>}){
     let filters = await promise;
 
-    return (<div className="flex min-w-0 items-center gap-2 ">
+    return (<div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center">
         <FilterPills filters={filters} 
-        className="min-w-0 flex-1 overflow-x-auto min-h-10 items-center"></FilterPills>
+        className="min-w-0 max-w-full flex-wrap items-center sm:flex-1"></FilterPills>
     </div>)
 }

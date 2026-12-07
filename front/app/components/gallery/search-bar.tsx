@@ -22,12 +22,12 @@ export default function Search({ placeholder }: { placeholder: string }) {
     replace(`${pathname}?${params.toString()}`);
   }, 300);
   return (
-    <div className="relative flex flex-1 flex-shrink-0 shadow-md bg-white border border-white rounded-full focus:border-white">
+    <div className="relative flex w-full min-w-0 flex-1 shadow-md bg-white border border-white rounded-full focus:border-white">
       <label htmlFor="search" className="sr-only">
         Search
       </label>
       <input
-        className="peer block w-full rounded-full  py-[9px] pl-10 text-sm  placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#D4516A]"
+        className="peer block w-full rounded-full  py-2.5 pl-10 pr-4 text-base sm:text-sm  placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#D4516A]"
         placeholder={placeholder}
         onChange={(e) => {
           handleSearch(e.target.value);

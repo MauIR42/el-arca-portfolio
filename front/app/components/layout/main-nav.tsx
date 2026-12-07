@@ -17,20 +17,20 @@ import { OrderBadgeCount } from './order-count-badge';
 
 export default  function MainNav() {
     return (
-        <div className="flex bg-white sticky top-0 z-50 items-center justify-between gap-6 border-b border-gray-200 bg-white px-4 py-4 sm:px-6">   
-            <h3 className="text-primary font-heading text-3xl">Carpintería el arca</h3>
-            <div className='flex relative'>
-                <nav className="flex  gap-4 items-center space-x-4 lg:space-x-6 text-gray-700 list-none justify-end m-0 me-4 pe-2 border-r-2  border-gray-100">
+        <div className="sticky top-0 z-50 flex flex-col items-center gap-2 border-b border-gray-200 bg-white px-3 py-2 sm:px-6 lg:flex-row lg:justify-between lg:gap-6 lg:py-3">
+            <h3 className="text-center font-heading text-2xl leading-tight text-primary lg:text-3xl">Carpintería el arca</h3>
+            <div className='relative flex min-w-0 max-w-full items-center gap-2 sm:gap-4'>
+                <nav className="m-0 flex list-none flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-gray-700 sm:gap-x-5 sm:text-base">
                     <li className="m-0 hover:text-primaryhover"><Link href="/">Inicio</Link></li>
                     <li className="m-0 hover:text-primaryhover"><Link href="/gallery">Galería</Link></li>
 
                     <li className="m-0 hover:text-primaryhover"><Link href="/contact">Contacto <OrderBadgeCount></OrderBadgeCount></Link></li>
                 </nav> 
-                <SocialMedias ></SocialMedias>
+                <div className="hidden xl:block"><SocialMedias /></div>
                 <FloatingMenu
                         trigger={<TbUser className="text-2xl text-gray-500 transition-colors hover:text-primaryhover" />}
                         >
-                            <div className='absolute right-0 top-full mt-3 w-64 bg-white rounded-2xl shadow-2xl  z-50 overflow-hidden'>
+                            <div className='absolute right-0 top-full z-50 mt-3 w-64 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl bg-white shadow-2xl'>
                                 <div className='text-black bg-white rounded-2xl max-w-500 p-2'>
                                     <div className=' px-5 pt-5 pb-3 border-b border-gray-100'>
                                         <p className='text-gray-700 text-sm'>¡Bienvenido a nuestra plataforma!</p>
