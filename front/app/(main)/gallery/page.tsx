@@ -6,6 +6,10 @@ import Search from "../../components/gallery/search-bar";
 import ProductList from "../../components/gallery/productList";
 import { FilterConfig } from "@/app/types/filter";
 import { getProducts, getGalleryFilters, type GallerySearchParams } from "@/app/lib/catalog-api";
+import ProductGridSkeleton from "@/app/components/skelletons/grid";
+import FilterSkeleton from "@/app/components/skelletons/filter";
+import SearchBarSkeleton from "@/app/components/skelletons/search-bar";
+import PillRow from "@/app/components/skelletons/pills";
 
 
 export type ProductUrlProps = {
@@ -25,27 +29,29 @@ export default function Home(props: ProductUrlProps) {
                 </p>
             </div>
             <div className="mx-auto mt-5 max-w-2xl sm:mt-8">
-                <Suspense fallback={<div>Cargando búsqueda...</div>}>
+                <Suspense fallback={<SearchBarSkeleton />}>
                     <Search placeholder="Buscar productos por nombre..." ></Search>
+                    {/* <SearchBarSkeleton /> */}
                 </Suspense>
             </div>
             
             <div className="mt-5 grid min-w-0 grid-cols-1 items-start gap-5 lg:grid-cols-[14rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)] xl:gap-8">
-                <Suspense fallback={<div>Cargando filtros...</div>}>
+                <Suspense fallback={<FilterSkeleton />}>
                     <FilterSection promise={filters}></FilterSection>
                 </Suspense>
                 
                 <div className="min-w-0">
                     <div className="flex flex-col gap-2">                        
                         <div>
-                            <Suspense fallback={<div>Cargando productos...</div>}>
+                            <Suspense fallback={<PillRow pillCount={4}></PillRow>}>
                                 <ActiveFilterSection promise={filters}></ActiveFilterSection>
+                                
                             </Suspense>
                         </div>
                     </div>
                     
                     <div>
-                        <Suspense fallback={<div>Cargando productos...</div>}>
+                        <Suspense fallback={<ProductGridSkeleton />}>
                             <ProductSection searchParams={props.searchParams} ></ProductSection>
                         </Suspense>
                     </div>

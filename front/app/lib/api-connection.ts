@@ -6,12 +6,10 @@ export async function apiFetch<T>(
   options: RequestInit = {},
 ): Promise<T> {
   const baseUrl = process.env.API_BASE_URL;
-  console.log(baseUrl)
   if (!baseUrl) throw new Error("API_BASE_URL is required");
 
   const headers = new Headers(options.headers);
   headers.set("Accept", "application/json");
-    console.log(new URL(path, baseUrl))
   const response = await fetch(new URL(path, baseUrl), {
     ...options,
     headers,

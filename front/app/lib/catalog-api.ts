@@ -8,8 +8,8 @@ import { cacheLife } from "next/cache";
 export type GallerySearchParams = Record<string, string | string[] | undefined>;
 
 export async function getProducts(params: GallerySearchParams = {}): Promise<PagginationResponse<Product>> {
-    "use cache";
-    cacheLife("hours");
+    // "use cache";
+    // cacheLife("hours");
     const query = new URLSearchParams();
     for (const key of ["page", "query", "category", "price_min", "price_max"]) {
         const value = params[key];

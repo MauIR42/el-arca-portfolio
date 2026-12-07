@@ -2,6 +2,8 @@ import { IoCallOutline } from "react-icons/io5";
 import { SlLocationPin } from "react-icons/sl";
 import { MdOutlineMail } from 'react-icons/md';
 import { LuSend } from "react-icons/lu";
+import WhislistSummary from "@/app/components/contact/whislist";
+import { Suspense } from "react";
 
 
 export function ContactElement(contact: {icon:string, text: string, title:string}){
@@ -20,6 +22,7 @@ export function ContactElement(contact: {icon:string, text: string, title:string
 }
 
 export default function Home() {
+    
     return <div className="min-h-screen  bg-gradient-to-br from-[#FFF5F7] via-[#FFF8E7] to-[#F0F4FF] text-black">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
             <div className="mb-8">
@@ -36,6 +39,11 @@ export default function Home() {
                             <ContactElement icon="call" text="+525517965905"  title="Teléfono"></ContactElement>
                             <ContactElement icon="location" text="Av. Chapultepec 19, Lomas de las Torres, 52918 Cdad. López Mateos, Méx."  title="Ubicación"></ContactElement>
                         </div>
+                    </div>
+                    <div className="rounded-3xl bg-white p-5 sm:p-8 xl:px-12">
+                        <Suspense fallback={(<div>cargando productos</div>)}>
+                            <WhislistSummary></WhislistSummary>
+                        </Suspense>
                     </div>
                 </div>
                 <div className="min-w-0 rounded-3xl bg-white p-5 shadow-lg sm:p-8">

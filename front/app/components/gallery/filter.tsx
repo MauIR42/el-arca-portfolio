@@ -34,7 +34,6 @@ export function getActivePills(
   searchParams: ReadonlyURLSearchParams
 ): ActivePill[] {
   return filters.flatMap((filter) => {
-    console.log(filter)
 
     if (filter.type === "range") {
         const minKey = `${filter.key}_min`;
@@ -58,7 +57,6 @@ export function getActivePills(
     }
     const selectedValues = searchParams.getAll(filter.key);
     
-    console.log(selectedValues);
     return selectedValues.map((val) => {
       const displayValue =
         filter.type === "list"

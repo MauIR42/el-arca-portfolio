@@ -1,8 +1,10 @@
 import { buildPublicImageUrl } from "@/utils/formatters";
 import type { ProductListQuery } from "./product.schemas";
 import * as productsRepository from "./products.repository";
+import { setTimeout as delay } from 'node:timers/promises'
 
 export async function listPublic(query: ProductListQuery){
+    // await delay(7000)
     const response = await productsRepository.findManyDetailed({
     page: query.page,
     limit: query.limit,

@@ -9,7 +9,6 @@ export async function findManyDetailed({
   filters
 }: repositoryOptions) {
 const { activeOnly, search, category, tags, priceMax, priceMin } = filters ?? {};
-console.log( activeOnly, search, category, tags, priceMax, priceMin );
 const productFilter = (table: typeof productTable) => and(
     activeOnly ? eq(table.active, true) : undefined,
     search ? ilike(table.name, `%${search}%`) : undefined,

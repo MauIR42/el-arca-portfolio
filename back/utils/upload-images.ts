@@ -69,8 +69,6 @@ async function seedImageMetadata() {
 			ContentType: "image/webp",
 		}),
 	);
-
-	console.log(`Uploaded successfully. ETag: ${response.ETag}`);
     images.push({
       media: {
         bucket,

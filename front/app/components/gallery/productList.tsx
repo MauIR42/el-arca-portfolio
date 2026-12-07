@@ -1,6 +1,7 @@
 'use client';
 import { Suspense, useEffect, useState } from "react"
 import Pagination from "./paggination"
+import PaginationSkeleton from "../skelletons/paggination";
 import useEmblaCarousel from 'embla-carousel-react'
 import Image from "next/image";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa";
@@ -101,7 +102,6 @@ export function ProductCard({product} : { product: Product }){
 }
 
 export default  function ProductList( {productsResponse}: {productsResponse : PagginationResponse<Product>}) {
-    console.log(productsResponse)
     const products: Product[] =  productsResponse.items;
     let totalPages = productsResponse.pagination.totalPages;
     
@@ -113,7 +113,7 @@ export default  function ProductList( {productsResponse}: {productsResponse : Pa
                         return <ProductCard key={product.id} product={product}></ProductCard>
                     })}
                 </div>
-                <Suspense fallback={<div>Cargando búsqueda...</div>}>
+                <Suspense fallback={<PaginationSkeleton />}>
                     <Pagination totalPages={totalPages}></Pagination>
                 </Suspense>
             </div> : <p>no hay productos</p>
