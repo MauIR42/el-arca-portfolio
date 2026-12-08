@@ -10,9 +10,9 @@ export const products: Product[] =[{
         name: "test1",
         description: "Personalized wooden portraits hand-carved with precision. Perfect for birthdays, anniversaries, and special celebrations. Each piece is unique and crafted to capture your precious moments.",
         images: [
-            {"url":"/images/creation1.jpg", "name":"test1"},
-            {"url":"/images/creation2.jpg", "name":"test1"},
-            {"url":"/images/creation3.jpg", "name":"test1"}
+            {id: 1, "url":"/images/creation1.jpg", "name":"test1"},
+            {id: 2, "url":"/images/creation2.jpg", "name":"test1"},
+            {id: 3, "url":"/images/creation3.jpg", "name":"test1"}
         ],
         category: {
             id: 1,
@@ -29,9 +29,9 @@ export const products: Product[] =[{
         name: "test1",
         description: "test1 description",
         images: [
-            { url: "/images/creation1.jpg", name: "Product front view" },
-            { url: "/images/creation2.jpg", name: "Product side view" },
-            { url: "/images/creation3.jpg", name: "Product detail" }
+            {id: 4, url: "/images/creation1.jpg", name: "Product front view" },
+            {id: 5, url: "/images/creation2.jpg", name: "Product side view" },
+            {id: 6, url: "/images/creation3.jpg", name: "Product detail" }
         ],
         category: {
             id: 1,
@@ -47,9 +47,9 @@ export const products: Product[] =[{
         name: "test1",
         description: "test1 description",
         images: [
-            { url: "/images/creation1.jpg", name: "Product front view" },
-            { url: "/images/creation2.jpg", name: "Product side view" },
-            { url: "/images/creation3.jpg", name: "Product detail" }
+            {id: 7, url: "/images/creation1.jpg", name: "Product front view" },
+            {id: 8, url: "/images/creation2.jpg", name: "Product side view" },
+            {id: 9, url: "/images/creation3.jpg", name: "Product detail" }
         ],
         category: {
             id: 1,
@@ -65,9 +65,9 @@ export const products: Product[] =[{
         name: "test1",
         description: "test1 description",
         images: [
-            { url: "/images/creation1.jpg", name: "Product front view" },
-            { url: "/images/creation2.jpg", name: "Product side view" },
-            { url: "/images/creation3.jpg", name: "Product detail" }
+            {id: 10, url: "/images/creation1.jpg", name: "Product front view" },
+            {id: 11, url: "/images/creation2.jpg", name: "Product side view" },
+            {id: 12, url: "/images/creation3.jpg", name: "Product detail" }
         ],
         category: {
             id: 1,
@@ -83,9 +83,9 @@ export const products: Product[] =[{
         name: "test1",
         description: "test1 description",
         images: [
-            { url: "/images/creation1.jpg", name: "Product front view" },
-            { url: "/images/creation2.jpg", name: "Product side view" },
-            { url: "/images/creation3.jpg", name: "Product detail" }
+            {id: 13, url: "/images/creation1.jpg", name: "Product front view" },
+            {id: 14, url: "/images/creation2.jpg", name: "Product side view" },
+            {id: 15, url: "/images/creation3.jpg", name: "Product detail" }
         ],
         category: {
             id: 1,
@@ -101,9 +101,9 @@ export const products: Product[] =[{
         name: "test1",
         description: "test1 description",
         images: [
-            { url: "/images/creation1.jpg", name: "Product front view" },
-            { url: "/images/creation2.jpg", name: "Product side view" },
-            { url: "/images/creation3.jpg", name: "Product detail" }
+            {id: 16, url: "/images/creation1.jpg", name: "Product front view" },
+            {id: 17, url: "/images/creation2.jpg", name: "Product side view" },
+            {id: 18, url: "/images/creation3.jpg", name: "Product detail" }
         ],
         category: {
             id: 1,
@@ -119,9 +119,9 @@ export const products: Product[] =[{
         name: "test1",
         description: "test1 description",
         images: [
-            { url: "/images/creation1.jpg", name: "Product front view" },
-            { url: "/images/creation2.jpg", name: "Product side view" },
-            { url: "/images/creation3.jpg", name: "Product detail" }
+            {id: 19, url: "/images/creation1.jpg", name: "Product front view" },
+            {id: 20, url: "/images/creation2.jpg", name: "Product side view" },
+            {id: 21, url: "/images/creation3.jpg", name: "Product detail" }
         ],
         category: {
             id: 1,
