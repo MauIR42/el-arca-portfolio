@@ -1,7 +1,6 @@
 import 'dotenv/config';
 
 export function buildPublicImageUrl(key: string){
-    let bucket = process.env.PRODUCT_BUCKET;
-    let publicDomain = process.env.PUBLIC_PRODUCTS;
-    return `https://pub-${publicDomain}.r2.dev/${key}`
+    let publicDomain = process.env.R2_URL;
+    return `${publicDomain}/${key}`
 }
