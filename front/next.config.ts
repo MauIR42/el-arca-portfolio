@@ -23,7 +23,14 @@ const nextConfig: NextConfig = {
       port: "",
       pathname: "/**",
       search: "",
-    }]
+    },{
+      protocol: "https",
+      hostname: "media.manualidades-el-arca.com",
+      port: "",
+      pathname: "/**",
+      search: "",
+    }
+  ]
   }
 };
 
