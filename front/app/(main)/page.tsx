@@ -90,9 +90,9 @@ export default function Home() {
         
         <section className="bg-white py-10 sm:py-16">
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
-            <FeatureCard title="Expert Craftsmanship" description="Every piece is handcrafted with attention to detail and passion." icon="hammer"></FeatureCard>
-            <FeatureCard title="Made with Love" description="Each creation tells a story and carries the warmth of handmade quality." icon="heart"></FeatureCard>
-            <FeatureCard title="Custom Designs" description="Personalized creations tailored to your special moments and needs." icon="award"></FeatureCard>
+            <FeatureCard title="Expertos en artesanías" description="Cada pieza es creada a mano con detalle y pasión." icon="hammer"></FeatureCard>
+            <FeatureCard title="Hecho con amor" description="Cada creación cuenta una historia y lleva la calidez hecha a mano." icon="heart"></FeatureCard>
+            <FeatureCard title="Diseños personalizados" description="Creaciones personalizadas a tus necesidades y momentos especiales." icon="award"></FeatureCard>
           </div>
         </section>
 

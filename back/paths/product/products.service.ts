@@ -34,3 +34,18 @@ export async function listPublic(query: ProductListQuery){
   }
     
 }
+
+
+export async function listById(ids: number[]){
+  const response = await productsRepository.findManyByIds(ids);
+  return response.map( product => 
+    ({
+      ...product,
+      image: {
+        ...product.image,
+        url: (product.image) ?  buildPublicImageUrl(product.image?.objectKey) : ""
+      }
+    })
+  )
+
+}

@@ -1,9 +1,10 @@
 import { IoCallOutline } from "react-icons/io5";
 import { SlLocationPin } from "react-icons/sl";
 import { MdOutlineMail } from 'react-icons/md';
-import { LuSend } from "react-icons/lu";
+
 import WhislistSummary from "@/app/components/contact/whislist";
-import { Suspense } from "react";
+import { Suspense, SubmitEvent } from "react";
+import ContactForm from "./components/contact-form";
 
 
 export function ContactElement(contact: {icon:string, text: string, title:string}){
@@ -12,6 +13,7 @@ export function ContactElement(contact: {icon:string, text: string, title:string
         "location": <SlLocationPin className="mx-auto text-center my-auto" size={24}></SlLocationPin>,
         "mail": <MdOutlineMail className="mx-auto text-center my-auto" size={24}></MdOutlineMail>
     }
+
     return (<div className="flex items-start gap-3">
         <div className="flex size-10 shrink-0 justify-center rounded-full bg-pinkgradientstop text-primary">{icons[contact.icon]}</div>
         <div className="min-w-0">
@@ -48,39 +50,10 @@ export default function Home() {
                 </div>
                 <div className="min-w-0 rounded-3xl bg-white p-5 shadow-lg sm:p-8">
                     <h3 className="text-2xl text-gray-900 font-bold mb-4">Envíanos un mensaje</h3>
-                    <form>
-                        <div className="flex flex-col mb-2">
-                            <label htmlFor="name" className="block text-gray-700 mb-2" >Nombre *</label>
-                            <input type="text" name="name" placeholder="¡tu nombre!"
-                            className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-[#D4516A] focus:outline-none transition-colors"></input>
-                        </div>
-                        <div className="flex flex-col mb-2">
-                            <label htmlFor="email" className="block text-gray-700 mb-2" >Correo</label>
-                            <input type="email" name="email" placeholder="tu@correo.com"
-                                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-[#D4516A] focus:outline-none transition-colors"></input>
-                        </div>
-                        <div className="flex flex-col mb-2">
-                            <label htmlFor="phone" className="block text-gray-700 mb-2">Número</label>
-                            <input type="tel" name="phone" placeholder="+52 55 xx xx xx xx"
-                            className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-[#D4516A] focus:outline-none transition-colors"></input>
-                        </div>
-                        <div className="flex flex-col mb-2" >
-                            <label htmlFor="message" className="block text-gray-700 mb-2">Mensaje</label>
-                            <textarea
-                                id="message"
-                                name="message"
-                                rows={5}
-                                required
-                                maxLength={2000}
-                                className="min-h-32 w-full resize-y rounded-md border border-gray-300 p-3"
-                                placeholder="Escríbenos tus dudas por aquí"
-                            />
-                        </div>
-                        <button type="button" className="hover:bg-[#B84359] transition-colors bg-primary text-white  w-full text-center py-2.5 mx-auto inline rounded-xl"> 
-                            <span className="mr-3">Enviar mensaje</span>
-                            <LuSend className="text-center my-auto inline"></LuSend>
-                        </button>
-                    </form>
+                    {/* <Suspense fallback={<ContactFormSkelleton></ContactFormSkelleton>}> */}
+                        <ContactForm></ContactForm>
+                        {/* <ContactFormSkelleton></ContactFormSkelleton> */}
+                    {/* </Suspense> */}
                 </div>
             </div>
         </div>

@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "pnpm exec tsx --tsconfig tsconfig.json server.ts"
+    "dev": "pnpm exec tsx watch --clear-screen=false --tsconfig tsconfig.json server.ts"
   },
   "keywords": [],
   "author": "",
@@ -16,7 +16,9 @@
     "drizzle-orm": "1.0.0-rc.6",
     "esm": "^3.2.25",
     "express": "^5.3.0",
+    "handlebars": "^4.7.10",
     "pg": "^8.23.1",
+    "resend": "^6.42.0",
     "uuid": "^14.0.3",
     "zod": "^4.6.7"
   },

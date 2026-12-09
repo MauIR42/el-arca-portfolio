@@ -1,6 +1,6 @@
 import { db } from "@/db/client"
-import { categoryTable, productTable, productTagsTable, tagTable } from "@/db/schema"
-import { and, eq, exists, gte, ilike, inArray, lte, or, sql } from "drizzle-orm"
+import { categoryTable, mediaTable, productImageTable, productTable, productTagsTable, tagTable } from "@/db/schema"
+import { and, asc, eq, exists, gte, ilike, inArray, lte, or, sql } from "drizzle-orm"
 import type { repositoryOptions } from "./product.schemas";
 
 export async function findManyDetailed({
@@ -62,4 +62,35 @@ return {
 };
 
   
+}
+
+
+export async function findManyByIds(ids: number[]) {
+    if (ids.length === 0) return [];
+
+    const firstImage = db.select({
+    id: productImageTable.id,
+    altText: productImageTable.altText,
+    objectKey: mediaTable.objectKey,
+    })
+    .from(productImageTable)
+    .innerJoin(mediaTable, eq(mediaTable.id, productImageTable.mediaId))
+    .where(eq(productImageTable.productId, productTable.id))
+    .orderBy(asc(productImageTable.sortOrder), asc(productImageTable.id))
+    .limit(1)
+    .as("first_image");
+    const products = await db.select({
+        id: productTable.id,
+        name: productTable.name,
+        description: productTable.description,
+        image: {
+        id: firstImage.id,
+        altText: firstImage.altText,
+        objectKey: firstImage.objectKey,
+        },
+    })
+    .from(productTable)
+    .leftJoinLateral(firstImage, sql`true`)
+    .where(inArray(productTable.id, ids));
+    return products;
 }
