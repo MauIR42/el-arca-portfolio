@@ -5,11 +5,19 @@ import type { ContactOrderQuery } from "./contact.schemas";
 import Handlebars from "handlebars";
 import fs, { readFileSync } from "node:fs";
 
-const sender = "Claudia.isabel@contact.manualidades-el-arca.com";
 type ContactResponseData = {
     name: string;
     products: Awaited<ReturnType<typeof listById>>;
-  };
+};
+
+type ContactRequestData = {
+    name: string;
+    products: Awaited<ReturnType<typeof listById>>;
+    email: string;
+    phone: string | number;
+    message: string;
+};
+
 export async function sendInquiry(query: ContactOrderQuery) {
   const apiKey = process.env.RESEND_KEY;
   const teamEmail = process.env.CONTACT_TEAM_EMAIL;
@@ -25,36 +33,33 @@ export async function sendInquiry(query: ContactOrderQuery) {
     ),
   );
 
+  const renderContactRequest = Handlebars.compile<ContactRequestData>(
+    readFileSync(
+      new URL("./templates/contact-request.hbs", import.meta.url),
+      "utf8",
+    ),
+  );
+
   const products = await listById(query.products);
   const resend = new Resend(apiKey);
-  let response = renderContactResponse({ name: query.name, products });
-
-  // fs.writeFile(new URL('./templates/test.html', import.meta.url), response, err => {
-  //   if (err) {
-  //     console.error(err);
-  //   } else {
-  //     // file written successfully
-  //     console.log(200)
-  //   }
-  // });
 
 
 
 
   const [customer, team] = await Promise.all([
     resend.emails.send({
-      from: sender,
+      from: teamEmail,
       to: query.email,
       subject: "¡Hola! Recibimos tu mensaje",
       html: renderContactResponse({ name: query.name, products }),
       // ...buildCustomerConfirmation(query.name, products),
     }),
     resend.emails.send({
-      from: sender,
+      from: teamEmail,
       to: teamEmail,
       replyTo: query.email,
       subject: "¡Tenemos un nuevo posible cliente!",
-      html: renderContactResponse({ name: query.name, products }),
+      html: renderContactRequest({ name: query.name, products, email: query.email, phone: query.number, message: query.message  }),
     }),
   ]);
 

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      @font-face {
+        font-family: "Playfair Display";
+        src: url("https://assets.example.com/fonts/playfair-bold.woff2") format("woff2");
+        font-weight: 700;
+        font-style: normal;
+      }
+    </style>
+  </head>
+  <body style="margin: 0; padding: 0; background-color: #FFF8E7;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#FFF8E7">
+      <tr>
+        <td align="center" style="padding: 24px 12px;">
+          <table role="presentation" align="center" width="100%" cellspacing="0" cellpadding="0" bgcolor="#FFFFFF" style="width: 100%; max-width: 660px; background-color: #FFFFFF;">
+            <tr>
+              <td align="left" style="padding: 20px 16px; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.5; color: #333333; overflow-wrap: anywhere;">
+                <div style="text-align: center;">
+                  <img src="https://public.manualidades-el-arca.com/logo-text-alt.png" alt="Manualidades El Arca" width="500" style="width: 100%; max-width: 500px; height: auto;">
+                </div>
+                <h1 style="margin: 16px 0; padding: 12px; background-color: #D4516A; color: #FFFFFF; text-align: center; font-size: 24px; line-height: 1.25;">Recibimos tu lista de deseos</h1>
+                <h2 style="margin: 16px 0 8px; font-size: 20px;">Hola, Equipo:</h2>
+                <p style="margin: 0 0 12px; text-align: center;">¡Tenemos nuevos posibles clientes!</p>
+                <p style="margin: 0 0 16px;">
+                  Hemos recibido una nueva solicitud para empezar un pedido, te dejo los detalles aquí abajo:
+                </p>
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width: 100%; table-layout: fixed;">
+                    <tr>
+                        <td width="20%" valign="top" bgcolor="#FFF5F7" style="padding: 12px 0 12px 12px; overflow-wrap: anywhere; word-wrap: break-word;">
+                            <strong>Nombre:</strong>
+                        </td>
+                        <td  valign="top" bgcolor="#FFF5F7" style="padding: 12px 0 12px 12px; overflow-wrap: anywhere; word-wrap: break-word;">
+                            {{name}}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="20%" valign="top" bgcolor="#FFF5F7" style="padding: 12px 0 12px 12px; overflow-wrap: anywhere; word-wrap: break-word;">
+                            <strong>Número:</strong>
+                        </td>
+                        <td  valign="top" bgcolor="#FFF5F7" style="padding: 12px 0 12px 12px; overflow-wrap: anywhere; word-wrap: break-word;">
+                            {{email}}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="20%" valign="top" bgcolor="#FFF5F7" style="padding: 12px 0 12px 12px; overflow-wrap: anywhere; word-wrap: break-word;">
+                            <strong>correo:</strong>
+                        </td>
+                        <td  valign="top" bgcolor="#FFF5F7" style="padding: 12px 0 12px 12px; overflow-wrap: anywhere; word-wrap: break-word;">
+                            {{phone}}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="30%" valign="top" bgcolor="#FFF5F7" style="padding: 12px 0 12px 12px; overflow-wrap: anywhere; word-wrap: break-word;">
+                            <strong>mensaje:</strong>
+                        </td>
+                        <td width="30%" valign="top" bgcolor="#FFF5F7" style="padding: 12px 0 12px 12px; overflow-wrap: anywhere; word-wrap: break-word;">
+                            {{message}}
+                        </td>
+                    </tr>
+                </table>
+                {{#if products}}
+                  <p style="margin: 0 0 12px;">Estos son los productos que le interesan:</p>
+                  {{#each products}}
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width: 100%; table-layout: fixed;">
+                      <tr>
+                        {{#if image.url}}
+                          <td width="30%" valign="top" bgcolor="#FFF5F7" style="padding: 12px 0 12px 12px;">
+                            <img src="{{image.url}}" alt="{{name}}" width="100" style="display: block; width: 100%; max-width: 100px; height: auto;">
+                          </td>
+                        {{/if}}
+                        <td valign="top" bgcolor="#FFF5F7" style="padding: 12px; overflow-wrap: anywhere; word-wrap: break-word;">
+                          <strong style="color: #D4516A;">{{name}}</strong>
+                          <p style="margin: 4px 0 0; color: #555555;">{{description}}</p>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td{{#if image.url}} colspan="2"{{/if}} height="12" style="font-size: 0; line-height: 0;">&nbsp;</td>
+                      </tr>
+                    </table>
+                  {{/each}}
+                {{else}}
+                  <p style="margin: 0 0 16px;">No se seleccionaron productos.</p>
+                {{/if}}
+                <p style="margin: 0; padding: 12px; background-color: #D4516A; text-align: center; color: #FFFFFF;">Gracias por tu interés, El equipo de El Arca</p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
