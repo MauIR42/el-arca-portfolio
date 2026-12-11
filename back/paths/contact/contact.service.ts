@@ -18,13 +18,14 @@ type ContactRequestData = {
     message: string;
 };
 
-export async function sendInquiry(query: ContactOrderQuery) {
+export async function sendInquiry(query: ContactOrderQuery): Promise<void> {
   const apiKey = process.env.RESEND_KEY;
   const teamEmail = process.env.CONTACT_TEAM_EMAIL;
   if (!apiKey) throw new Error("RESEND_KEY is required");
   if (!teamEmail) throw new Error("CONTACT_TEAM_EMAIL is required");
 
   
+  // throw new Error("Resend did not accept both wishlist emails");
 
   const renderContactResponse = Handlebars.compile<ContactResponseData>(
     readFileSync(
@@ -43,23 +44,19 @@ export async function sendInquiry(query: ContactOrderQuery) {
   const products = await listById(query.products);
   const resend = new Resend(apiKey);
 
-
-
-
   const [customer, team] = await Promise.all([
     resend.emails.send({
       from: teamEmail,
       to: query.email,
       subject: "¡Hola! Recibimos tu mensaje",
       html: renderContactResponse({ name: query.name, products }),
-      // ...buildCustomerConfirmation(query.name, products),
     }),
     resend.emails.send({
       from: teamEmail,
       to: teamEmail,
       replyTo: query.email,
       subject: "¡Tenemos un nuevo posible cliente!",
-      html: renderContactRequest({ name: query.name, products, email: query.email, phone: query.number, message: query.message  }),
+      html: renderContactRequest({ name: query.name, products, email: query.email, phone: query.phone, message: query.message  }),
     }),
   ]);
 

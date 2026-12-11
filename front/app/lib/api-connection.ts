@@ -1,6 +1,7 @@
 // front/app/lib/api.server.ts
 import "server-only";
 
+
 export async function apiFetch<T>(
   path: `/api/${string}`,
   options: RequestInit = {},
@@ -22,11 +23,12 @@ export async function apiFetch<T>(
   return response.json() as Promise<T>;
 }
 
-export async function apiPost<T>(
+export async function apiPost(
   path: `/api/${string}`,
-  options: RequestInit = {},
-  body: Object
-): Promise<T> {
+  body: Object,
+  options: RequestInit = {}
+  
+): Promise<Response> {
   console.log(path)
   const baseUrl = process.env.API_BASE_URL;
   if (!baseUrl) throw new Error("API_BASE_URL is required");
@@ -41,10 +43,5 @@ export async function apiPost<T>(
     headers,
     body: JSON.stringify(body)
   });
-
-  if (!response.ok) {
-    throw new Error(`Express request failed (${response.status}): ${path}`);
-  }
-
-  return response.json() as Promise<T>;
+  return response;
 }

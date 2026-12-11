@@ -5,11 +5,13 @@ Here we want to add the second layer of the project by adding sessions for admin
 
 ### Security / user admins Sprint 2
         - add cors to only access from client and backend
-        - add sessions to logged users
+        - add sessions to logged users:
+            - user sends POST v1/auth/ with user_id and user_pass
             - add login interactivity
             - add session on cookie ?
             - create the react context to hold the session on memory ? (how do we check if the user is auth or not)
-            - logout service
+            - logout service:
+                - send POST /v1/auth/sign-out -> remove the token and destroy the cookie
 
             - flow: 
                 - login:

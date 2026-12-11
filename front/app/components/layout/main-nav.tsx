@@ -32,7 +32,7 @@ export default  function MainNav() {
                     <li className="m-0 hover:text-primaryhover"><Link href="/contact">Contacto <OrderBadgeCount></OrderBadgeCount></Link></li>
                 </nav> 
                 <div className="hidden xl:block"><SocialMedias /></div>
-                {/* <FloatingMenu
+                <FloatingMenu
                         trigger={<TbUser className="text-2xl text-gray-500 transition-colors hover:text-primaryhover" />}
                         >
                             <div className='absolute right-0 top-full z-50 mt-3 w-64 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl bg-white shadow-2xl'>
@@ -54,7 +54,7 @@ export default  function MainNav() {
                                     </a>
                                 </div>
                             </div>
-                </FloatingMenu> */}
+                </FloatingMenu>
             </div>
             
         </div>)

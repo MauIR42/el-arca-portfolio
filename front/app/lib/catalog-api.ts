@@ -29,7 +29,9 @@ export async function getTags() : Promise<Tag[]>{
     return apiFetch("/api/v1/tag/all")
 }
 
-export function getCategories() : Promise<Category[]>{
+export async function getCategories() : Promise<Category[]>{
+    "use cache";
+    cacheLife("hours");
     return apiFetch("/api/v1/category/all")
 }
 
