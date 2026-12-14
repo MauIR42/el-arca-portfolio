@@ -6,6 +6,23 @@ import { tagRouter } from './paths/tag/tag.routes.ts';
 import { categoryRouter } from './paths/category/category.routes.ts';
 import { contactRouter } from './paths/contact/contact.routes.ts';
 import { authRouter } from './paths/auth/auth.routes.ts';
+import session from 'express-session';
+import connectPgSimple from 'connect-pg-simple';
+import pg from 'pg';
+import { userRouter } from './paths/user/user.routes.ts';
+
+ 
+const { Pool } = pg;
+
+const pgPool = new Pool({
+  connectionString: process.env.DATABASE_URL!,
+  max: 20,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 2000,
+  maxLifetimeSeconds: 60,
+})
+
+const PgSession = connectPgSimple(session);
 
 
 export const app: Express = express();
@@ -18,9 +35,27 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use(session({
+    store: new PgSession({
+       pool: pgPool,
+      createTableIfMissing: true,
+
+    }),
+    secret: process.env.SESSION_SECRET!,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: 1000 * 60 * 60 * 24,
+  },
+}))
+
 app.use("/api/v1/product", productRouter);
 app.use("/api/v1/category", categoryRouter);
 app.use("/api/v1/tag", tagRouter);
 app.use("/api/v1/contact", contactRouter);
 app.use("/api/v1/auth", authRouter);
+app.use("/api/v1/user", userRouter);
 

@@ -93,3 +93,63 @@ export const productTagsTable = pgTable("product_tag", {
     columns: [table.productId, table.tagId]
   }),
 ]);
+
+
+export const UserTable = pgTable("users", {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  email: varchar({ length: 255 }).notNull().unique(),
+  emailVerifiedAt: timestamp("email_verified_at",{precision: 3, withTimezone: true }), //precision es el numero de fraccionales
+  passwordHash: text("password_hash").notNull(),
+  name: varchar({ length: 255 }).notNull(),
+  phone: varchar({ length: 255 }).notNull(),
+  createdAt: timestamp("created_at",{precision: 3, withTimezone: true }).defaultNow(), //precision es el numero de fraccionales
+  updatedAt: timestamp("updated_at",{precision: 3, withTimezone: true }).notNull().defaultNow().$onUpdate(() => new Date()), //precision es el numero de fraccionales
+  active: boolean().notNull().default(true),
+  lastLoginAt: timestamp("last_login_at",{precision: 3, withTimezone: true }),
+});
+
+export const RoleTable = pgTable("roles", {
+  name: varchar({ length: 255 }).notNull().unique(),
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  createdAt: timestamp("created_at",{precision: 3, withTimezone: true }).defaultNow(), //precision es el numero de fraccionales
+  updatedAt: timestamp("updated_at",{precision: 3, withTimezone: true }).notNull().defaultNow().$onUpdate(() => new Date()), //precision es el numero de fraccionales
+  active: boolean().notNull().default(true),
+  description: text().notNull()
+});
+
+export const UserRoleTable = pgTable("user_role", {
+  userId: integer("user_id").notNull().references(()=> UserTable.id),
+  roleId: integer("role_id").notNull().references(()=> RoleTable.id),
+  createdAt: timestamp("created_at",{precision: 3, withTimezone: true }).defaultNow(), //precision es el numero de fraccionales
+  updatedAt: timestamp("updated_at",{precision: 3, withTimezone: true }).notNull().defaultNow().$onUpdate(() => new Date()), //precision es el numero de fraccionales
+  active: boolean().notNull().default(true),
+}, (table) => [
+  primaryKey({
+    name: "user_role_pk",
+    columns: [table.userId, table.roleId]
+  }),
+]);
+
+export const PermissionTable = pgTable("permission", {
+  name: varchar({ length: 255 }).notNull().unique(),
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  createdAt: timestamp("created_at",{precision: 3, withTimezone: true }).defaultNow(), //precision es el numero de fraccionales
+  updatedAt: timestamp("updated_at",{precision: 3, withTimezone: true }).notNull().defaultNow().$onUpdate(() => new Date()), //precision es el numero de fraccionales
+  active: boolean().notNull().default(true),
+  description: text().notNull()
+});
+
+export const RolePermissionTable = pgTable("role_permission", {
+  permissionId: integer("permission_id").notNull().references(()=> PermissionTable.id),
+  roleId: integer("role_id").notNull().references(()=> RoleTable.id),
+  createdAt: timestamp("created_at",{precision: 3, withTimezone: true }).defaultNow(), //precision es el numero de fraccionales
+  updatedAt: timestamp("updated_at",{precision: 3, withTimezone: true }).notNull().defaultNow().$onUpdate(() => new Date()), //precision es el numero de fraccionales
+  active: boolean().notNull().default(true),
+}, (table) => [
+  primaryKey({
+    name: "role_permission_pk",
+    columns: [table.roleId, table.permissionId]
+  }),
+]);
+
+
