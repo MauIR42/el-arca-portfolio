@@ -1,10 +1,10 @@
 import type { NextFunction, Request, Response } from 'express';
 
 import * as contactService from './contact.service'
-import type { ContactOrderQuery } from './contact.schemas';
+import type { ContactOrder } from "@el-arca/shared/schemas/contact";
 
 type Locals = {
-  validatedQuery: ContactOrderQuery;
+  validatedQuery: ContactOrder;
 };
 
 export async function sendFirstContact(

@@ -1,20 +1,17 @@
+"use server";
 import { passAuth } from "@/app/lib/auth-api";
 
-// import * as  z from "zod";
 export async function loginWithPassword(form: FormData){
-    let upstream = await passAuth(form);
-    const headers = new Headers();
-    
-    for (const cookie of upstream.headers.getSetCookie()) {
-        headers.append("Set-Cookie", cookie);
-    }
-
-    return Response.json(await upstream.json(), {
+    const upstream = await passAuth(form);
+    return {
+        ok: upstream.ok,
         status: upstream.status,
-        headers,
-    });
+        data: await upstream.json(),
+    };
 }
 
 export async function loginWithGoogle(){
 
 }
+
+

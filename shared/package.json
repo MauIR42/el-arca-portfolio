@@ -1,0 +1,16 @@
+{
+  "name": "@el-arca/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./permissions": "./src/constants/permissions.ts",
+    "./user": "./src/types/user.ts",
+    "./schemas/*": "./src/schemas/*.schemas.ts",
+    "./types/*": "./src/types/*.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

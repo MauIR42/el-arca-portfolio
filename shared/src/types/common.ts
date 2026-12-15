@@ -20,6 +20,18 @@ export type JsonValue =
         order?:number
     }
 
+    export type ImageDB = {
+        id: number;
+        sortOrder: number | null;
+        altText: string | null;
+        media: {
+            bucket: string;
+            objectKey: string;
+            width: number | null;
+            height: number | null;
+        };
+    }
+
 export interface BaseCatalog {
     name: string,
     id: number,

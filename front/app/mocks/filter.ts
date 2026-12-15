@@ -1,4 +1,4 @@
-import { FilterConfig } from "../types/filter";
+import type { FilterConfig } from "@el-arca/shared/types/filter";
 
 
 export const filters: FilterConfig[] =  [

@@ -11,6 +11,9 @@ importers:
       '@aws-sdk/client-s3':
         specifier: ^3.1185.0
         version: 3.1185.0
+      '@el-arca/shared':
+        specifier: link:../shared
+        version: link:../shared
       argon2:
         specifier: ^0.45.3
         version: 0.45.3

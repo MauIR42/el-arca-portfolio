@@ -166,6 +166,9 @@ importers:
 
   .:
     dependencies:
+      '@el-arca/shared':
+        specifier: link:../shared
+        version: link:../shared
       clsx:
         specifier: ^2.1.1
         version: 2.1.1

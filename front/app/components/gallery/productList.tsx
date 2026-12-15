@@ -6,12 +6,12 @@ import useEmblaCarousel from 'embla-carousel-react'
 import Image from "next/image";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa";
 import clsx from "clsx";
-import type { Product, Tag } from "../../types/product";
 import { FaHeart } from "react-icons/fa";
 import { FaRegHeart } from "react-icons/fa";
 import TagList from "./pill";
 import { useOrderDraft } from "@/app/context/order-context";
-import { PagginationResponse } from "@/app/types/common";
+import type { PagginationResponse } from "@el-arca/shared/types/common";
+import type { Product, Tag } from "@el-arca/shared/types/product";
 
 
 function ProductCarousel({images, name}: {images: Product["images"], name:string}) {

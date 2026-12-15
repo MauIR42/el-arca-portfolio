@@ -1,14 +1,15 @@
 ﻿import type { Timestamp } from "./common";
 
-export type User = {
+export interface User {
     id: number;
+    createdAt: Timestamp;
+    updatedAt: Timestamp;
+    active: boolean;
     email: string;
     password: string;
     name: string;
     phone: string;
-    createdAt: Timestamp;
-    updatedAt: Timestamp;
-};
+}
 
 export type RestorePasswordToken = {
     token: string;

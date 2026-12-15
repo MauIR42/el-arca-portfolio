@@ -1,4 +1,4 @@
-import { Order } from "@/app/types/order";
+import type { Order } from "@el-arca/shared/types/order";
 import OrderList from "./components/order-list";
 
 

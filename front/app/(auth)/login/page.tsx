@@ -30,7 +30,7 @@ export default function Home(){
 
                         <div className="text-center mt-6 text-sm">
                                 ¿No tienes una cuenta? 
-                                <a className="cursor-pointer text-primary"> Crea una</a>
+                                <a className="cursor-pointer text-primary" href="/signup"> Crea una</a>
                         </div>
                         <div className="flex justify-center mt-7">
                             <a href="/" className="text-sm text-gray-400 hover:text-gray-600 transition-colors text-center">

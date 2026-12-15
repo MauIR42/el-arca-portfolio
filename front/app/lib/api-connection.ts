@@ -1,11 +1,11 @@
 // front/app/lib/api.server.ts
 import "server-only";
-
+import { type ApiResponse } from '@el-arca/shared/types/api';
 
 export async function apiFetch<T>(
   path: `/api/${string}`,
   options: RequestInit = {},
-): Promise<T> {
+): Promise<ApiResponse<T>> {
   const baseUrl = process.env.API_BASE_URL;
   if (!baseUrl) throw new Error("API_BASE_URL is required");
 
@@ -15,20 +15,34 @@ export async function apiFetch<T>(
     ...options,
     headers,
   });
+  console.log(response)
 
   if (!response.ok) {
     throw new Error(`Express request failed (${response.status}): ${path}`);
   }
 
-  return response.json() as Promise<T>;
+  return response.json();
 }
 
-export async function apiPost(
+export async function apiFetchData<T>(
+  path: `/api/${string}`,
+  options: RequestInit = {},
+): Promise<T> {
+  const response = await apiFetch<T>(path, options);
+
+  if (!response.success) {
+    throw new Error(response.message);
+  }
+
+  return response.data;
+}
+
+export async function apiPost<T>(
   path: `/api/${string}`,
   body: Object,
   options: RequestInit = {}
   
-): Promise<Response> {
+): Promise<ApiResponse<T>> {
   console.log(path)
   const baseUrl = process.env.API_BASE_URL;
   if (!baseUrl) throw new Error("API_BASE_URL is required");
@@ -36,12 +50,12 @@ export async function apiPost(
   const headers = new Headers(options.headers);
   headers.set("Accept", "application/json");
   headers.set("Content-Type", "application/json");
-  console.log(new URL(path, baseUrl))
+  // console.log(new URL(path, baseUrl))
   const response = await fetch(new URL(path, baseUrl), {
     method: "POST",
     ...options,
     headers,
     body: JSON.stringify(body)
   });
-  return response;
+  return response.json();
 }

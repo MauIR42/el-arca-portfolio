@@ -1,32 +1,25 @@
 "use server";
-
-import type { OrderDraftItem } from "@/app/context/order-context";
+import * as z from "zod";
 import { sendContactEmail } from "@/app/lib/contact-api";
-import * as z from 'zod';
-const contactEmailBody = z.strictObject({
-    name: z.string("El nombre es requerido"),
-    email: z.email("Proporcionar un email valido"),
-    phone: z.string().transform((value) => value.replace(/[\s.()-]/g, "")).pipe(z.string().regex(/^(?:\+?52)?\d{10}$/,  "Ingresa un número de 10 dígitos, con o sin +52.")),
-    message: z.string("Envía un mensaje en el correo")
-})
-export type FormEmailBody = z.infer<typeof contactEmailBody>
-export type ContactEmailBody = FormEmailBody & { products: number[] };
+import {
+  contactOrderSchema,
+} from "@el-arca/shared/schemas/contact";
 
-type ValidationResult =
-    | { ok: true }
-    | { ok: false; fieldErrors: Partial<Record<string, string[]>> };
-
+import {
+  type ValidationResult
+} from "@el-arca/shared/schemas/common";
 
 export async function submitContactRequest(formData: FormData, items: number[]): Promise<ValidationResult> {
-    let errors: Record<string,string> = {};
     let obj = {
         name : formData.get("name"),
         email : formData.get("email"),
         phone : formData.get("phone"),
-        message : formData.get("message")
+        message : formData.get("message"),
+        products: items
     }
-    const result = contactEmailBody.safeParse(obj);
+    const result = contactOrderSchema.safeParse(obj);
     console.log(result);
+    console.log(obj);
     if (!result.success) {
         return {
             ok: false,

@@ -1,4 +1,4 @@
-import { Product } from "../types/product"
+import type { Product } from "@el-arca/shared/types/product"
 
 export const products: Product[] =[{
         id: 1,

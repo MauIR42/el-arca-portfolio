@@ -15,10 +15,10 @@ export const productTable = pgTable("product", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   name: varchar({ length: 255 }).notNull(),
   dimensions: jsonb("dimensions").$type<Dimensions>().notNull(),
-  minimumQuantity: integer("minimum_quantity"),
+  minimumQuantity: integer("minimum_quantity").notNull().default(1),
   description: text("description").notNull(),
-  basePrice: integer("base_price"),
-  active: boolean(),
+  basePrice: integer("base_price").notNull().default(1),
+  active: boolean().notNull().default(true),
   categoryId: integer("category_id").notNull().references(()=> categoryTable.id)
 
 });
@@ -77,7 +77,7 @@ export const tagTable = pgTable("tag", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   name: varchar({ length: 255 }).notNull(),
   slug: varchar({ length: 255 }).notNull(),
-  active: boolean(),
+  active: boolean().notNull().default(true),
   createdAt: timestamp("created_at",{precision: 3, withTimezone: true }).defaultNow(), //precision es el numero de fraccionales
   updatedAt: timestamp("updated_at",{precision: 3, withTimezone: true }).defaultNow() //precision es el numero de fraccionales
 

@@ -2,7 +2,8 @@
 import { useOrderDraft } from "@/app/context/order-context";
 import { SubmitEvent, useState } from "react";
 import { LuSend } from "react-icons/lu";
-import { FormEmailBody, submitContactRequest } from "../actions";
+import { submitContactRequest } from "../actions";
+import type { ContactOrder } from "@el-arca/shared/schemas/contact";
 
 type sendStatus = "idle" | "sending" | "success" | "error";
 
@@ -16,14 +17,16 @@ export default function ContactForm(){
     };
 
     const [status,setStatus] = useState<sendStatus>("idle");
-    const [errors, setErrors] = useState<Partial<Record<keyof FormEmailBody, string>>>({})
+    const [errors, setErrors] = useState<Partial<Record<keyof ContactOrder, string>>>({})
     const { items } = useOrderDraft();
     async function onSubmit(event: SubmitEvent<HTMLFormElement>){
         event.preventDefault();
         setStatus("sending");
-        let form = new FormData(event.currentTarget)
+        let form = new FormData(event.currentTarget);
+        console.log(form)
         try{
             const localEval = await submitContactRequest(form, items.map( item => item.product.id));
+            console.log(localEval)
             if (!localEval.ok) {
                 setErrors(localEval.fieldErrors);
                 setStatus("idle");

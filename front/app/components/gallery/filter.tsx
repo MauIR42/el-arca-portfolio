@@ -4,7 +4,7 @@ import clsx from "clsx";
 import { ReadonlyURLSearchParams, usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import DualRangeSlider from "../ui/DualRangeSlider";
-import { FilterConfig, ListFilterConfig, RangeFilterConfig } from "@/app/types/filter";
+import type { FilterConfig, ListFilterConfig, RangeFilterConfig } from "@el-arca/shared/types/filter";
 import TagList from "./pill";
 
 

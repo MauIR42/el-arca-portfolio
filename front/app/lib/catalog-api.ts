@@ -1,9 +1,12 @@
-import { PagginationResponse } from "../types/common";
-import { FilterConfig } from "../types/filter";
-import { Category, Product, Tag } from "../types/product";
-import { apiFetch } from "./api-connection";
+// import { PagginationResponse } from "../types/common";
+// import { FilterConfig } from "../types/filter";
+// import { Category, Product, Tag } from "../types/product";
+import { PagginationResponse } from "@el-arca/shared/types/common";
+import { apiFetch, apiFetchData } from "./api-connection";
 
 import { cacheLife } from "next/cache";
+import { Category, Product, Tag } from "@el-arca/shared/types/product";
+import { FilterConfig } from "@el-arca/shared/types/filter";
 
 export type GallerySearchParams = Record<string, string | string[] | undefined>;
 
@@ -20,19 +23,19 @@ export async function getProducts(params: GallerySearchParams = {}): Promise<Pag
         query.append("tags", tag);
     }
     const search = query.toString();
-    return apiFetch(search ? `/api/v1/product/?${search}` : "/api/v1/product/");
+    return apiFetchData<PagginationResponse<Product>>(search ? `/api/v1/product/?${search}` : "/api/v1/product/");
 }
 
 export async function getTags() : Promise<Tag[]>{
     "use cache";
     cacheLife("hours");
-    return apiFetch("/api/v1/tag/all")
+    return apiFetchData<Tag[]>("/api/v1/tag/all")
 }
 
 export async function getCategories() : Promise<Category[]>{
     "use cache";
     cacheLife("hours");
-    return apiFetch("/api/v1/category/all")
+    return apiFetchData<Category[]>("/api/v1/category/all")
 }
 
 export async function getGalleryFilters() : Promise<FilterConfig[]> {

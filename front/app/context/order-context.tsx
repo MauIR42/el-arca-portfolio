@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState } from "react";
-import type { Product } from "@/app/types/product";
+import type { Product } from "@el-arca/shared/types/product";
 
 export type OrderDraftItem = {
   product: Product;

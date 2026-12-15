@@ -1,7 +1,6 @@
 import { Resend } from "resend";
 import { listById } from "../product/products.service";
-import { buildCustomerConfirmation, buildTeamNotification } from "./contact-email.templates";
-import type { ContactOrderQuery } from "./contact.schemas";
+import type { ContactOrder } from "@el-arca/shared/schemas/contact";
 import Handlebars from "handlebars";
 import fs, { readFileSync } from "node:fs";
 
@@ -18,7 +17,7 @@ type ContactRequestData = {
     message: string;
 };
 
-export async function sendInquiry(query: ContactOrderQuery): Promise<void> {
+export async function sendInquiry(query: ContactOrder): Promise<void> {
   const apiKey = process.env.RESEND_KEY;
   const teamEmail = process.env.CONTACT_TEAM_EMAIL;
   if (!apiKey) throw new Error("RESEND_KEY is required");
