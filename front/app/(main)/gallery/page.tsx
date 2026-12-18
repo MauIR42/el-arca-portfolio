@@ -1,9 +1,9 @@
 
 
 import { Suspense } from "react";
-import Filter, { FilterPills } from "../../components/gallery/filter";
-import Search from "../../components/gallery/search-bar";
-import ProductList from "../../components/gallery/productList";
+import Filter, { FilterPills } from "./components/filter";
+import Search from "./components/search-bar";
+import ProductList from "./components/productList";
 import type { FilterConfig } from "@el-arca/shared/types/filter";
 import { getProducts, getGalleryFilters, type GallerySearchParams } from "@/app/lib/catalog-api";
 import ProductGridSkeleton from "@/app/components/skelletons/grid";

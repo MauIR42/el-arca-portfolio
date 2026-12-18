@@ -118,7 +118,9 @@ export const RoleTable = pgTable("roles", {
 });
 
 export const UserRoleTable = pgTable("user_role", {
-  userId: integer("user_id").notNull().references(()=> UserTable.id),
+  userId: integer("user_id").notNull().references(()=> UserTable.id, {
+    onDelete: "cascade"
+  }),
   roleId: integer("role_id").notNull().references(()=> RoleTable.id),
   createdAt: timestamp("created_at",{precision: 3, withTimezone: true }).defaultNow(), //precision es el numero de fraccionales
   updatedAt: timestamp("updated_at",{precision: 3, withTimezone: true }).notNull().defaultNow().$onUpdate(() => new Date()), //precision es el numero de fraccionales

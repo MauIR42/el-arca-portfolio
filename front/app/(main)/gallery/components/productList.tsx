@@ -1,7 +1,7 @@
 'use client';
 import { Suspense, useEffect, useState } from "react"
 import Pagination from "./paggination"
-import PaginationSkeleton from "../skelletons/paggination";
+import PaginationSkeleton from "../../../components/skelletons/paggination";
 import useEmblaCarousel from 'embla-carousel-react'
 import Image from "next/image";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa";

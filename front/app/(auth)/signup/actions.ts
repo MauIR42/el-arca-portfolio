@@ -15,7 +15,7 @@ export async function signUpUser(
   const result = signupSchema.safeParse({
     email: actionPayload.get("email"),
     password: actionPayload.get("password"),
-    confirmPassword: actionPayload.get("confirm-password"),
+    confirmPassword: actionPayload.get("confirmPassword"),
     name: actionPayload.get("name"),
     phone: actionPayload.get("phone"),
   });

@@ -5,5 +5,7 @@ import { authQuery } from "./auth.schemas";
 
 export const authRouter = express.Router();
 
+
 authRouter.post("/login", express.json(), validateQuery(authQuery, "body"), authController.auth);
-authRouter.post("/re-validate", express.json(), authController.auth);
+authRouter.get("/me", authController.me);
+authRouter.post("/logout", authController.logout);

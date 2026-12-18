@@ -15,7 +15,6 @@ export async function apiFetch<T>(
     ...options,
     headers,
   });
-  console.log(response)
 
   if (!response.ok) {
     throw new Error(`Express request failed (${response.status}): ${path}`);
@@ -43,6 +42,15 @@ export async function apiPost<T>(
   options: RequestInit = {}
   
 ): Promise<ApiResponse<T>> {
+  let response = await apiPostRaw(path,body,options);
+  return response.json();
+}
+
+export async function apiPostRaw<T>(
+  path: `/api/${string}`,
+  body: Object,
+  options: RequestInit = {}
+): Promise<Response>{
   console.log(path)
   const baseUrl = process.env.API_BASE_URL;
   if (!baseUrl) throw new Error("API_BASE_URL is required");
@@ -57,5 +65,6 @@ export async function apiPost<T>(
     headers,
     body: JSON.stringify(body)
   });
-  return response.json();
+  return response
+
 }

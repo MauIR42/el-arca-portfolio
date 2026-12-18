@@ -3,7 +3,7 @@ import { config } from "dotenv";
 import { Pool } from "pg";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { defineRelations } from "drizzle-orm";
-import { categoryTable, productTable, productTagsTable, tagTable, mediaTable, productImageTable } from "./schema";
+import { categoryTable, productTable, productTagsTable, tagTable, mediaTable, productImageTable, UserTable, RoleTable, UserRoleTable, PermissionTable, RolePermissionTable } from "./schema";
 
 config({ path: fileURLToPath(new URL("../.env", import.meta.url)) });
 
@@ -17,7 +17,7 @@ export const pool = new Pool({
 });
 
 const relations = defineRelations(
-  { categoryTable, productTable, productTagsTable, tagTable, productImageTable, mediaTable },
+  { categoryTable, productTable, productTagsTable, tagTable, productImageTable, mediaTable, UserTable, RoleTable, UserRoleTable, PermissionTable, RolePermissionTable },
   (r) => ({
     productTable: {
       category: r.one.categoryTable({
@@ -41,6 +41,18 @@ const relations = defineRelations(
         optional: false,
       }),
     },
+    UserTable: {
+      roles: r.many.RoleTable({
+        from: r.UserTable.id.through(r.UserRoleTable.userId),
+        to: r.RoleTable.id.through(r.UserRoleTable.roleId)
+      })
+    },
+    RoleTable: {
+      permissions: r.many.PermissionTable({
+        from: r.RoleTable.id.through(r.RolePermissionTable.roleId),
+        to: r.PermissionTable.id.through(r.RolePermissionTable.permissionId)
+      })
+    }
   }),
 );
 

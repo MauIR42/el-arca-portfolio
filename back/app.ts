@@ -10,6 +10,7 @@ import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
 import pg from 'pg';
 import { userRouter } from './paths/user/user.routes.ts';
+import { errorHandler } from './middleware/error-handler.ts';
 
  
 const { Pool } = pg;
@@ -59,3 +60,4 @@ app.use("/api/v1/contact", contactRouter);
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/user", userRouter);
 
+app.use(errorHandler);

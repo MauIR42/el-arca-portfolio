@@ -1,14 +1,14 @@
 import Link from 'next/link'
 import { SocialMedias } from '../ui/socials'
 import { TbUser } from "react-icons/tb";
-import { PiSignIn } from "react-icons/pi";
-import { RiUserAddLine } from "react-icons/ri";
 import { FloatingMenu } from '../ui/floatingMenu';
 import { OrderBadgeCount } from './order-count-badge';
 import Image from "next/image";
- 
+import AccountMenu from './account-menu';
+import { Suspense } from 'react';
 
 export default  function MainNav() {
+
     return (
         <div className="sticky top-0 z-50 flex flex-col items-center gap-2 border-b border-gray-200 bg-white px-3 py-2 sm:px-6 lg:flex-row lg:justify-between lg:gap-6 lg:py-3">
             <div className="flex items-stretch gap-2">
@@ -34,26 +34,10 @@ export default  function MainNav() {
                 <div className="hidden xl:block"><SocialMedias /></div>
                 <FloatingMenu
                         trigger={<TbUser className="text-2xl text-gray-500 transition-colors hover:text-primaryhover" />}
-                        >
-                            <div className='absolute right-0 top-full z-50 mt-3 w-64 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl bg-white shadow-2xl'>
-                                <div className='text-black bg-white rounded-2xl max-w-500 p-2'>
-                                    <div className=' px-5 pt-5 pb-3 border-b border-gray-100'>
-                                        <p className='text-gray-700 text-sm'>¡Bienvenido a nuestra plataforma!</p>
-                                        <p className='text-gray-400 text-xs mt-0.5'>Inicia sesión para que puedas ver tus ordenes o crear una nueva</p>
-                                    </div>
-
-                                    <a className='flex items-center gap-3 px-5 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer'
-                                        href='/login'>
-                                        <PiSignIn className='text-center my-auto text-grey-100' color='grey'></PiSignIn>
-                                        <span className='text-sm'>Iniciar sesión</span>
-                                    </a>
-                                    <a className='flex items-center gap-3 px-5 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer'
-                                        href='/login'>
-                                        <RiUserAddLine className='text-center my-auto text-grey-100' color='grey'></RiUserAddLine>
-                                        <span className='text-sm'>Crear cuenta</span>
-                                    </a>
-                                </div>
-                            </div>
+                        >   
+                        <Suspense fallback={<div>hola</div>}>
+                            <AccountMenu></AccountMenu>
+                        </Suspense>
                 </FloatingMenu>
             </div>
             

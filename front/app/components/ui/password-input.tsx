@@ -3,10 +3,10 @@
 import { useState, useId, type ComponentProps } from "react";
 import { FiLock } from "react-icons/fi";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa6";
-
+import  InputErrors  from "./input-errors"
 type PasswordInputProps = Omit<ComponentProps<"input">, "type"> & {
   label?: string;
-  error?: string;
+  errors?: string[];
 };
 
 export function PasswordInput({
@@ -14,13 +14,14 @@ export function PasswordInput({
   name = "password",
   placeholder = "********",
   id,
-  error,
+  errors,
   className = "",
   ...props
 }: PasswordInputProps) {
   const [showPass, setShowPass] = useState(false);
   const generatedId = useId();
   const inputId = id ?? generatedId;
+  console.log(errors);
 
   return (
     <div className="mt-2">
@@ -43,12 +44,12 @@ export function PasswordInput({
           name={name}
           type={showPass ? "text" : "password"}
           placeholder={placeholder}
-          aria-invalid={!!error}
-          aria-describedby={error ? `${inputId}-error` : undefined}
+          aria-invalid={!!errors}
+          aria-describedby={errors ? `${inputId}-error` : undefined}
           className={`
             w-full pl-10 pr-12 py-3 border-2 rounded-xl
             focus:border-[#D4516A] focus:outline-none transition-colors
-            ${error ? "border-red-500" : "border-gray-200"}
+            ${errors ? "border-red-500" : "border-gray-200"}
             ${className}
           `}
         />
@@ -64,12 +65,7 @@ export function PasswordInput({
           {showPass ? <FaRegEyeSlash /> : <FaRegEye />}
         </button>
       </div>
-
-      {error && (
-        <p id={`${inputId}-error`} className="mt-1 text-xs text-red-500">
-          {error}
-        </p>
-      )}
+      <InputErrors error={errors}></InputErrors>
     </div>
   );
 }

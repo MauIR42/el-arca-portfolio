@@ -11,6 +11,11 @@ export interface User {
     phone: string;
 }
 
+export type UserAuth = Pick<User, "id" | "email" | "name"> & {
+    roles: Role[],
+    permissions: string[]
+}
+
 export type RestorePasswordToken = {
     token: string;
     userId: number;
@@ -25,7 +30,7 @@ export type UserRole = {
 
 export type Role = {
     id: number;
-    name: "Client" | "Administrator" | "Seller" | "tester";
+    name: string;
 };
 
 export type Permission = {

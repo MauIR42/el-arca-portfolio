@@ -1,4 +1,4 @@
-import { LoginForm } from "@/app/components/login/login-form";
+import { LoginForm } from "@/app/(auth)/login/components/login-form";
 import Image from "next/image";
 import { IoIosArrowRoundBack } from "react-icons/io";
 
@@ -38,8 +38,6 @@ export default function Home(){
                                 volver al inicio
                             </a>
                         </div>
-                        
-                        
                     </div>
                 </div>
                 

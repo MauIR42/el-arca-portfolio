@@ -2,7 +2,7 @@ import { IoCallOutline } from "react-icons/io5";
 import { SlLocationPin } from "react-icons/sl";
 import { MdOutlineMail } from 'react-icons/md';
 
-import WhislistSummary from "@/app/components/contact/whislist";
+import WhislistSummary from "@/app/(main)/contact/components/whislist";
 import { Suspense, SubmitEvent } from "react";
 import ContactForm from "./components/contact-form";
 

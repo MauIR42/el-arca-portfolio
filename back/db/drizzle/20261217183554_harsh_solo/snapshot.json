@@ -1,0 +1,152 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "bc75fc97-652f-4ede-8032-94064a3415ca",
+  "prevIds": [
+    "908f71ff-3aa3-4690-b486-2bbfe2b915da"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "product",
+        "minimum_quantity"
+      ],
+      "writes": [
+        "s|colprop|public.product.minimum_quantity.notNull",
+        "s|colprop|public.product.minimum_quantity.default"
+      ],
+      "reads": [
+        "n|tbl|public.product",
+        "n|sch|public",
+        "n|col|public.product.minimum_quantity"
+      ],
+      "sqlHash": "f54785bef5cd7a91"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "product",
+        "base_price"
+      ],
+      "writes": [
+        "s|colprop|public.product.base_price.notNull",
+        "s|colprop|public.product.base_price.default"
+      ],
+      "reads": [
+        "n|tbl|public.product",
+        "n|sch|public",
+        "n|col|public.product.base_price"
+      ],
+      "sqlHash": "ee772147644a799e"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "product",
+        "active"
+      ],
+      "writes": [
+        "s|colprop|public.product.active.notNull",
+        "s|colprop|public.product.active.default"
+      ],
+      "reads": [
+        "n|tbl|public.product",
+        "n|sch|public",
+        "n|col|public.product.active"
+      ],
+      "sqlHash": "7170b62e647c2597"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "tag",
+        "active"
+      ],
+      "writes": [
+        "s|colprop|public.tag.active.notNull",
+        "s|colprop|public.tag.active.default"
+      ],
+      "reads": [
+        "n|tbl|public.tag",
+        "n|sch|public",
+        "n|col|public.tag.active"
+      ],
+      "sqlHash": "f30ce0fa0654b34a"
+    },
+    {
+      "statementType": "recreate_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_role"
+      ],
+      "writes": [
+        "s|fk|public.user_role.user_role_user_id_users_id_fkey",
+        "n|fk|public.user_role.user_role_user_id_users_id_fkey",
+        "e|fk|public.user_role.user_role_user_id_users_id_fkey",
+        "n|con|public.user_role.user_role_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.user_role",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.user_role.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ],
+      "sqlHash": "2b2c039c771faa4d"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"product\",\"minimum_quantity\"]",
+      "set": {
+        "notNull": true,
+        "default": "1"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"product\",\"base_price\"]",
+      "set": {
+        "notNull": true,
+        "default": "1"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"product\",\"active\"]",
+      "set": {
+        "notNull": true,
+        "default": "true"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"tag\",\"active\"]",
+      "set": {
+        "notNull": true,
+        "default": "true"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "fks\u0000[\"public\",\"user_role\",\"user_role_user_id_users_id_fkey\"]",
+      "set": {
+        "onDelete": "CASCADE"
+      }
+    }
+  ]
+}
