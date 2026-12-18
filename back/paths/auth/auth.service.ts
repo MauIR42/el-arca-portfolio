@@ -12,7 +12,8 @@ export async function auth(username: string, password: string): Promise<UserAuth
     throw new ForbiddenError("Credenciales incorrectas")
   let permissions: any[] = [];
   let roles  = user.roles.map( (role) => {
-    permissions = role.permissions.concat(permissions);
+    permissions = permissions.concat(role.permissions.map(perm => perm.name));
+    console.log(permissions)
     return {id:role.id, name:role.name};
   });
   let userParsed = {

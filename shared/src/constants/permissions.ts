@@ -22,4 +22,8 @@ export const PERMISSIONS = {
     DELETE: "roles.delete",
     ASSIGN_PERMISSIONS: "roles.assign_permissions",
   },
+
+  ADMIN: {
+    READ: "admin.read"
+  }
 } as const;
