@@ -5,15 +5,16 @@ import Filter, { FilterPills } from "./components/filter";
 import Search from "./components/search-bar";
 import ProductList from "./components/productList";
 import type { FilterConfig } from "@el-arca/shared/types/filter";
-import { getProducts, getGalleryFilters, type GallerySearchParams } from "@/app/lib/catalog-api";
+import { getProducts, getGalleryFilters} from "@/app/lib/catalog-api";
 import ProductGridSkeleton from "@/app/components/skelletons/grid";
 import FilterSkeleton from "@/app/components/skelletons/filter";
 import SearchBarSkeleton from "@/app/components/skelletons/search-bar";
 import PillRow from "@/app/components/skelletons/pills";
+import { QueryParams } from "@/app/types/query-params";
 
 
 export type ProductUrlProps = {
-  searchParams?: Promise<GallerySearchParams>;
+  searchParams?: Promise<QueryParams>;
 }
 
 

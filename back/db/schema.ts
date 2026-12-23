@@ -6,6 +6,7 @@ export const categoryTable = pgTable("category", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   name: varchar({ length: 255 }).notNull(),
   slug: varchar({ length: 255 }).notNull(),
+  active: boolean().notNull().default(true),
   createdAt: timestamp("created_at",{precision: 3, withTimezone: true }).defaultNow(), //precision es el numero de fraccionales
   updatedAt: timestamp("updated_at",{precision: 3, withTimezone: true }).defaultNow() //precision es el numero de fraccionales
 

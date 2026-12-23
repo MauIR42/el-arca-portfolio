@@ -35,3 +35,4 @@ export const generatePagination = (currentPage: number, totalPages: number) => {
 export const removeFromArray = (array: any[], value: any) => {
   return array.filter((item) => item !== value);
 }
+

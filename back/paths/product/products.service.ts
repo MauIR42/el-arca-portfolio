@@ -7,17 +7,7 @@ import type { PagginationResponse } from "@el-arca/shared/types/common";
 
 export async function listPublic(query: ProductListQuery): Promise<PagginationResponse<Product>>{
     // await delay(7000)
-    const response = await productsRepository.findManyDetailed({
-    page: query.page,
-    limit: query.limit,
-    filters: {
-        search: query.query,
-        category: query.category,
-        tags: query.tags,
-        priceMin: query.price_min,
-        priceMax: query.price_max,
-    }
-  });
+    const response = await productsRepository.findManyDetailed(query);
   const products: Product[] = response.items.map((product) => ({
     ...product,
     images: product.images.map(({ id, sortOrder, altText, media }) => ({

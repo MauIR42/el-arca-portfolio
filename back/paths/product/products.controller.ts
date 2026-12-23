@@ -5,12 +5,9 @@ import type { ProductListQuery } from './product.schemas';
 import { success, type ApiRes } from '@/shared/response';
 import type { PagginationResponse } from '@el-arca/shared/types/common';
 import type { Product } from '@el-arca/shared/types/product';
+import type { ListLocals } from '@/shared/schemas';
 
-type ProductListLocals = {
-  validatedQuery: ProductListQuery;
-};
-
-export async function list(_req: Request, res: ApiRes<PagginationResponse<Product>, ProductListLocals>){
+export async function list(_req: Request, res: ApiRes<PagginationResponse<Product>, ListLocals<ProductListQuery>>){
     const products = await productsService.listPublic(res.locals.validatedQuery);
     res.json(success(products));
 }

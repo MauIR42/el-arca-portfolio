@@ -5,15 +5,9 @@ import { TbUser } from "react-icons/tb";
 import { GiWoodBeam } from "react-icons/gi";
 import { MdCategory } from "react-icons/md";
 import Image from "next/image";
+import { IconLink } from "./icon-link";
 
-export function CatalogItem({children, text, lref}: {children: React.ReactNode, text:string, lref:string}){
-    return (<Link href={`/admin/${lref}`} className="flex items-center justify-start w-full gap-4 px-3 py-2 cursor-pointer hover:bg-gray-100">
-        {/* <div className="w-8 h-4 text-gray-400"> */}
-            {children}
-        {/* </div> */}
-        <p className=" text-gray-500 text-sm ">{text}</p>
-    </Link>)
-}
+
 
 export default async function CatalogBar({className}: {className: string}){
     const allCatalogs = [
@@ -32,11 +26,11 @@ export default async function CatalogBar({className}: {className: string}){
             fill
             />
         </div>
-        <div className="mt-5">
-            {catalogs.includes("tag") && <CatalogItem lref="tag" text="Etiquetas"><CiShoppingTag className=" w-6 h-6 text-gray-400 " ></CiShoppingTag></CatalogItem>}
-            {catalogs.includes("category") && <CatalogItem lref="category" text="Categorias"><MdCategory className=" w-6 h-6 text-gray-400 " ></MdCategory></CatalogItem>}
-            {catalogs.includes("product") && <CatalogItem lref="product" text="Productos"><GiWoodBeam className=" w-6 h-6 text-gray-400 " ></GiWoodBeam></CatalogItem>}
-            {catalogs.includes("user") && <CatalogItem lref="user" text="Usuarios"><TbUser className=" w-6 h-6 text-gray-400 " ></TbUser></CatalogItem>}
+        <div className="mt-3 grid grid-cols-2 md:mt-5 md:grid-cols-1">
+            {catalogs.includes("tag") && <IconLink lref="tag" text="Etiquetas"><CiShoppingTag className=" w-6 h-6  " ></CiShoppingTag></IconLink>}
+            {catalogs.includes("category") && <IconLink lref="category" text="Categorias"><MdCategory className=" w-6 h-6  " ></MdCategory></IconLink>}
+            {catalogs.includes("product") && <IconLink lref="product" text="Productos"><GiWoodBeam className=" w-6 h-6  " ></GiWoodBeam></IconLink>}
+            {catalogs.includes("user") && <IconLink lref="user" text="Usuarios"><TbUser className=" w-6 h-6  " ></TbUser></IconLink>}
         </div>
         
     </aside>

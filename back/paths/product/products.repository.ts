@@ -1,15 +1,13 @@
 import { db } from "@/db/client"
 import { categoryTable, mediaTable, productImageTable, productTable, productTagsTable, tagTable } from "@/db/schema"
 import { and, asc, eq, exists, gte, ilike, inArray, lte, or, sql } from "drizzle-orm"
-import type { repositoryOptions } from "./product.schemas";
-import type { PagginationResponse } from "@el-arca/shared/types/common";
-import type { Product } from "@el-arca/shared/types/product";
+import type { ProductListQuery } from "./product.schemas";
 
 export async function findManyDetailed({
   page,
   limit,
   filters
-}: repositoryOptions) {
+}: ProductListQuery) {
 const { activeOnly, search, category, tags, priceMax, priceMin } = filters ?? {};
 const productFilter = (table: typeof productTable) => and(
     activeOnly ? eq(table.active, true) : undefined,

@@ -36,7 +36,7 @@ export default  function MainNav() {
                         trigger={<TbUser className="text-2xl text-gray-500 transition-colors hover:text-primaryhover" />}
                         >   
                         <Suspense fallback={<div>hola</div>}>
-                            <AccountMenu></AccountMenu>
+                            <AccountMenu section='app'></AccountMenu>
                         </Suspense>
                 </FloatingMenu>
             </div>

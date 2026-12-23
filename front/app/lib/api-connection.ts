@@ -1,6 +1,7 @@
 // front/app/lib/api.server.ts
 import "server-only";
 import { type ApiResponse } from '@el-arca/shared/types/api';
+import { QueryParams } from "../types/query-params";
 
 export async function apiFetch<T>(
   path: `/api/${string}`,
@@ -66,5 +67,12 @@ export async function apiPostRaw<T>(
     body: JSON.stringify(body)
   });
   return response
+}
 
+export function generateQueryParams(params: QueryParams){
+  const query = new URLSearchParams();
+  Object.keys(params).forEach( key => {
+    query.append(key, params[key]);
+  })
+  return  query.toString();
 }
