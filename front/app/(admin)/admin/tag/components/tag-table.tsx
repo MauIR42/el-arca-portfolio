@@ -5,6 +5,7 @@ import { ColumnDef, TableFeatures } from "@tanstack/react-table";
 import { PagginationResponse } from "@el-arca/shared/types/common";
 import Pagination from "@/app/(main)/gallery/components/paggination";
 import { ActionButtons } from "../../components/table-actions";
+import { TagForm } from "./tag-form";
 
 export default function TagTable({paginationData}:{paginationData: PagginationResponse<Tag>|undefined}){
     
@@ -28,7 +29,7 @@ export default function TagTable({paginationData}:{paginationData: PagginationRe
         id: 'actions',
         header: "Acciones",
         cell: ({row}) => (
-            <ActionButtons actions={{delete: true, edit: true}}></ActionButtons>
+            <ActionButtons<Tag> actions={{delete: true, edit: {type:'action', component: TagForm}}} rowData={row.original}></ActionButtons>
         ),
         enableSorting: false,
     }]

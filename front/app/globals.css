@@ -12,6 +12,17 @@
   --color-skybluegradientstop: #E5F4FF;
 }
 
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled){
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
 @theme inline {
   --font-sans: var(--font-inter);
   --font-heading: var(--font-playfair-display);
