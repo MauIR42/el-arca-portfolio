@@ -1,13 +1,9 @@
 
+import { FormComponentProps } from "@/app/types/component-prop";
 import Link from "next/link";
 import React, { useState } from "react";
 import { MdEdit } from "react-icons/md";
 import { MdDelete } from "react-icons/md";
-
-export type EditComponentProps<T> = {
-  data: T;
-  onClose: () => void;
-};
 
 type EditAction<T>  ={
     type: 'link',
@@ -15,7 +11,7 @@ type EditAction<T>  ={
 } |
 {
     type: 'action',
-    component: React.ComponentType<EditComponentProps<T>>
+    component: React.ComponentType<FormComponentProps<T>>
 
 }
 

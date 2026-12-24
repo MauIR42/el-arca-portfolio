@@ -1,10 +1,12 @@
 import { db } from "@/db/client";
 import { tagTable } from "@/db/schema";
 import type { BasicListQuery } from "@/shared/schemas";
+import type { Tag } from "@el-arca/shared/types/product";
 import { and, asc, desc, eq, ilike, or, SQL } from "drizzle-orm";
 import type { PgColumn } from "drizzle-orm/pg-core";
 
 type OrderByDict = Record<string,PgColumn>;
+type rawTag = typeof tagTable.$inferInsert & {id?: number | undefined};
 
 const orderBy: OrderByDict  = {
     id: tagTable.id,
@@ -49,9 +51,18 @@ function buildConditions(options: BasicListQuery): SQL | undefined {
 }
 
 function buildOrderBy(orderDict: OrderByDict, sort: string = 'id', direction: 'asc' | 'desc' | undefined ){
-    console.log(sort, direction)
     sort = sort ?? 'id'
     let func = direction == "desc" ? desc : asc;
     return func(orderDict[sort])
+}
 
+export async function create(raw: rawTag): Promise<Tag>{
+    let [tag] = await db.insert(tagTable).values(raw).returning({id:tagTable.id, name: tagTable.name, slug:tagTable.slug, active: tagTable.active});
+    return tag
+}
+
+export async function patch(id:number, raw: Partial<rawTag>): Promise<Tag>{
+
+    let [tag] = await db.update(tagTable).set(raw).where(and(eq(tagTable.id, id))).returning({id:tagTable.id, name: tagTable.name, slug:tagTable.slug, active: tagTable.active});
+    return tag
 }

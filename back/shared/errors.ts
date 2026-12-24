@@ -46,3 +46,9 @@ export class ValidationError extends AppError {
     super(message, 422, errors);
   }
 }
+
+export class BadRequestError extends AppError {
+  constructor(message: string, errors?: FieldErrors) {
+    super(message, 400, errors);
+  }
+}

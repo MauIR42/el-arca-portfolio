@@ -1,5 +1,4 @@
 import { hasPermissions } from "@/app/lib/authorization";
-import Link from "next/link";
 import { CiShoppingTag } from "react-icons/ci";
 import { TbUser } from "react-icons/tb";
 import { GiWoodBeam } from "react-icons/gi";
@@ -17,7 +16,6 @@ export default async function CatalogBar({className}: {className: string}){
         'user'
     ];
     const catalogs = await hasPermissions(allCatalogs, 'read');
-    console.log(catalogs)
     return <aside className={className + " bg-white p-5 px-3"}>
         <div className="relative w-full h-20 border-b-2 border-primary">
             <Image

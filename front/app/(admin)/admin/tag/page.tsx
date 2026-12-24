@@ -4,6 +4,8 @@ import TagTable from "./components/tag-table";
 import { Suspense } from "react";
 import CatalogToolbar from "../components/catalog-tool-bar";
 import { getPagingTags } from "@/app/lib/tag-api";
+import { IoIosAddCircle } from "react-icons/io";
+import { TagForm } from "./components/tag-form";
 
 export type UrlProps = {
   searchParams?: Record<string, string | string[] | undefined>;
@@ -15,7 +17,7 @@ export async function  TagCatalogLoader({props}: {props:UrlProps}){
     let data = await getPagingTags(propD);
     console.log("data: ", data);
     return (<>
-        <CatalogToolbar placeholder="Buscar etiqueta" action={<button > Agregar</button>} />
+        <CatalogToolbar placeholder="Buscar etiqueta" formComponent={TagForm} />
         <TagTable paginationData={data}/>
     </>)
 }
@@ -27,7 +29,7 @@ export default async function TagCatalog(props:UrlProps){
         <h1 className="text-xl font-bold">Etiquetas</h1>
         <Suspense fallback={
             <>
-                <CatalogToolbar placeholder="Buscar etiqueta" loading action={<button disabled> Agregar</button>} />
+                <CatalogToolbar placeholder="Buscar etiqueta" loading />
                 <TableSkelleton rows={10} columns={3} />
             </>
             }>

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const createUserSchema = z.strictObject({
-  email: z.email("Correo electrónico inválido"),
+  email: z.email("Correo electrónico inválido").lowercase(),
   password: z.string().min(8, "Mínimo 8 caracteres"),
   name: z.string().trim().min(1, "El nombre es requerido"),
   phone: z.string().trim().min(1, "El teléfono es requerido"),

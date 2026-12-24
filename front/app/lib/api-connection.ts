@@ -2,15 +2,21 @@
 import "server-only";
 import { type ApiResponse } from '@el-arca/shared/types/api';
 import { QueryParams } from "../types/query-params";
+import { getSession } from "./sessions";
+
+type MutationMethod = "POST" | "PATCH" | "PUT";
+
+type ApiRequestOptions = RequestInit & {
+    authenticated?: boolean;
+};
 
 export async function apiFetch<T>(
   path: `/api/${string}`,
-  options: RequestInit = {},
+  options: ApiRequestOptions = {},
 ): Promise<ApiResponse<T>> {
   const baseUrl = process.env.API_BASE_URL;
   if (!baseUrl) throw new Error("API_BASE_URL is required");
-
-  const headers = new Headers(options.headers);
+  const headers = await buildHeaders(options);
   headers.set("Accept", "application/json");
   const response = await fetch(new URL(path, baseUrl), {
     ...options,
@@ -26,7 +32,8 @@ export async function apiFetch<T>(
 
 export async function apiFetchData<T>(
   path: `/api/${string}`,
-  options: RequestInit = {},
+  options: ApiRequestOptions = {},
+
 ): Promise<T> {
   const response = await apiFetch<T>(path, options);
 
@@ -37,31 +44,40 @@ export async function apiFetchData<T>(
   return response.data;
 }
 
-export async function apiPost<T>(
+export async function apiPatch<T>(
   path: `/api/${string}`,
   body: Object,
-  options: RequestInit = {}
+  options: ApiRequestOptions = {}
   
 ): Promise<ApiResponse<T>> {
-  let response = await apiPostRaw(path,body,options);
+  let response = await apiRaw(path,body,options, 'PATCH');
   return response.json();
 }
 
-export async function apiPostRaw<T>(
+export async function apiPost<T>(
   path: `/api/${string}`,
   body: Object,
-  options: RequestInit = {}
+  options: ApiRequestOptions = {}
+  
+): Promise<ApiResponse<T>> {
+  let response = await apiRaw(path,body,options);
+  return response.json();
+}
+
+export async function apiRaw<T>(
+  path: `/api/${string}`,
+  body: Object,
+  options: ApiRequestOptions = {},
+  method: MutationMethod = "POST"
 ): Promise<Response>{
   console.log(path)
   const baseUrl = process.env.API_BASE_URL;
   if (!baseUrl) throw new Error("API_BASE_URL is required");
-
-  const headers = new Headers(options.headers);
-  headers.set("Accept", "application/json");
+  const headers = await buildHeaders(options);
   headers.set("Content-Type", "application/json");
   // console.log(new URL(path, baseUrl))
   const response = await fetch(new URL(path, baseUrl), {
-    method: "POST",
+    method,
     ...options,
     headers,
     body: JSON.stringify(body)
@@ -72,7 +88,26 @@ export async function apiPostRaw<T>(
 export function generateQueryParams(params: QueryParams){
   const query = new URLSearchParams();
   Object.keys(params).forEach( key => {
-    query.append(key, params[key]);
+    query.append(key, params[key] as string);
   })
   return  query.toString();
+}
+
+async function buildHeaders(options: ApiRequestOptions) {
+    const headers = new Headers(options.headers);
+
+    headers.set("Accept", "application/json");
+
+    if (options.authenticated) {
+        const session = await getSession();
+
+        if (session) {
+            headers.set(
+                "Cookie",
+                `connect.sid=${encodeURIComponent(session)}`
+            );
+        }
+    }
+
+    return headers;
 }

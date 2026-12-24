@@ -5,7 +5,6 @@ import type { Auth } from "@el-arca/shared/types/auth";
 
 export function me(req: Request, res: ApiRes<Auth>) {
   const user = req.session.user;
-  console.log(user);
   res.set("Cache-Control", "private, no-store");
   if (!user) {
     res.json(success<Auth>({ authenticated: false }));

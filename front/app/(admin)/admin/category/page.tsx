@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import CatalogToolbar from "../components/catalog-tool-bar";
 import CategoryTable from "./components/category-table";
 import { getPagingCategory } from "@/app/lib/category-api";
+import { TagForm } from "../tag/components/tag-form";
 
 export type UrlProps = {
   searchParams?: Record<string, string | string[] | undefined>;
@@ -14,7 +15,7 @@ export async function  CategoryCatalogLoader({props}: {props:UrlProps}){
     let data = await getPagingCategory(propD);
     console.log("data: ", data);
     return (<>
-        <CatalogToolbar placeholder="Buscar etiqueta" action={<button > Agregar</button>} />
+        <CatalogToolbar placeholder="Buscar etiqueta"/>
         <CategoryTable paginationData={data}/>
     </>)
 }
@@ -26,7 +27,7 @@ export default async function CategoryCatalog(props:UrlProps){
         <h1 className="text-xl font-bold">Etiquetas</h1>
         <Suspense fallback={
             <>
-                <CatalogToolbar placeholder="Buscar etiqueta" loading action={<button disabled> Agregar</button>} />
+                <CatalogToolbar placeholder="Buscar etiqueta" loading  />
                 <TableSkelleton rows={10} columns={3} />
             </>
             }>

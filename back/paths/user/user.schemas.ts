@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const userQuery = z.object({
-  email: z.email(),
+  email: z.email().lowercase(),
   password: z.string(),
   name: z.string(),
   phone: z.string()
