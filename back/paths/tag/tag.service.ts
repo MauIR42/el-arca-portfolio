@@ -25,6 +25,14 @@ export async function create(raw: BasicSchema): Promise<Tag>{
   return res;
 }
 
+export async function doDelete(id: string): Promise<boolean>{
+  console.log(id);
+  if(! id || isNaN(id as unknown as number))
+        throw new BadRequestError("Error en formulario", { id: ["Elemento requerido"]})
+  let res = await tagRepository.doDelete(parseInt(id));
+  return res;
+}
+
 export async function patch(id:string, raw: Partial<BasicSchema>): Promise<Tag>{
   if(! id || isNaN(id as unknown as number))
         throw new BadRequestError("Error en formulario", { id: ["Elemento requerido"]})

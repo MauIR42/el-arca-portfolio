@@ -11,3 +11,8 @@ export async function list(_req: Request, res: ApiRes<PagginationResponse<Produc
     const products = await productsService.listPublic(res.locals.validatedQuery);
     res.json(success(products));
 }
+
+export async function listAdmin(_req: Request, res: ApiRes<PagginationResponse<Product>, ListLocals<ProductListQuery>>){
+    res.locals.validatedQuery.filters.activeOnly = false;
+    list(_req,res);
+}

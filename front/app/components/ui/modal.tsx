@@ -1,6 +1,5 @@
+
 import { useEffect, useRef } from "react";
-
-
 export function Modal({children, onClose}: {children: React.ReactNode, onClose: (()=>void)}){
     const modalRef = useRef<HTMLDivElement>(null);
 

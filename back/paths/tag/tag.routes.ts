@@ -8,10 +8,10 @@ import { authorize } from '@/middleware/authorizer';
 
 export const tagRouter = express.Router();
 
-tagRouter.get("/all", tagController.list);
-tagRouter.get("/", tagController.pagList);
 
 tagRouter.get("/admin/", authorize(["tag.read"]) ,validateQuery(basicListQuery) , tagController.PagAdminList)
-
 tagRouter.patch("/:id/", authorize(["tag.patch"]), express.json(),validateQuery(baseSchema, 'body'), tagController.patch)
+tagRouter.delete("/:id/", authorize(["tag.delete"]), tagController.doDelete)
+tagRouter.get("/all", tagController.list);
+tagRouter.get("/", tagController.pagList);
 tagRouter.post("/", authorize(["tag.create"]), express.json(), validateQuery(baseSchema, 'body'), tagController.create)

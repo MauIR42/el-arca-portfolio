@@ -19,12 +19,13 @@ export async function apiFetch<T>(
   const headers = await buildHeaders(options);
   headers.set("Accept", "application/json");
   const response = await fetch(new URL(path, baseUrl), {
+    method: options.method ?? 'GET',
     ...options,
     headers,
   });
 
   if (!response.ok) {
-    throw new Error(`Express request failed (${response.status}): ${path}`);
+    throw new Error(`Express request failed (${response.status}): ${path} ${options.method }`);
   }
 
   return response.json();
@@ -64,18 +65,26 @@ export async function apiPost<T>(
   return response.json();
 }
 
+export async function apiDelete<T>(
+  path: `/api/${string}`,
+  options: ApiRequestOptions = {}
+  
+): Promise<ApiResponse<T>> {
+  // options.method = "DELETE"
+  let response = await apiFetch<T>(path,options);
+  return response;
+}
+
 export async function apiRaw<T>(
   path: `/api/${string}`,
   body: Object,
   options: ApiRequestOptions = {},
   method: MutationMethod = "POST"
 ): Promise<Response>{
-  console.log(path)
   const baseUrl = process.env.API_BASE_URL;
   if (!baseUrl) throw new Error("API_BASE_URL is required");
   const headers = await buildHeaders(options);
   headers.set("Content-Type", "application/json");
-  // console.log(new URL(path, baseUrl))
   const response = await fetch(new URL(path, baseUrl), {
     method,
     ...options,
@@ -94,6 +103,7 @@ export function generateQueryParams(params: QueryParams){
 }
 
 async function buildHeaders(options: ApiRequestOptions) {
+    console.log(options)
     const headers = new Headers(options.headers);
 
     headers.set("Accept", "application/json");

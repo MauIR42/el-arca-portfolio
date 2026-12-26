@@ -1,12 +1,7 @@
 ﻿import type { Timestamp, Image, BaseCatalog } from "./common";
 
 
-export type Tag ={
-    id: number;
-    name: string;
-    slug?: string;
-    active?: boolean;
-}
+export type Tag = BaseCatalog
 
 export type Product = {
     id: number

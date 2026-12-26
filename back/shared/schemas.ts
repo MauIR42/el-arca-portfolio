@@ -21,7 +21,7 @@ export const basicListQuery = basicQuery.transform(({ page, limit, sort, directi
   sort,
   direction,
   filters,
-}));;
+}));
 
 export type BasicListQuery = Partial<z.infer<typeof basicListQuery>> & {
   filters: {

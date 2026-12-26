@@ -66,3 +66,8 @@ export async function patch(id:number, raw: Partial<rawTag>): Promise<Tag>{
     let [tag] = await db.update(tagTable).set(raw).where(and(eq(tagTable.id, id))).returning({id:tagTable.id, name: tagTable.name, slug:tagTable.slug, active: tagTable.active});
     return tag
 }
+
+export async function doDelete(id: number): Promise<boolean> {
+    let res = await db.delete(tagTable).where(and(eq(tagTable.id, id)))
+    return true
+}

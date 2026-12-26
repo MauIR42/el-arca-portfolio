@@ -30,3 +30,8 @@ export async function create(_req: Request, res: ApiRes<Tag, ListLocals<BasicSch
     const tag = await tagService.create(res.locals.validatedQuery);
     res.json(success(tag))
 }
+
+export async function doDelete(_req: Request<{id:string}>, res: ApiRes<boolean>){
+    const result = await tagService.doDelete(_req.params.id);
+    res.json(success(result))
+}

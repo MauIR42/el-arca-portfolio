@@ -1,7 +1,10 @@
 import { db } from "@/db/client";
 import { categoryTable } from "@/db/schema";
 import type { BasicListQuery } from "@/shared/schemas";
+import type { Category } from "@el-arca/shared/types/product";
 import { and, eq, ilike, or, SQL } from "drizzle-orm";
+
+type rawCategory = typeof categoryTable.$inferInsert & {id?: number | undefined};
 
 export function findMany(options: BasicListQuery){
   const conditions = buildConditions(options);
@@ -38,4 +41,20 @@ function buildConditions(options: BasicListQuery): SQL | undefined {
     activeOnly ? eq(categoryTable.active, true) : undefined,
     query ? or( ilike(categoryTable.name, `%${query}%`), ilike(categoryTable.slug, `%${query}%`))  : undefined
   );
+}
+
+export async function create(raw: rawCategory): Promise<Category>{
+    let [tag] = await db.insert(categoryTable).values(raw).returning({id:categoryTable.id, name: categoryTable.name, slug:categoryTable.slug, active: categoryTable.active});
+    return tag
+}
+
+export async function patch(id:number, raw: Partial<rawCategory>): Promise<Category>{
+
+    let [tag] = await db.update(categoryTable).set(raw).where(and(eq(categoryTable.id, id))).returning({id:categoryTable.id, name: categoryTable.name, slug:categoryTable.slug, active: categoryTable.active});
+    return tag
+}
+
+export async function doDelete(id: number): Promise<boolean> {
+    let res = await db.delete(categoryTable).where(and(eq(categoryTable.id, id)))
+    return true
 }
