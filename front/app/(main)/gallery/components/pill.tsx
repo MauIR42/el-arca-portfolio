@@ -23,7 +23,7 @@ export function Tag({ children, onRemove, variant = "default", className }: TagP
   return (
     <span
       className={clsx(
-        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs",
+        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs h-6",
         variant === "default" && "bg-[#FFF8E7] text-gray-700",
         variant === "primary" && "bg-primary/10 text-primary",
         className
@@ -50,7 +50,7 @@ maxVisible, variant = "default", className, wrap = true}: TagListProps<T> ){
     const extra = maxVisible ? items.length - maxVisible : 0;
     const tagClassName = wrap ? undefined : "shrink-0 whitespace-nowrap";
     return (
-    <div className={clsx("flex gap-2", wrap ? "flex-wrap" : "flex-nowrap", className)}>
+    <div className={clsx("flex gap-2", wrap ? "flex-wrap" : "flex-nowrap", className, 'min-h-8')}>
       {visible.map((item) => (
         <Tag
           key={getKey(item)}

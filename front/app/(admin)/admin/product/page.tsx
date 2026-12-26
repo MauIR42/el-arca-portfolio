@@ -7,6 +7,7 @@ import { IoIosAddCircle } from "react-icons/io";
 import { getPaging } from "@/app/lib/common-api";
 import { CategoryForm } from "../components/generic-form";
 import ProductTable from "./components/product-table";
+import Link from "next/link";
 
 export type UrlProps = {
   searchParams?: Record<string, string | string[] | undefined>;
@@ -18,12 +19,10 @@ export async function  CategoryCatalogLoader({props}: {props:UrlProps}){
     let data = await getPaging("product",propD);
     return (<>
         <CatalogToolbar placeholder="Buscar etiqueta">
-            <ActionButton formComponent={CategoryForm} className="flex gap-2 justify-center items-center text-gray-500 bg-white px-2 py-1 rounded-xl border-1 border-primary">
-                <>
-                    <IoIosAddCircle className="text-primary h-8 w-8"> </IoIosAddCircle>
-                    <span className="bg-white">Agregar </span>
-                </>
-            </ActionButton>
+            <Link href={"product/new"} className="flex gap-2 justify-center items-center text-gray-500 bg-white px-2 py-1 rounded-xl border-1 border-primary">
+                <IoIosAddCircle className="text-primary h-8 w-8"> </IoIosAddCircle>
+                <span className="bg-white">Agregar </span>
+            </Link>
         </CatalogToolbar>
         <ProductTable paginationData={data}/>
     </>)
@@ -37,12 +36,16 @@ export default async function CategoryCatalog(props:UrlProps){
         <Suspense fallback={
             <>
                 <CatalogToolbar placeholder="Buscar etiqueta" loading  >
-                    <ActionButton formComponent={CategoryForm} className="flex gap-2 justify-center items-center text-gray-500 bg-white px-2 py-1 rounded-xl border-1 border-primary">
+                    {/* <ActionButton formComponent={CategoryForm} className="flex gap-2 justify-center items-center text-gray-500 bg-white px-2 py-1 rounded-xl border-1 border-primary">
                         <>
                             <IoIosAddCircle className="text-primary h-8 w-8"> </IoIosAddCircle>
                             <span className="bg-white">Agregar </span>
                         </>
-                    </ActionButton>
+                    </ActionButton> */}
+                    <Link href={"admin/product/new"} className="flex gap-2 justify-center items-center text-gray-500 bg-white px-2 py-1 rounded-xl border-1 border-primary">
+                        <IoIosAddCircle className="text-primary h-8 w-8"> </IoIosAddCircle>
+                        <span className="bg-white">Agregar </span>
+                    </Link>
                 </CatalogToolbar>
                 <TableSkelleton rows={10} columns={3} />
             </>

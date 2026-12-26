@@ -78,6 +78,7 @@ function ProductCarousel({images, name}: {images: Product["images"], name:string
 export function ProductCard({product} : { product: Product }){
   const { isSelected, toggleProduct } = useOrderDraft();
   let selected = isSelected(product.id);
+  let unit = product.dimensions.unit;
   return (<div  className="h-full w-full min-w-0 overflow-hidden rounded-2xl bg-white shadow-md">
       <div className="relative">
         <ProductCarousel images={product.images} name={`${product.name}-${product.id} ` } />
@@ -88,10 +89,11 @@ export function ProductCard({product} : { product: Product }){
       <div className="px-4 py-3 sm:px-5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
             <p className="text-primary text-xs my-auto">{product.category.name}</p>
-            <p className="my-auto text-sm">desde: ${product.basePrice} mxn</p>
+            <p className="my-auto text-xs rounded bg-gray-400 text-white px-1 py-[0.2rem]">desde: ${product.basePrice} mxn</p>
           </div>
           
           <h3 className="my-3 text-lg font-semibold wrap-anywhere">{product.name}</h3>
+          <p className="text-sm mb-2">Ancho: {product.dimensions.depth} {unit} Alto: {product.dimensions.height} {unit} Largo: {product.dimensions.width} {unit}</p>
           <p className="text-sm leading-relaxed wrap-anywhere text-gray-600">{product.description} </p>
       </div>
       <div className="mx-4 my-4 flex min-w-0 sm:mx-5">

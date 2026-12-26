@@ -13,7 +13,7 @@ export type Product = {
     active: boolean
     tags: Tag[]
     images: Image[]
-    category: Category
+        category: Category
 }
 
 export type Category = BaseCatalog
@@ -22,6 +22,7 @@ export type Dimension = {
     width: number
     height: number
     depth?: number
+    unit?: "cm" | "m"
 }
 
 export type ProductMaterial = {
