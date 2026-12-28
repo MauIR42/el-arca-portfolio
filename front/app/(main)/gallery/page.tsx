@@ -3,7 +3,7 @@
 import { Suspense } from "react";
 import Filter, { FilterPills } from "./components/filter";
 import Search from "./components/search-bar";
-import ProductList from "./components/productList";
+import ProductList from "./components/product-list";
 import type { FilterConfig } from "@el-arca/shared/types/filter";
 import { getProducts, getGalleryFilters} from "@/app/lib/catalog-api";
 import ProductGridSkeleton from "@/app/components/skelletons/grid";

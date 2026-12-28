@@ -2,7 +2,7 @@ import type { PagginationResponse } from "@el-arca/shared/types/common";
 import * as genericRepository from "./generic.repository";
 import type { BasicListQuery } from "@/shared/schemas";
 import type { Tag } from "@el-arca/shared/types/product";
-import type { BasicSchema } from "@el-arca/shared/schemas/common";
+import type { CatalogSchema } from "@el-arca/shared/schemas/common";
 import { BadRequestError } from "@/shared/errors";
 import { error } from "node:console";
 
@@ -20,7 +20,7 @@ export async function list(query: BasicListQuery): Promise<PagginationResponse<T
   return res
 }
 
-export async function create(raw: BasicSchema): Promise<Tag>{
+export async function create(raw: CatalogSchema): Promise<Tag>{
   let res = await genericRepository.create(raw);
   return res;
 }
@@ -33,7 +33,7 @@ export async function doDelete(id: string): Promise<boolean>{
   return res;
 }
 
-export async function patch(id:string, raw: Partial<BasicSchema>): Promise<Tag>{
+export async function patch(id:string, raw: Partial<CatalogSchema>): Promise<Tag>{
   if(! id || isNaN(id as unknown as number))
         throw new BadRequestError("Error en formulario", { id: ["Elemento requerido"]})
   let res = await genericRepository.patch(parseInt(id), raw);

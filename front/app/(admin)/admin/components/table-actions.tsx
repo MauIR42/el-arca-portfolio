@@ -41,7 +41,7 @@ export function ActionButtons<T extends {id:number}>({actions, rowData}: {action
     return (<>
     <div className="flex gap-5 justify-center">
         {actions.edit.type == 'action' ? <button onClick={()=> setEdit(!isEdit)}><MdEdit className="text-yellow-400"></MdEdit></button> :
-        <Link href={actions.edit.link}></Link>}
+        <Link href={actions.edit.link}><MdEdit className="text-yellow-400"></MdEdit></Link>}
         {actions.delete && <button onClick={()=> setDelete(!isDelete)}><MdDelete className="text-red-400"></MdDelete></button>}
     </div>
     {EditComponent && isEdit && <EditComponent data={rowData} onClose={()=> setEdit(!isEdit)}></EditComponent>}

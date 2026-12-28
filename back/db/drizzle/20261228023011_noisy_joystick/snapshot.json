@@ -1,0 +1,76 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "885c1ab6-0c82-4a71-8b4c-81314a924a52",
+  "prevIds": [
+    "35293fc6-c0a5-46ce-abfb-62e5dec7d96f"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "product_status"
+      ],
+      "writes": [
+        "s|enum|public.product_status",
+        "n|enum|public.product_status",
+        "e|enum|public.product_status",
+        "n|type|public.product_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "upload_status"
+      ],
+      "writes": [
+        "s|enum|public.upload_status",
+        "n|enum|public.upload_status",
+        "e|enum|public.upload_status",
+        "n|type|public.upload_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "product_status",
+        "values": [
+          "draft",
+          "ready",
+          "archived"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "upload_status",
+        "values": [
+          "pending",
+          "uploaded",
+          "processing",
+          "completed",
+          "failed",
+          "expired"
+        ],
+        "entityType": "enums"
+      }
+    }
+  ]
+}

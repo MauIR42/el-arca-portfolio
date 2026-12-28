@@ -1,15 +1,41 @@
 "use server";
 
 import { CatalogMap, create, deleteE, patch, WritableCatalog } from "@/app/lib/common-api";
-import { baseSchema } from "@el-arca/shared/schemas/common";
+import { baseSchema, BasicSchema, catalogSchema } from "@el-arca/shared/schemas/common";
+import { productSchema } from "@el-arca/shared/schemas/product";
 import { ActionState } from "@el-arca/shared/types/action";
+import { Product } from "@el-arca/shared/types/product";
 import { refresh, updateTag } from "next/cache";
 import z from "zod";
 
+const catalogSchemas : Record<WritableCatalog,z.ZodType<BasicSchema>> = {
+    'category': catalogSchema,
+    'tag': catalogSchema,
+    'product': productSchema
+}
+
+export async function sendProductForm(form: FormData): Promise<ActionState<Product>>{
+    const data = {
+    ...Object.fromEntries(form),
+        tags: form.getAll("tags").map(Number),
+        images: form.getAll("images").map(
+            image => JSON.parse(String(image))
+        ),
+    };
+
+    return evaluateSchema("product",data,productSchema)
+}
+
+
 export async function sendForm<K extends WritableCatalog>(type:K,form: FormData): Promise<ActionState<CatalogMap[K]>>{
     const data = Object.fromEntries(form);
+    console.log(data);
+    const schema = catalogSchemas[type];
+    return evaluateSchema(type,data,schema)
+}
 
-    const result = baseSchema.safeParse(data);
+export async function evaluateSchema<K extends WritableCatalog>(type:K,data:any, schema: z.ZodType<BasicSchema>): Promise<ActionState<CatalogMap[K]>>{
+    const result = schema.safeParse(data);
     let parsed = result.data!;
     let id = parsed?.id;    
     delete parsed?.id;

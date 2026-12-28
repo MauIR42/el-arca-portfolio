@@ -4,7 +4,7 @@ import { success, type ApiRes } from "@/shared/response";
 import type { Category } from "@el-arca/shared/types/product";
 import type { PagginationResponse } from "@el-arca/shared/types/common";
 import type { BasicListQuery, ListLocals } from "@/shared/schemas";
-import type { BasicSchema } from "@el-arca/shared/schemas/common";
+import type { CatalogSchema } from "@el-arca/shared/schemas/common";
 
 export async function list(_req: Request, res: ApiRes<Category[]>) {
   const categories = await categoryService.listAll();
@@ -22,12 +22,12 @@ export async function PagAdminList(_req: Request, res: ApiRes<PagginationRespons
     pagList(_req,res);
 }
 
-export async function patch(_req: Request<{id:string}>, res: ApiRes<Category, ListLocals<BasicSchema>>){
+export async function patch(_req: Request<{id:string}>, res: ApiRes<Category, ListLocals<CatalogSchema>>){
     const tag = await categoryService.patch(_req.params.id, res.locals.validatedQuery);
     res.json(success(tag))
 }
 
-export async function create(_req: Request, res: ApiRes<Category, ListLocals<BasicSchema>>){
+export async function create(_req: Request, res: ApiRes<Category, ListLocals<CatalogSchema>>){
     const tag = await categoryService.create(res.locals.validatedQuery);
     res.json(success(tag))
 }

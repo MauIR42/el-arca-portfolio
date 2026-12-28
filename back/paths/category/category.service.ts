@@ -2,7 +2,7 @@ import type { Category } from "@el-arca/shared/types/product";
 import * as categoryRepository from "./category.repository";
 import type { PagginationResponse } from "@el-arca/shared/types/common";
 import type { BasicListQuery} from "@/shared/schemas";
-import type { BasicSchema } from "@el-arca/shared/schemas/common";
+import type { CatalogSchema } from "@el-arca/shared/schemas/common";
 import { BadRequestError } from "@/shared/errors";
 
 export async function listAll() {
@@ -19,7 +19,7 @@ export async function list(query: BasicListQuery): Promise<PagginationResponse<C
   return res
 }
 
-export async function create(raw: BasicSchema): Promise<Category>{
+export async function create(raw: CatalogSchema): Promise<Category>{
   let res = await categoryRepository.create(raw);
   return res;
 }
@@ -32,7 +32,7 @@ export async function doDelete(id: string): Promise<boolean>{
   return res;
 }
 
-export async function patch(id:string, raw: Partial<BasicSchema>): Promise<Category>{
+export async function patch(id:string, raw: Partial<CatalogSchema>): Promise<Category>{
   if(! id || isNaN(id as unknown as number))
         throw new BadRequestError("Error en formulario", { id: ["Elemento requerido"]})
   let res = await categoryRepository.patch(parseInt(id), raw);

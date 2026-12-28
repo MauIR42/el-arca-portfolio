@@ -3,7 +3,8 @@
 
 export type Tag = BaseCatalog
 
-export type Product = {
+
+export type BaseProduct = {
     id: number
     name: string
     dimensions: Dimension
@@ -11,9 +12,37 @@ export type Product = {
     description: string
     basePrice: number
     active: boolean
+    categoryId: number
+    images?: {objectKey:string, bucket: string, contentType: string}[]
+    status?:  ProductStatus
+}
+
+export type ProductResponse = Omit<BaseProduct, "images"> & {
+    images: string[]
+}
+
+export type Product = Omit<BaseProduct, 'categoryId' | 'images'> & {
     tags: Tag[]
     images: Image[]
-        category: Category
+    category: Category
+    
+}
+
+export type DBRawProduct = Omit<Product,'images'> & {
+    images: DBRawImage[]
+}
+
+export type DBRawImage = {
+    id: number;
+        sortOrder: number | null;
+        altText: string | null;
+        media: {
+            width: number | null;
+            height: number | null;
+            objectKey: string;
+            bucket: string;
+        };
+
 }
 
 export type Category = BaseCatalog
@@ -22,7 +51,7 @@ export type Dimension = {
     width: number
     height: number
     depth?: number
-    unit?: "cm" | "m"
+    unit?: "cm" | "m" | "mm" | "inch" | "ft"
 }
 
 export type ProductMaterial = {
@@ -39,3 +68,11 @@ export type ProductTag = {
     tagId: Tag["id"];
     productId: Product["id"];
 };
+
+export const PRODUCT_STATUSES = [
+    "draft",
+    "ready",
+    "archived",
+] as const;
+
+export type ProductStatus = typeof PRODUCT_STATUSES[number];

@@ -13,9 +13,9 @@ export async function FormLoader(){
 
 export default function main(){
     return (<>
-        <div className="flex w-full min-w-0 flex-col gap-4 p-3 text-black sm:p-6 lg:p-10">
+        <div className="flex w-full h-full min-w-0 flex-col gap-4 p-3 text-black sm:p-6 lg:p-10">
             <div className="flex  gap-2 items-center">
-                <Link href="/admin/product"><h1 className="text-xl font-bold">Etiquetas</h1></Link>
+                <Link href="/admin/product"><h1 className="text-xl font-bold">Productos</h1></Link>
                 <p>-{'>'}</p>
                 <h2 className="text-lg font-bold"> Nuevo</h2>
             </div>

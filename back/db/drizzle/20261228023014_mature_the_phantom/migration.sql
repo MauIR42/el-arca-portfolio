@@ -1,0 +1,2 @@
+ALTER TABLE "media" ADD COLUMN "status" "upload_status" DEFAULT 'pending'::"upload_status" NOT NULL;--> statement-breakpoint
+ALTER TABLE "product" ADD COLUMN "status" "product_status" DEFAULT 'draft'::"product_status" NOT NULL;

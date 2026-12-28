@@ -1,7 +1,13 @@
 import { db } from "@/db/client"
-import { categoryTable, mediaTable, productImageTable, productTable, productTagsTable, tagTable } from "@/db/schema"
+import { categoryTable, mediaTable, productImageTable, productTable, productTagsTable, tagTable, UserTable } from "@/db/schema"
 import { and, asc, eq, exists, gte, ilike, inArray, lte, or, sql } from "drizzle-orm"
 import type { ProductListQuery } from "./product.schemas";
+import type { ProductSchema } from "@el-arca/shared/schemas/product";
+import type { BaseProduct, Product } from "@el-arca/shared/types/product";
+import "dotenv/config";
+import { randomUUID } from "node:crypto";
+import { BadRequestError } from "@/shared/errors";
+type rawProduct = typeof productTable.$inferInsert & {id?: number | undefined};
 
 export async function findManyDetailed({
   page,
@@ -93,4 +99,83 @@ export async function findManyByIds(ids: number[]) {
     .leftJoinLateral(firstImage, sql`true`)
     .where(inArray(productTable.id, ids));
     return products;
+}
+
+export async function findById(id: number){
+    let [obj] = await db.query.productTable.findMany({
+    where: { id: id },
+    with: { 
+            category: {
+                columns: {id:true,name: true, slug: true}
+            }, 
+            tags: {
+                columns: {id:true,name: true, slug: true}
+            }, 
+            images: {
+                columns: { altText: true, sortOrder: true, id: true } as const,
+                orderBy: { sortOrder: "asc" as const},
+                with: {
+                    media: {
+                        columns: { objectKey: true, width: true, height: true, bucket: true } as const,
+                    }
+                }
+            },
+        }
+    })
+    return obj;
+}
+
+const contentTypes: Record<string,string> = {
+    'jpg': "image/jpeg",
+    'jpeg': "image/jpeg",
+    'png': "image/png",
+    'webp': "image/webp"
+}
+
+export async function create(original: ProductSchema): Promise<BaseProduct | null>{
+    let {name, active, dimensions, minimumQuantity, basePrice, description, category:categoryId } = original;
+    let rawProduct: rawProduct = {name, active, dimensions, minimumQuantity, basePrice, description, categoryId }
+    return await db.transaction(async (tx) => {
+        let [product]: BaseProduct[] = await tx.insert(productTable).values(rawProduct).returning();
+        if(! product)
+            return null
+        let {id:productId} = product;
+        await tx.insert(productTagsTable).values(original.tags.map( tagId => ({productId, tagId}))).returning()
+        let medias = await tx.insert(mediaTable).values(original.images.map( img => {
+            let [originalFilename,extension] = img.name.split(".");
+            let contentType = contentTypes[extension];
+            return {
+            bucket:process.env.UNPROCESSED_BUCKET!,
+            objectKey:String(randomUUID()),
+            contentType,
+            sizeBytes: img.size,
+            originalFilename,
+            width: Number(img.width),
+            height: Number(img.height)
+            }
+        })).returning();
+        await tx.insert(productImageTable).values(medias.map( (m,idx) => ({
+            sortOrder: original.images[idx].order,
+            altText: original.images[idx].name.split(".")?.[0] ?? '',
+            productId,
+            mediaId: m.id
+        }))) 
+        product.images = medias.map( m => {
+            let {objectKey, bucket, contentType} = m
+            return {objectKey, bucket, contentType}
+        });
+        
+        return product
+    })
+    
+}
+
+export async function patch(id:number, raw: Partial<ProductSchema>): Promise<BaseProduct | null>{
+    return null
+    // let [product] = await tx.update(productTable).set(rawProduct).where(and(eq(productTable.id, id))).returning({id:productTable.id, name: productTable.name,  active: productTable.active});
+}
+
+export async function doDelete(id: number): Promise<boolean> {
+    let res = await db.delete(tagTable).where(and(eq(tagTable.id, id)))
+    return true
 }

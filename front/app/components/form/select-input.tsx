@@ -1,12 +1,12 @@
 import { inputProps } from "./base-input";
 
-export type SelectProps<K extends {id:number}> = Omit<inputProps, 'defaultValue' | 'type'> & {
+export type SelectProps<K extends {id:number | string}> = Omit<inputProps, 'defaultValue' | 'type'> & {
     data: K[],
     selected?: K['id'] | undefined,
     getLabel: (item: K) => string,
     onSelect?: (item: K) => void
 }
-export function SelectInput<T extends {id:number}>({hidden=false, name, disabled=false, label, required=false, data, selected=undefined, getLabel, onSelect}: SelectProps<T>){
+export function SelectInput<T extends {id:number | string}>({hidden=false, name, disabled=false, label, required=false, data, selected=undefined, getLabel, onSelect}: SelectProps<T>){
 
     function handleOnChange(event: React.ChangeEvent<HTMLSelectElement>){
         let id = parseInt(event.target.value);
@@ -24,6 +24,7 @@ export function SelectInput<T extends {id:number}>({hidden=false, name, disabled
         border-2 border-gray-200 rounded-xl 
         focus:border-[#D4516A] focus:outline-none transition-colors"
         disabled={disabled}
+        defaultValue={selected}
         required={required}
         onChange={handleOnChange}
         hidden={hidden}

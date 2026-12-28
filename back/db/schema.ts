@@ -1,6 +1,13 @@
+import type { Dimension } from "@el-arca/shared/types/product";
 import { integer, pgTable, varchar, timestamp, jsonb, boolean, text, bigint, unique, primaryKey } from "drizzle-orm/pg-core";
-import type { Dimensions } from "./types/common.ts";
-// import { primaryKey } from "drizzle-orm/cockroach-core";
+
+import { MEDIA_STATUSES } from "@el-arca/shared/types/common";
+import { PRODUCT_STATUSES } from "@el-arca/shared/types/product";
+import { pgEnum } from "drizzle-orm/pg-core";
+
+export const productStatus = pgEnum("product_status", PRODUCT_STATUSES);
+export const uploadStatus = pgEnum("upload_status", MEDIA_STATUSES);
+
 
 export const categoryTable = pgTable("category", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
@@ -15,12 +22,13 @@ export const categoryTable = pgTable("category", {
 export const productTable = pgTable("product", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   name: varchar({ length: 255 }).notNull(),
-  dimensions: jsonb("dimensions").$type<Dimensions>().notNull(),
+  dimensions: jsonb("dimensions").$type<Dimension>().notNull(),
   minimumQuantity: integer("minimum_quantity").notNull().default(1),
   description: text("description").notNull(),
   basePrice: integer("base_price").notNull().default(1),
   active: boolean().notNull().default(true),
-  categoryId: integer("category_id").notNull().references(()=> categoryTable.id)
+  categoryId: integer("category_id").notNull().references(()=> categoryTable.id),
+  status: productStatus().notNull().default("draft")
 
 });
 
@@ -34,8 +42,8 @@ export const mediaTable = pgTable("media", {
   width: integer(),
   height: integer(),
   createdAt: timestamp("created_at",{precision: 3, withTimezone: true }).defaultNow(), //precision es el numero de fraccionales
-  updatedAt: timestamp("updated_at",{precision: 3, withTimezone: true }).defaultNow() //precision es el numero de fraccionales
-    // unique (bucket, object_key)  
+  updatedAt: timestamp("updated_at",{precision: 3, withTimezone: true }).defaultNow(), //precision es el numero de fraccionales
+  status: uploadStatus().notNull().default("pending")
 }, (table)=>[
   unique("bucket_object").on(table.bucket, table.objectKey)
 ]);

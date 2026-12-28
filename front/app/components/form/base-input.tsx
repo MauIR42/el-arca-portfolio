@@ -4,15 +4,16 @@ export type inputProps = {
     name: string, 
     disabled?: boolean, 
     label: string,
-    type?: 'text' | 'number',
+    type?: 'text' | 'number' | 'hidden',
     required?: boolean,
     hidden?: boolean,
     className?: string
+    placeholder?: string
 }
 
-export function BaseInput({hidden=false, defaultValue, name, disabled=false, label, type='text', required=false}: inputProps){
+export function BaseInput({hidden=false, defaultValue, name, disabled=false, label, type='text', required=false, placeholder}: inputProps){
     return( <div className="flex justify-center items-center gap-2">
-        <label htmlFor={name} className="w-24 inline-block text-gray-700 text-sm">{label}:</label>
+        {type != 'hidden' && <label htmlFor={name} className="w-24 inline-block text-gray-700 text-sm">{label}:</label>}
         <input
         name={name}
         type={type}
@@ -23,6 +24,7 @@ export function BaseInput({hidden=false, defaultValue, name, disabled=false, lab
         disabled={disabled}
         required={required}
         hidden={hidden}
+        placeholder={placeholder ?? `Ingresa el ${label}`}
         />
     </div>)
 }

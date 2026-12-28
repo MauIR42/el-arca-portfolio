@@ -12,13 +12,25 @@ export type JsonValue =
 
 
     export type Image = {
-        id: number
+        id?: number
         url: string
         name: string
         width?: number
         height?: number
-        order?:number
+        order?:number,
+        size?: number
     }
+
+    export const MEDIA_STATUSES = [
+        "pending",
+        "uploaded",
+        "processing",
+        "completed",
+        "failed",
+        "expired",
+    ] as const;
+
+    export type ProductStatus = typeof MEDIA_STATUSES[number];
 
     export type ImageDB = {
         id: number;
@@ -50,3 +62,4 @@ export type PagginationResponse<T> = {
     }
 
 }
+

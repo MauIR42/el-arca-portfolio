@@ -4,7 +4,7 @@ import { useState } from "react"
 export function SwitchCheck({label, name, disabled = false, checked}: {label:string,name:string,disabled?:boolean, checked?: boolean}){
     const [active, setActive] = useState(checked ?? true)
     return (<>
-        <span className="w-24 text-sm text-gray-700">{label}</span>
+        <span className="w-24 text-sm text-gray-700">{label}: </span>
         <label className="inline-flex cursor-pointer items-center gap-3">
             <input
             name={name}

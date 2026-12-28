@@ -46,7 +46,7 @@ export default function ProductTable({paginationData}:{paginationData: Pagginati
             id: 'actions',
             header: "Acciones",
             cell: ({row}) => (
-                <ActionButtons<Product> actions={{delete: {'table':'Categorias', 'title': (row: Product)=> row.name, action: (id) => handleDelete("category", id) }, edit: {type:'action', component: CategoryForm}}} rowData={row.original}></ActionButtons>
+                <ActionButtons<Product> actions={{delete: {'table':'Categorias', 'title': (row: Product)=> row.name, action: (id) => handleDelete("category", id) }, edit: {type:'link', link:`/admin/product/${row.original.id}/edit`}}} rowData={row.original}></ActionButtons>
             ),
             enableSorting: false,
         }]

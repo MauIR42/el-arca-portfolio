@@ -3,7 +3,7 @@ import { apiDelete, apiFetchData, apiPatch, apiPost, generateQueryParams } from 
 import { Tag } from "@el-arca/shared/types/product";
 import { PagginationResponse } from "@el-arca/shared/types/common";
 import { QueryParams } from "../types/query-params";
-import { BasicSchema } from "@el-arca/shared/schemas/common";
+import { CatalogSchema } from "@el-arca/shared/schemas/common";
 
 
 export async function getTags() : Promise<Tag[]>{

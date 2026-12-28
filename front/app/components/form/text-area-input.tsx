@@ -2,7 +2,7 @@ import { inputProps } from "./base-input";
 
 
 export function TextAreaInput({hidden=false, defaultValue, name, disabled=false, label, type='text', required=false, className=''}: inputProps){
-    return( <div className={"flex justify-center items-center gap-2 "} >
+    return( <div className={"flex justify-center items-center grow gap-2 "} >
         <label htmlFor={name} className="w-24 inline-block text-gray-700 text-sm">{label}:</label>
         <textarea
         name={name}

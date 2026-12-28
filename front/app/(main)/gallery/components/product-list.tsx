@@ -14,7 +14,7 @@ import type { PagginationResponse } from "@el-arca/shared/types/common";
 import type { Product, Tag } from "@el-arca/shared/types/product";
 
 
-function ProductCarousel({images, name}: {images: Product["images"], name:string}) {
+export function ProductCarousel({images, name}: {images: Product["images"], name:string}) {
     const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false });
     const [selectedIndex, setSelectedIndex] = useState(0);
     useEffect(() => {

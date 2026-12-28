@@ -32,7 +32,7 @@ export default async function CategoryCatalog(props:UrlProps){
     
     return (    
     <div className="flex w-full min-w-0 flex-col gap-4 p-3 text-black sm:p-6 lg:p-10">
-        <h1 className="text-xl font-bold">Etiquetas</h1>
+        <h1 className="text-xl font-bold">Productos</h1>
         <Suspense fallback={
             <>
                 <CatalogToolbar placeholder="Buscar etiqueta" loading  >
