@@ -94,7 +94,9 @@ export const tagTable = pgTable("tag", {
 
 
 export const productTagsTable = pgTable("product_tag", {
-  productId: integer("product_id").notNull().references(()=> productTable.id),
+  productId: integer("product_id").notNull().references(()=> productTable.id,{
+    onDelete: "cascade"
+  }),
   tagId: integer("tag_id").notNull().references(()=> tagTable.id),
 }, (table) => [
   primaryKey({

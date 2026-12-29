@@ -8,7 +8,6 @@ import type { CatalogSchema } from "@el-arca/shared/schemas/common";
 
 export async function list(_req: Request, res: ApiRes<Category[]>) {
   const categories = await categoryService.listAll();
-  console.log(categories);
   res.json(success(categories));
 }
 

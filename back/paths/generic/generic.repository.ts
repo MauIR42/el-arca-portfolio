@@ -1,34 +1,54 @@
 import { db } from "@/db/client";
-import { tagTable } from "@/db/schema";
 import type { BasicListQuery } from "@/shared/schemas";
-import type { Tag } from "@el-arca/shared/types/product";
+import type { BaseCatalog } from "@el-arca/shared/types/common";
 import { and, asc, desc, eq, ilike, or, SQL } from "drizzle-orm";
-import type { PgColumn } from "drizzle-orm/pg-core";
+import type { AnyPgColumn, AnyPgTable, PgColumn, PgInsertValue, PgUpdateSetSource } from "drizzle-orm/pg-core";
+
+
+export type RepositoryTable = AnyPgTable & {
+    id: AnyPgColumn<{ data: number; notNull: true }>;
+    name: AnyPgColumn<{ data: string; notNull: true }>;
+    active: AnyPgColumn<{ data: boolean; notNull: true }>;
+    slug?: AnyPgColumn<{ data: string; notNull: true }>;
+  
+}
 
 type OrderByDict = Record<string,PgColumn>;
-type rawTag = typeof tagTable.$inferInsert & {id?: number | undefined};
 
-const orderBy: OrderByDict  = {
-    id: tagTable.id,
-    name: tagTable.name,
-    slug: tagTable.slug
+function catalogColumns({ id, name, active, slug }: RepositoryTable) {
+    return { id, name, active, ...(slug && { slug }) };
 }
 
-export function findMany(options: BasicListQuery){
-    console.log("new request");
-    let {sort, direction} = options;
-    const conditions = buildConditions(options);
-    const main = db.select({id:tagTable.id, name:tagTable.name, slug:tagTable.slug, active: tagTable.active})
-    .from(tagTable).where(and(conditions)).orderBy(buildOrderBy(orderBy, sort,direction ));
-    return main;
-}
+export class  GenericRepositoryBuilder<TTable  extends RepositoryTable> {
+    table: TTable
 
-export async function findManyPagination(options: BasicListQuery){
-    let main = findMany(options);
+    orderBy: OrderByDict
+
+    public constructor(table: TTable){
+        this.table = table;
+
+        this.orderBy = {
+            id: this.table.id,
+            name: this.table.name,
+            ...( this.table.slug && {slug: this.table.slug})
+        }
+    }
+
+    public findMany(options: BasicListQuery){
+            let {sort, direction} = options;
+            const conditions = this.buildConditions(options);
+            const main = db.select(catalogColumns(this.table))
+            .from(this.table).where(and(conditions)).orderBy(this.buildOrderBy(this.orderBy, sort,direction ));
+            return main;
+    }
+
+
+    public async findManyPagination( options: BasicListQuery){
+    let main = this.findMany(options);
     let {limit, page} = options;
     const full = main.limit(limit!).offset( (page! - 1) * limit!)
-    const conditions = buildConditions(options);
-    let count = db.$count(tagTable, conditions);
+    const conditions = this.buildConditions(options);
+    let count = db.$count(this.table, conditions);
     let result = await Promise.all([full,count]);
     let totalItems = result[1];
     return {
@@ -42,32 +62,39 @@ export async function findManyPagination(options: BasicListQuery){
     };
 }
 
-function buildConditions(options: BasicListQuery): SQL | undefined {
-    let {activeOnly, query} = options.filters; 
-  return and(
-    activeOnly ? eq(tagTable.active, true) : undefined,
-    query ? or( ilike(tagTable.name, `%${query}%`), ilike(tagTable.slug, `%${query}%`))  : undefined
-  );
+    private buildConditions( options: BasicListQuery): SQL | undefined {
+      let {activeOnly, query} = options.filters; 
+        return and(
+            activeOnly ? eq(this.table.active, true) : undefined,
+            query ? or(ilike(this.table.name, `%${query}%`), this.table.slug ? ilike(this.table.slug!, `%${query}%`) : undefined  )  : undefined
+        );
+    }
+
+    private buildOrderBy(orderDict: OrderByDict, sort: string = 'id', direction: 'asc' | 'desc' | undefined ){
+        sort = sort ?? 'id'
+        let func = direction == "desc" ? desc : asc;
+        return func(orderDict[sort])
+    }
+
+    public async create(raw: PgInsertValue<TTable>) {
+        const [row] = await db.insert(this.table).values(raw).returning(catalogColumns(this.table));
+        return row;
+    }
+
+    public async patch(id: number, raw: PgUpdateSetSource<TTable>) {
+        const [row] = await db.update(this.table)
+            .set(raw)
+            .where(eq(this.table.id, id))
+            .returning(catalogColumns(this.table));
+        return row;
+    }
+
+    public async doDelete(id: number): Promise<boolean> {
+        let res = await db.delete(this.table).where(and(eq(this.table.id, id)))
+        return true
+    }
+
 }
 
-function buildOrderBy(orderDict: OrderByDict, sort: string = 'id', direction: 'asc' | 'desc' | undefined ){
-    sort = sort ?? 'id'
-    let func = direction == "desc" ? desc : asc;
-    return func(orderDict[sort])
-}
 
-export async function create(raw: rawTag): Promise<Tag>{
-    let [tag] = await db.insert(tagTable).values(raw).returning({id:tagTable.id, name: tagTable.name, slug:tagTable.slug, active: tagTable.active});
-    return tag
-}
-
-export async function patch(id:number, raw: Partial<rawTag>): Promise<Tag>{
-
-    let [tag] = await db.update(tagTable).set(raw).where(and(eq(tagTable.id, id))).returning({id:tagTable.id, name: tagTable.name, slug:tagTable.slug, active: tagTable.active});
-    return tag
-}
-
-export async function doDelete(id: number): Promise<boolean> {
-    let res = await db.delete(tagTable).where(and(eq(tagTable.id, id)))
-    return true
-}
+    

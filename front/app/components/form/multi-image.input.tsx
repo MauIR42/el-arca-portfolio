@@ -8,6 +8,7 @@ import Image from "next/image";
 import { DotButton, useDotButton } from "../carousel/carousel-dots";
 import { IoClose } from "react-icons/io5";
 import { MdDriveFolderUpload } from "react-icons/md";
+import InputErrors from "./input-errors";
 
 
 export type ProductImage =
@@ -90,7 +91,7 @@ export function ImagePreview({images, onRemove}: {images:ProductImage[], onRemov
     </div>)
 }
 
-export function MultiImageInput({images, onChange}: {images: ProductImage[], onChange: Dispatch<SetStateAction<ProductImage[]>>}){
+export function MultiImageInput({images, onChange, errors = undefined}: {images: ProductImage[], onChange: Dispatch<SetStateAction<ProductImage[]>>, errors?: string[] | undefined}){
     const onDrop = useCallback(async (files: File[]) => {
         console.log(files);
         const newImages = await Promise.all(
@@ -125,15 +126,15 @@ export function MultiImageInput({images, onChange}: {images: ProductImage[], onC
 
     
     const {getRootProps, getInputProps, isDragActive} = useDropzone({noClick: true,onDrop});
-    return (<div className="h-full px-3 rounded-xl border-1 border-gray-400 mx-1" {...getRootProps()}>
+    return (<div className="h-full flex flex-col px-3 rounded-xl border-1 border-gray-400 mx-1" {...getRootProps()}>
         <input {...getInputProps()} />
         
         {images.length ? 
-            <div className="h-full relative">
+            <div className=" grow relative">
                 <ImagePreview images={images} onRemove={onRemove}></ImagePreview>
             </div>
         : 
-            <div className="h-full flex justify-center items-center text-gray-400 ">
+            <div className="grow flex justify-center items-center text-gray-400 ">
                 {isDragActive ? <p>Suelta aquí las imagenes ...</p> : 
                 <div className="flex flex-col items-center">
                     <MdDriveFolderUpload className="w-12 h-12 text-primary"></MdDriveFolderUpload>
@@ -144,7 +145,7 @@ export function MultiImageInput({images, onChange}: {images: ProductImage[], onC
                 }
             </div>
         }
-        
+        <InputErrors error={errors}></InputErrors>
         
     </div>)
     

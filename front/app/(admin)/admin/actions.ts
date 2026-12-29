@@ -1,10 +1,10 @@
 "use server";
 
-import { CatalogMap, create, deleteE, patch, WritableCatalog } from "@/app/lib/common-api";
+import { CatalogMap, CatalogMutationMap, create, deleteE, patch, WritableCatalog } from "@/app/lib/common-api";
 import { baseSchema, BasicSchema, catalogSchema } from "@el-arca/shared/schemas/common";
 import { productSchema } from "@el-arca/shared/schemas/product";
 import { ActionState } from "@el-arca/shared/types/action";
-import { Product } from "@el-arca/shared/types/product";
+import { Product, ProductResponse } from "@el-arca/shared/types/product";
 import { refresh, updateTag } from "next/cache";
 import z from "zod";
 
@@ -14,7 +14,7 @@ const catalogSchemas : Record<WritableCatalog,z.ZodType<BasicSchema>> = {
     'product': productSchema
 }
 
-export async function sendProductForm(form: FormData): Promise<ActionState<Product>>{
+export async function sendProductForm(form: FormData): Promise<ActionState<ProductResponse>>{
     const data = {
     ...Object.fromEntries(form),
         tags: form.getAll("tags").map(Number),
@@ -22,19 +22,20 @@ export async function sendProductForm(form: FormData): Promise<ActionState<Produ
             image => JSON.parse(String(image))
         ),
     };
+    console.log(data);
 
-    return evaluateSchema("product",data,productSchema)
+    return submitCatalogForm("product",data,productSchema)
 }
 
 
-export async function sendForm<K extends WritableCatalog>(type:K,form: FormData): Promise<ActionState<CatalogMap[K]>>{
+export async function sendForm<K extends WritableCatalog>(type:K,form: FormData): Promise<ActionState<CatalogMutationMap[K]>>{
     const data = Object.fromEntries(form);
     console.log(data);
     const schema = catalogSchemas[type];
-    return evaluateSchema(type,data,schema)
+    return submitCatalogForm(type,data,schema)
 }
 
-export async function evaluateSchema<K extends WritableCatalog>(type:K,data:any, schema: z.ZodType<BasicSchema>): Promise<ActionState<CatalogMap[K]>>{
+async function submitCatalogForm<K extends WritableCatalog>(type:K,data:unknown, schema: z.ZodType<BasicSchema>): Promise<ActionState<CatalogMutationMap[K]>>{
     const result = schema.safeParse(data);
     let parsed = result.data!;
     let id = parsed?.id;    

@@ -8,7 +8,8 @@ import { TextAreaInput } from "@/app/components/form/text-area-input";
 import { Category, Product, Tag } from "@el-arca/shared/types/product";
 import { useState } from "react";
 import { SubmitEvent} from 'react';
-import { sendForm, sendProductForm } from "../../actions";
+import { sendProductForm } from "../../actions";
+import { FieldErrors } from "@el-arca/shared/types/api";
 
 export function ProductForm({data, categories, tags}:{data?:Product, categories: Category[], tags: Tag[]}){
     let [images, setImages] = useState<ProductImage[]>(data?.images.map( img => {
@@ -17,9 +18,11 @@ export function ProductForm({data, categories, tags}:{data?:Product, categories:
             image: img,
             id: img.id!
         }}) ?? []);
+    const [errors, setErrors] = useState<FieldErrors>({});
     let [pills, setPills] = useState<Tag[]>(data?.tags ?? []);
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>){
         event.preventDefault();
+        let errors
         let form = new FormData(event.currentTarget);
         images.forEach( (img, index) => {
             form.append(`images`, JSON.stringify({
@@ -38,6 +41,9 @@ export function ProductForm({data, categories, tags}:{data?:Product, categories:
         
         let product = await sendProductForm(form);
         console.log(product);
+        if(product.status =='error' && product.errors){
+            setErrors(product.errors)
+        }
 
 
         // upload product
@@ -50,25 +56,25 @@ export function ProductForm({data, categories, tags}:{data?:Product, categories:
         <form className="h-full justify-around flex flex-col px-4" onSubmit={handleSubmit}>
             <div className="flex items-stretch gap-4 mb-2">
                 <div className="w-1/3 flex flex-col gap-2">
-                    <BaseInput label="id" name="id" defaultValue={data?.id} type="hidden"></BaseInput>
-                    <BaseInput label="nombre" name="name" defaultValue={data?.name}></BaseInput>
-                    <BaseInput label="Precio base" name="basePrice" defaultValue={data?.basePrice} type="number"></BaseInput>
-                    <BaseInput label="Cantidad minima" name="minimumQuantity" defaultValue={data?.minimumQuantity}  type="number"></BaseInput>
+                    <BaseInput required={true}  label="id" name="id" defaultValue={data?.id} type="hidden"></BaseInput>
+                    <BaseInput required={true} errors={errors?.["name"]} label="nombre" name="name" defaultValue={data?.name}></BaseInput>
+                    <BaseInput required={true} errors={errors?.["basePrice"]} label="Precio base" name="basePrice" defaultValue={data?.basePrice} type="number"></BaseInput>
+                    <BaseInput required={true} errors={errors?.["minimumQuantity"]} label="Cantidad minima" name="minimumQuantity" defaultValue={data?.minimumQuantity}  type="number"></BaseInput>
                     <div className="flex  items-center gap-2 ">
                         <SwitchCheck label="Activo" name="active" checked={data?.active}></SwitchCheck>
                     </div>
-                    <SelectInput data={categories} name="category" selected={data?.category.id} label="Categoría" getLabel={(elem:Category)=> elem.name}></SelectInput>
+                    <SelectInput required={true} data={categories} name="category" selected={data?.category.id} label="Categoría" getLabel={(elem:Category)=> elem.name}></SelectInput>
                     <div className="grid grid-cols-2 gap-2">
-                        <BaseInput defaultValue={data?.dimensions.width} type="number" label="Largo" name="width" placeholder="20 cm"></BaseInput>
-                        <BaseInput defaultValue={data?.dimensions.height} type="number" label="Alto" name="height" placeholder="20 cm"></BaseInput>
-                        <BaseInput defaultValue={data?.dimensions.depth} type="number" label="Fondo" name="depth" placeholder="20 cm"></BaseInput>
-                        <SelectInput data={[{name:'cm', id:"cm"}, {name:'m', id:"m"}]} selected={data?.dimensions.unit ?? undefined} name="unit" label="Unidad" getLabel={(elem:{id:number | string, name:string})=> elem.name}></SelectInput>
+                        <BaseInput errors={errors?.["width"]} required={true} defaultValue={data?.dimensions.width} type="number" label="Largo" name="width" placeholder="20 cm"></BaseInput>
+                        <BaseInput errors={errors?.["height"]} required={true} defaultValue={data?.dimensions.height} type="number" label="Alto" name="height" placeholder="20 cm"></BaseInput>
+                        <BaseInput errors={errors?.["depth"]} required={true} defaultValue={data?.dimensions.depth} type="number" label="Fondo" name="depth" placeholder="20 cm"></BaseInput>
+                        <SelectInput errors={errors?.["unit"]} required={true} data={[{name:'cm', id:"cm"}, {name:'m', id:"m"}]} selected={data?.dimensions.unit ?? undefined} name="unit" label="Unidad" getLabel={(elem:{id:number | string, name:string})=> elem.name}></SelectInput>
                     </div>
                     <SelectPillInput data={tags} name="" pills={pills} setPills={setPills} label="Etiquetas" getLabel={(elem:Category)=> elem.name}></SelectPillInput>
                 </div>
                 <div className="relative min-w-0 flex-1">
                     <div className="absolute inset-0">
-                        <MultiImageInput images={images} onChange={setImages}></MultiImageInput>
+                        <MultiImageInput errors={errors?.["images"]} images={images} onChange={setImages}></MultiImageInput>
                     </div>
                 </div>
             </div>

@@ -3,7 +3,7 @@
 import { useState, useId, type ComponentProps } from "react";
 import { FiLock } from "react-icons/fi";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa6";
-import  InputErrors  from "./input-errors"
+import  InputErrors  from "../form/input-errors"
 type PasswordInputProps = Omit<ComponentProps<"input">, "type"> & {
   label?: string;
   errors?: string[];

@@ -15,7 +15,6 @@ export async function listAll() {
 
 export async function list(query: BasicListQuery): Promise<PagginationResponse<Category>> {
   let res = await categoryRepository.findManyPagination(query);
-  console.log(res);
   return res
 }
 
@@ -25,7 +24,6 @@ export async function create(raw: CatalogSchema): Promise<Category>{
 }
 
 export async function doDelete(id: string): Promise<boolean>{
-  console.log(id);
   if(! id || isNaN(id as unknown as number))
         throw new BadRequestError("Error en formulario", { id: ["Elemento requerido"]})
   let res = await categoryRepository.doDelete(parseInt(id));

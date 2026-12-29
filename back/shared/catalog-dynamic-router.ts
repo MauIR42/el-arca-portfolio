@@ -4,46 +4,66 @@ import express from "express";
 import { authorize } from "@/middleware/authorizer";
 import { validateQuery } from "@/middleware/query-validator";
 import type { tagTable } from "@/db/schema";
-import type { AnyPgTable, PgTableWithColumns } from "drizzle-orm/pg-core";
+import type { AnyPgColumn, AnyPgTable, PgTableWithColumns } from "drizzle-orm/pg-core";
 import type { TableConfig } from "drizzle-orm";
+import { GenericRepositoryBuilder, type RepositoryTable } from "@/paths/generic/generic.repository";
+import { GenericControllerBuilder } from "@/paths/generic/generic.controller";
+import { GenericServiceBuilder } from "@/paths/generic/generic.service";
+// import type { repositoryOptions } from "@/paths/contact/contact.schemas";
 
-type CatalogController = {
-  list: RequestHandler;
-  create: RequestHandler;
-  update: RequestHandler;
-  remove: RequestHandler;
-};
 
-type CatalogConfig = {
-  controller: CatalogController;
+export type CatalogConfig<T extends RepositoryTable > = {
+  controller?: GenericControllerBuilder<T>;
   createSchema: z.ZodType;
   updateSchema: z.ZodType;
+  queryList: z.ZodType;
   permissions: {
     read: string;
     create: string;
     update: string;
     delete: string;
   };
-  // table: AnyPgTable
+  table: T,
+  service?: GenericServiceBuilder<T>,
+  repository?: GenericRepositoryBuilder<T>
 };
 
-export function createCatalogRouter(config: CatalogConfig) {
+
+
+export function createCatalogRouter<T extends RepositoryTable>(config: CatalogConfig<T>) {
   const router = express.Router();
 
-  const { controller, permissions } = config;
+  let { controller, permissions, table, service, repository  } = config;
+
+  if(!controller){
+    console.log("no está, se crea dinamicamente")
+    repository ??= new GenericRepositoryBuilder(table)
+    service ??= new GenericServiceBuilder(repository)
+    controller = new GenericControllerBuilder(service)
+    console.log(controller)
+    console.log(service)
+  }
+
+
+
 
   router.get(
     "/all",
-    authorize([permissions.read]),
-    controller.list
+    controller!.list
   );
+
+  router.get("/", controller.pagList);
+
+  router.get("/admin/", authorize([permissions.read]), 
+  validateQuery(config.queryList) , 
+  controller.PagAdminList);
 
   router.post(
     "/",
     authorize([permissions.create]),
     express.json(),
     validateQuery(config.createSchema, "body"),
-    controller.create
+    controller!.create
   );
 
   router.patch(
@@ -51,13 +71,13 @@ export function createCatalogRouter(config: CatalogConfig) {
     authorize([permissions.update]),
     express.json(),
     validateQuery(config.updateSchema, "body"),
-    controller.update
-  );
+    controller!.patch
+  );  
 
   router.delete(
     "/:id",
     authorize([permissions.delete]),
-    controller.remove
+    controller!.doDelete
   );
 
   return router;

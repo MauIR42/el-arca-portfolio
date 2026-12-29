@@ -15,7 +15,6 @@ const orderBy: OrderByDict  = {
 }
 
 export function findMany(options: BasicListQuery){
-    console.log("new request");
     let {sort, direction} = options;
     const conditions = buildConditions(options);
     const main = db.select({id:tagTable.id, name:tagTable.name, slug:tagTable.slug, active: tagTable.active})

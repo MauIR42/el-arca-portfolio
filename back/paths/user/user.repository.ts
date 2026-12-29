@@ -13,7 +13,6 @@ export async function create(user: UserQuery) {
     [userInstance] = await tx.insert(UserTable).values({...user, passwordHash}).onConflictDoNothing({
     target: UserTable.email,
   }).returning({id: UserTable.id, email: UserTable.email, name: UserTable.name});
-  console.log(userInstance)
   if(! userInstance ){
     return null;
   }

@@ -2,12 +2,18 @@ import { PagginationResponse } from "@el-arca/shared/types/common";
 import { QueryParams } from "../types/query-params";
 import { apiDelete, apiFetchData, apiPatch, apiPost, generateQueryParams } from "./api-connection";
 import { BasicSchema, CatalogSchema } from "@el-arca/shared/schemas/common";
-import { Category, Product, Tag } from "@el-arca/shared/types/product";
+import { Category, Product, ProductResponse, Tag } from "@el-arca/shared/types/product";
 
 export type CatalogMap = {
     tag: Tag;
     category: Category;
     product: Product;
+};
+
+export type CatalogMutationMap = {
+    tag: Tag;
+    category: Category;
+    product: ProductResponse;
 };
 
 type PaginatedCatalog = Extract<CatalogType, "tag" | "category" | "product">;
@@ -29,11 +35,11 @@ export async function getById<K extends PaginatedCatalog>(type: K, id:number  ) 
 }
 
 export async function patch<K extends WritableCatalog>(type: K, id:number, form: BasicSchema) {
-    return apiPatch<CatalogMap[K]>(`/api/v1/${type}/${id}`, form, {authenticated: true});
+    return apiPatch<CatalogMutationMap[K]>(`/api/v1/${type}/${id}`, form, {authenticated: true});
 }
 
 export async function create<K extends WritableCatalog>(type: K,form: BasicSchema) {
-    return apiPost<CatalogMap[K]>(`/api/v1/${type}/`, form, {authenticated: true});
+    return apiPost<CatalogMutationMap[K]>(`/api/v1/${type}/`, form, {authenticated: true});
 }
 
 export async function deleteE<K extends WritableCatalog>(type: K,id: number){

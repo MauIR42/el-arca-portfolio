@@ -1,3 +1,4 @@
+import InputErrors from "./input-errors"
 
 export type inputProps = {
     defaultValue? : string | number, 
@@ -8,11 +9,13 @@ export type inputProps = {
     required?: boolean,
     hidden?: boolean,
     className?: string
-    placeholder?: string
+    placeholder?: string,
+    errors?: string[] | undefined
 }
 
-export function BaseInput({hidden=false, defaultValue, name, disabled=false, label, type='text', required=false, placeholder}: inputProps){
-    return( <div className="flex justify-center items-center gap-2">
+export function BaseInput({hidden=false, defaultValue, name, disabled=false, label, type='text', required=false, placeholder, errors=undefined}: inputProps){
+    return( <>
+    <div className="flex justify-center items-center gap-2">
         {type != 'hidden' && <label htmlFor={name} className="w-24 inline-block text-gray-700 text-sm">{label}:</label>}
         <input
         name={name}
@@ -26,5 +29,7 @@ export function BaseInput({hidden=false, defaultValue, name, disabled=false, lab
         hidden={hidden}
         placeholder={placeholder ?? `Ingresa el ${label}`}
         />
-    </div>)
+    </div>
+    <InputErrors error={errors}></InputErrors>
+    </>)
 }

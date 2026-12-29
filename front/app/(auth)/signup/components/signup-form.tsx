@@ -6,7 +6,7 @@ import { PasswordInput } from "../../../components/ui/password-input";
 import { signUpUser } from "../actions";
 import { HiOutlinePhone } from "react-icons/hi2";
 import clsx from "clsx";
-import InputError from "@/app/components/ui/input-errors";
+import InputError from "@/app/components/form/input-errors";
 
 export function SignUpForm(){
     const [state, formAction, pending] = useActionState(

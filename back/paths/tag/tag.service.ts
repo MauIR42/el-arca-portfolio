@@ -26,7 +26,6 @@ export async function create(raw: CatalogSchema): Promise<Tag>{
 }
 
 export async function doDelete(id: string): Promise<boolean>{
-  console.log(id);
   if(! id || isNaN(id as unknown as number))
         throw new BadRequestError("Error en formulario", { id: ["Elemento requerido"]})
   let res = await tagRepository.doDelete(parseInt(id));

@@ -13,7 +13,6 @@ export async function auth(username: string, password: string): Promise<UserAuth
   let permissions: any[] = [];
   let roles  = user.roles.map( (role) => {
     permissions = permissions.concat(role.permissions.map(perm => perm.name));
-    console.log(permissions)
     return {id:role.id, name:role.name};
   });
   let userParsed = {

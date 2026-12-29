@@ -4,9 +4,7 @@ import { z } from "zod";
 export function validateQuery(schema: z.ZodTypeAny, type: 'query' | 'body' = 'query'): RequestHandler {
   return (req, res, next) => {
     let unparsed = type == 'query' ? req.query : req.body;
-    console.log(unparsed)
     const result = schema.safeParse(unparsed);
-    console.log(result.success)
     if (!result.success) {
       res.status(400).json({
         message: "Invalid query parameters",

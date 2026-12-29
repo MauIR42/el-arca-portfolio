@@ -9,17 +9,17 @@ export const productSchema = baseSchema.extend({
     depth: z.optional(z.coerce.number()),
     unit: z.literal(["cm","m","mm","inch","ft"]).default("cm"),
     // }),
-    minimumQuantity: z.coerce.number().min(1),
-    basePrice: z.coerce.number().min(1),
+    minimumQuantity: z.coerce.number().min(1, "Debe ser al menos un producto"),
+    basePrice: z.coerce.number().min(1, "El precio debe ser más que 0"),
     description: z.string(),
     tags: z.array(z.coerce.number()),
     images: z.array(z.object({
         name: z.string().regex(/\.(jpg|jpeg|png|webp)$/i,"Formato de imagen no permitido"),
-        width: z.string(),
-        height: z.string(),
+        width: z.coerce.number(),
+        height: z.coerce.number(),
         order: z.coerce.number(),
-        size: z.number()
-    })),
+        size: z.coerce.number()
+    })).min(1, "Debe haber al menos una imagen"),
     category: z.coerce.number().min(1)
 }).transform(({width,height,depth,unit,...all})=>({
     ...all,

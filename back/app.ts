@@ -3,7 +3,7 @@ import 'dotenv/config';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { productRouter } from './paths/product/product.routes.ts';
 import { tagRouter } from './paths/tag/tag.routes.ts';
-import { categoryRouter } from './paths/category/category.routes.ts';
+import { categoryConfig, categoryRouter } from './paths/category/category.routes.ts';
 import { contactRouter } from './paths/contact/contact.routes.ts';
 import { authRouter } from './paths/auth/auth.routes.ts';
 import session from 'express-session';
@@ -11,6 +11,7 @@ import connectPgSimple from 'connect-pg-simple';
 import pg from 'pg';
 import { userRouter } from './paths/user/user.routes.ts';
 import { errorHandler } from './middleware/error-handler.ts';
+import { createCatalogRouter } from './shared/catalog-dynamic-router.ts';
 
  
 const { Pool } = pg;
@@ -54,7 +55,8 @@ app.use(session({
 }))
 
 app.use("/api/v1/product", productRouter);
-app.use("/api/v1/category", categoryRouter);
+// app.use("/api/v1/category", categoryRouter);
+app.use("/api/v1/category", createCatalogRouter(categoryConfig));
 app.use("/api/v1/tag", tagRouter);
 app.use("/api/v1/contact", contactRouter);
 app.use("/api/v1/auth", authRouter);

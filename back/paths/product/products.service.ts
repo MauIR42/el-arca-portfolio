@@ -10,8 +10,6 @@ import { Storage } from "@/utils/cloud/aws";
 
 
 export function mapUser( product: DBRawProduct): Product{
-  console.log(product)
-  console.log(product.images)
   return ({
     ...product,
     images: product.images.map(({ id, sortOrder, altText, media }: any) => ({
@@ -69,7 +67,6 @@ export async function create(raw: ProductSchema): Promise<ProductResponse>{
 }
 
 export async function doDelete(id: string): Promise<boolean>{
-  console.log(id);
   if(! id || isNaN(id as unknown as number))
         throw new BadRequestError("Error en formulario", { id: ["Elemento requerido"]})
   let res = await productsRepository.doDelete(parseInt(id));
