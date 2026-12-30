@@ -1,0 +1,131 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "6d5dd4d2-7475-42be-b134-1ca8929284c5",
+  "prevIds": [
+    "a0ec3bfc-ef49-44ca-b00b-9bc8710587dd"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "material",
+        "active"
+      ],
+      "writes": [
+        "s|colprop|public.material.active.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.material",
+        "n|sch|public",
+        "n|col|public.material.active"
+      ],
+      "sqlHash": "17a7bcb63dcf8cd2"
+    },
+    {
+      "statementType": "recreate_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "product_image"
+      ],
+      "writes": [
+        "s|fk|public.product_image.product_image_product_id_product_id_fkey",
+        "n|fk|public.product_image.product_image_product_id_product_id_fkey",
+        "e|fk|public.product_image.product_image_product_id_product_id_fkey",
+        "n|con|public.product_image.product_image_product_id_product_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.product_image",
+        "n|sch|public",
+        "n|tbl|public.product",
+        "n|sch|public",
+        "n|col|public.product_image.product_id",
+        "n|col|public.product.id",
+        "e|uniqueness|public.product.id"
+      ],
+      "sqlHash": "588f3fa7ae047506"
+    },
+    {
+      "statementType": "recreate_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "product_material"
+      ],
+      "writes": [
+        "s|fk|public.product_material.product_material_product_id_product_id_fkey",
+        "n|fk|public.product_material.product_material_product_id_product_id_fkey",
+        "e|fk|public.product_material.product_material_product_id_product_id_fkey",
+        "n|con|public.product_material.product_material_product_id_product_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.product_material",
+        "n|sch|public",
+        "n|tbl|public.product",
+        "n|sch|public",
+        "n|col|public.product_material.product_id",
+        "n|col|public.product.id",
+        "e|uniqueness|public.product.id"
+      ],
+      "sqlHash": "ca2c03d7a56272de"
+    },
+    {
+      "statementType": "recreate_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "product_tag"
+      ],
+      "writes": [
+        "s|fk|public.product_tag.product_tag_product_id_product_id_fkey",
+        "n|fk|public.product_tag.product_tag_product_id_product_id_fkey",
+        "e|fk|public.product_tag.product_tag_product_id_product_id_fkey",
+        "n|con|public.product_tag.product_tag_product_id_product_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.product_tag",
+        "n|sch|public",
+        "n|tbl|public.product",
+        "n|sch|public",
+        "n|col|public.product_tag.product_id",
+        "n|col|public.product.id",
+        "e|uniqueness|public.product.id"
+      ],
+      "sqlHash": "84dae24b21c3ac48"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"material\",\"active\"]",
+      "set": {
+        "notNull": true
+      }
+    },
+    {
+      "op": "alter",
+      "key": "fks\u0000[\"public\",\"product_image\",\"product_image_product_id_product_id_fkey\"]",
+      "set": {
+        "onDelete": "CASCADE"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "fks\u0000[\"public\",\"product_material\",\"product_material_product_id_product_id_fkey\"]",
+      "set": {
+        "onDelete": "CASCADE"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "fks\u0000[\"public\",\"product_tag\",\"product_tag_product_id_product_id_fkey\"]",
+      "set": {
+        "onDelete": "CASCADE"
+      }
+    }
+  ]
+}

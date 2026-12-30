@@ -1,0 +1,1 @@
+ALTER TABLE "product_image" DROP CONSTRAINT "product_image_media_id_media_id_fkey", ADD CONSTRAINT "product_image_media_id_media_id_fkey" FOREIGN KEY ("media_id") REFERENCES "media"("id") ON DELETE CASCADE;

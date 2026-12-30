@@ -5,13 +5,15 @@ import { SelectInput } from "@/app/components/form/select-input";
 import { SelectPillInput } from "@/app/components/form/select-pill-input";
 import { SwitchCheck } from "@/app/components/form/switch-check";
 import { TextAreaInput } from "@/app/components/form/text-area-input";
-import { Category, Product, Tag } from "@el-arca/shared/types/product";
+import { Category, Material, Product, Tag } from "@el-arca/shared/types/product";
 import { useState } from "react";
 import { SubmitEvent} from 'react';
 import { sendProductForm } from "../../actions";
 import { FieldErrors } from "@el-arca/shared/types/api";
+import { uploadFile } from "@/app/lib/client-apis";
+// import { uploadFile } from "@/app/lib/api-connection";
 
-export function ProductForm({data, categories, tags}:{data?:Product, categories: Category[], tags: Tag[]}){
+export function ProductForm({data, categories, tags, materials}:{data?:Product, categories: Category[], tags: Tag[], materials: Material[]}){
     let [images, setImages] = useState<ProductImage[]>(data?.images.map( img => {
         return {
             type: 'existing',
@@ -20,9 +22,9 @@ export function ProductForm({data, categories, tags}:{data?:Product, categories:
         }}) ?? []);
     const [errors, setErrors] = useState<FieldErrors>({});
     let [pills, setPills] = useState<Tag[]>(data?.tags ?? []);
+    let [activeMaterials, setMaterials] = useState<Material[]>(data?.materials ?? []);
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>){
         event.preventDefault();
-        let errors
         let form = new FormData(event.currentTarget);
         images.forEach( (img, index) => {
             form.append(`images`, JSON.stringify({
@@ -34,16 +36,22 @@ export function ProductForm({data, categories, tags}:{data?:Product, categories:
                 id: img.image.id
             }));
         })
-        pills.forEach( pill => {
-            form.append("tags", String(pill.id))
-        })
         
         
         let product = await sendProductForm(form);
         console.log(product);
         if(product.status =='error' && product.errors){
             setErrors(product.errors)
+            return;
         }
+
+        let newImages = images.filter( img => img.type == 'new')
+
+        if(product.status == 'success'){
+            await Promise.all(product.data.images.map( (url, idx) => uploadFile(url,newImages[idx].file)))
+        }
+
+
 
 
         // upload product
@@ -63,14 +71,15 @@ export function ProductForm({data, categories, tags}:{data?:Product, categories:
                     <div className="flex  items-center gap-2 ">
                         <SwitchCheck label="Activo" name="active" checked={data?.active}></SwitchCheck>
                     </div>
-                    <SelectInput required={true} data={categories} name="category" selected={data?.category.id} label="Categoría" getLabel={(elem:Category)=> elem.name}></SelectInput>
+                    <SelectInput errors={errors?.["category"]} required={true} data={categories} name="category" selected={data?.category.id} label="Categoría" getLabel={(elem:Category)=> elem.name}></SelectInput>
+                    <SelectPillInput errors={errors?.["materials"]} required={true} data={materials} pills={activeMaterials} setPills={setMaterials} name="materials"  label="Material" getLabel={(elem:Material)=> elem.name}></SelectPillInput>
                     <div className="grid grid-cols-2 gap-2">
                         <BaseInput errors={errors?.["width"]} required={true} defaultValue={data?.dimensions.width} type="number" label="Largo" name="width" placeholder="20 cm"></BaseInput>
                         <BaseInput errors={errors?.["height"]} required={true} defaultValue={data?.dimensions.height} type="number" label="Alto" name="height" placeholder="20 cm"></BaseInput>
                         <BaseInput errors={errors?.["depth"]} required={true} defaultValue={data?.dimensions.depth} type="number" label="Fondo" name="depth" placeholder="20 cm"></BaseInput>
                         <SelectInput errors={errors?.["unit"]} required={true} data={[{name:'cm', id:"cm"}, {name:'m', id:"m"}]} selected={data?.dimensions.unit ?? undefined} name="unit" label="Unidad" getLabel={(elem:{id:number | string, name:string})=> elem.name}></SelectInput>
                     </div>
-                    <SelectPillInput data={tags} name="" pills={pills} setPills={setPills} label="Etiquetas" getLabel={(elem:Category)=> elem.name}></SelectPillInput>
+                    <SelectPillInput data={tags} errors={errors?.["tags"]} name="tags" pills={pills} setPills={setPills} label="Etiquetas" getLabel={(elem:Category)=> elem.name}></SelectPillInput>
                 </div>
                 <div className="relative min-w-0 flex-1">
                     <div className="absolute inset-0">

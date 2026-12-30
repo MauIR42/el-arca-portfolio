@@ -5,6 +5,7 @@ import { GiWoodBeam } from "react-icons/gi";
 import { MdCategory } from "react-icons/md";
 import Image from "next/image";
 import { IconLink } from "./icon-link";
+import { SiMaterialdesignicons } from "react-icons/si";
 
 
 
@@ -13,7 +14,8 @@ export default async function CatalogBar({className}: {className: string}){
         'tag',
         'category',
         'product',
-        'user'
+        'user',
+        'material'
     ];
     const catalogs = await hasPermissions(allCatalogs, 'read');
     return <aside className={className + " bg-white p-5 px-3"}>
@@ -29,6 +31,7 @@ export default async function CatalogBar({className}: {className: string}){
             {catalogs.includes("category") && <IconLink lref="category" text="Categorias"><MdCategory className=" w-6 h-6  " ></MdCategory></IconLink>}
             {catalogs.includes("product") && <IconLink lref="product" text="Productos"><GiWoodBeam className=" w-6 h-6  " ></GiWoodBeam></IconLink>}
             {catalogs.includes("user") && <IconLink lref="user" text="Usuarios"><TbUser className=" w-6 h-6  " ></TbUser></IconLink>}
+            {catalogs.includes("material") && <IconLink lref="material" text="Materiales"><SiMaterialdesignicons className=" w-6 h-6  " ></SiMaterialdesignicons></IconLink>}
         </div>
         
     </aside>

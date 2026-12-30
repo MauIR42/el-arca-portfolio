@@ -18,7 +18,7 @@ export type TableColumn<T extends { id: number }> =
   ColumnDef<typeof features, T>;
 
 
-export default function Table<T extends {id:number}>({keyTable,columns,data}: {keyTable:string, columns:Array<ColumnDef<typeof features, T>>, data:T[]}) {
+export default function Table<T extends {id:number}>({keyTable,columns,data}: {keyTable:string, columns:Array<TableColumn<T>>, data:T[]}) {
   const table = useTable({
     key: keyTable,
     features,

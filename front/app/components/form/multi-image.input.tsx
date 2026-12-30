@@ -36,7 +36,7 @@ export function ImagePreview({images, onRemove}: {images:ProductImage[], onRemov
 
     return (
     <div className="h-full flex w-full py-2">
-        <div className="bg-[#FFF5F7] p-2 h-ful w-3/4 overflow-hidden rounded-xl relative ">
+        <div className="bg-[#FFF5F7] p-2 h-full w-3/4 overflow-hidden rounded-xl relative">
             {selectedImage ? <Image src={selectedImage.image.url} 
                 alt={selectedImage.image.name}
                 width={selectedImage.image.width}
@@ -45,7 +45,7 @@ export function ImagePreview({images, onRemove}: {images:ProductImage[], onRemov
             /> : <h1>No hay imagenes por mostrar</h1>}
         </div>
         <div className="mx-2 bg-[#FFF5F7] embla relative flex items-center flex-col w-1/4 h-full w-1/3 min-w-0">
-            <div className="embla__viewport  h-full min-w-0 flex-1 " ref={emblaRef}>
+            <div className="embla__viewport min-h-0 min-w-0 flex-1" ref={emblaRef}>
                 <div className="embla__container embla__container--vertical py-2 h-full gap-2">
                 {images.map((image, index) => (
                     <div className="relative" key={image.id}>
@@ -130,11 +130,11 @@ export function MultiImageInput({images, onChange, errors = undefined}: {images:
         <input {...getInputProps()} />
         
         {images.length ? 
-            <div className=" grow relative">
+            <div className="relative min-h-0 flex-1">
                 <ImagePreview images={images} onRemove={onRemove}></ImagePreview>
             </div>
         : 
-            <div className="grow flex justify-center items-center text-gray-400 ">
+            <div className="min-h-0 flex-1 flex justify-center items-center text-gray-400">
                 {isDragActive ? <p>Suelta aquí las imagenes ...</p> : 
                 <div className="flex flex-col items-center">
                     <MdDriveFolderUpload className="w-12 h-12 text-primary"></MdDriveFolderUpload>
@@ -145,7 +145,11 @@ export function MultiImageInput({images, onChange, errors = undefined}: {images:
                 }
             </div>
         }
-        <InputErrors error={errors}></InputErrors>
+        {errors?.length ? (
+            <div className="flex shrink-0 flex-col">
+                <InputErrors error={errors} />
+            </div>
+        ) : null}
         
     </div>)
     

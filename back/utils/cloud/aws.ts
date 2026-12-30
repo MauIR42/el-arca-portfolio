@@ -12,6 +12,7 @@ export class Storage extends StorageBase {
         this.connection = new S3Client({
             region: "auto",
             endpoint: this.endpoint,
+            requestChecksumCalculation: "WHEN_REQUIRED",
             credentials: {
                 accessKeyId: access,
                 secretAccessKey: secret,
@@ -29,6 +30,7 @@ export class Storage extends StorageBase {
     }
 
     async putPresign(bucket: string, key: string, contentType: string): Promise<string> {
+        console.log(bucket)
         return getSignedUrl(
             this.connection,
             new PutObjectCommand({

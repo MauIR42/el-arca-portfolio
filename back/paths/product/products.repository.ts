@@ -1,8 +1,8 @@
 import { db } from "@/db/client"
-import { categoryTable, mediaTable, productImageTable, productTable, productTagsTable, tagTable, UserTable } from "@/db/schema"
+import { categoryTable, mediaTable, productImageTable, productMaterialTable, productTable, productTagsTable, tagTable, UserTable } from "@/db/schema"
 import { and, asc, eq, exists, gte, ilike, inArray, lte, or, sql } from "drizzle-orm"
 import type { ProductListQuery } from "./product.schemas";
-import type { ProductSchema } from "@el-arca/shared/schemas/product";
+import type { ProductFormattedSchema, ProductSchema } from "@el-arca/shared/schemas/product";
 import type { BaseProduct, Product } from "@el-arca/shared/types/product";
 import "dotenv/config";
 import { randomUUID } from "node:crypto";
@@ -50,6 +50,9 @@ const [items, totalItems] = await Promise.all([
                 }
             }
         },
+        materials: {
+            columns: {id: true, name:true, active:true}
+        }
     },
     orderBy: { id: "asc" as const },
     limit,
@@ -120,6 +123,9 @@ export async function findById(id: number){
                     }
                 }
             },
+            materials: {
+                columns: {id: true, name: true, active:true}
+            }
         }
     })
     return obj;
@@ -132,7 +138,8 @@ const contentTypes: Record<string,string> = {
     'webp': "image/webp"
 }
 
-export async function create(original: ProductSchema): Promise<BaseProduct | null>{
+export async function create(original: ProductFormattedSchema): Promise<BaseProduct | null>{
+    console.log(original)
     let {name, active, dimensions, minimumQuantity, basePrice, description, category:categoryId } = original;
     let rawProduct: rawProduct = {name, active, dimensions, minimumQuantity, basePrice, description, categoryId }
     return await db.transaction(async (tx) => {
@@ -141,19 +148,23 @@ export async function create(original: ProductSchema): Promise<BaseProduct | nul
             return null
         let {id:productId} = product;
         await tx.insert(productTagsTable).values(original.tags.map( tagId => ({productId, tagId}))).returning()
-        let medias = await tx.insert(mediaTable).values(original.images.map( img => {
-            let [originalFilename,extension] = img.name.split(".");
-            let contentType = contentTypes[extension];
-            return {
-            bucket:process.env.UNPROCESSED_BUCKET!,
-            objectKey:String(randomUUID()),
-            contentType,
-            sizeBytes: img.size,
-            originalFilename,
-            width: Number(img.width),
-            height: Number(img.height)
-            }
-        })).returning();
+        await tx.insert(productMaterialTable).values(original.materials.map( materialId => ({productId, materialId}))).returning()
+        let medias = await tx.insert(mediaTable).values(
+            original.images.map( img => {
+                let [originalFilename,extension] = img.name.split(".");
+                let contentType = contentTypes[extension];
+                return {
+                bucket:process.env.UNPROCESSED_BUCKET!,
+                objectKey:String(randomUUID()),
+                contentType,
+                sizeBytes: BigInt(img.size),
+                originalFilename,
+                width: Number(img.width),
+                height: Number(img.height)
+                }
+            })
+        ).returning();
+
         await tx.insert(productImageTable).values(medias.map( (m,idx) => ({
             sortOrder: original.images[idx].order,
             altText: original.images[idx].name.split(".")?.[0] ?? '',

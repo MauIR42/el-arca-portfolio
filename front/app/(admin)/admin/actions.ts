@@ -11,16 +11,20 @@ import z from "zod";
 const catalogSchemas : Record<WritableCatalog,z.ZodType<BasicSchema>> = {
     'category': catalogSchema,
     'tag': catalogSchema,
-    'product': productSchema
+    'product': productSchema,
+    'material': baseSchema
 }
 
 export async function sendProductForm(form: FormData): Promise<ActionState<ProductResponse>>{
+    console.log(form.getAll("materials"))
+    console.log(form.getAll("tags"))
     const data = {
     ...Object.fromEntries(form),
         tags: form.getAll("tags").map(Number),
         images: form.getAll("images").map(
             image => JSON.parse(String(image))
         ),
+        materials: form.getAll("materials").map(Number)
     };
     console.log(data);
 

@@ -17,8 +17,6 @@ export class GenericControllerBuilder<TTable extends RepositoryTable> {
 
 
     public list = async (_req: Request, res: ApiRes<BaseCatalog[]>) =>{
-        console.log("el service");
-        console.log(this.service)
         const tag = await this.service.listAll();
         res.json(success(tag));
     }

@@ -103,7 +103,6 @@ export function generateQueryParams(params: QueryParams){
 }
 
 async function buildHeaders(options: ApiRequestOptions) {
-    console.log(options)
     const headers = new Headers(options.headers);
 
     headers.set("Accept", "application/json");

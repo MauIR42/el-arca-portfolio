@@ -1,0 +1,4 @@
+ALTER TABLE "material" ALTER COLUMN "active" SET NOT NULL;--> statement-breakpoint
+ALTER TABLE "product_image" DROP CONSTRAINT "product_image_product_id_product_id_fkey", ADD CONSTRAINT "product_image_product_id_product_id_fkey" FOREIGN KEY ("product_id") REFERENCES "product"("id") ON DELETE CASCADE;--> statement-breakpoint
+ALTER TABLE "product_material" DROP CONSTRAINT "product_material_product_id_product_id_fkey", ADD CONSTRAINT "product_material_product_id_product_id_fkey" FOREIGN KEY ("product_id") REFERENCES "product"("id") ON DELETE CASCADE;--> statement-breakpoint
+ALTER TABLE "product_tag" DROP CONSTRAINT "product_tag_product_id_product_id_fkey", ADD CONSTRAINT "product_tag_product_id_product_id_fkey" FOREIGN KEY ("product_id") REFERENCES "product"("id") ON DELETE CASCADE;

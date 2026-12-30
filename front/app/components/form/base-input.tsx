@@ -14,7 +14,7 @@ export type inputProps = {
 }
 
 export function BaseInput({hidden=false, defaultValue, name, disabled=false, label, type='text', required=false, placeholder, errors=undefined}: inputProps){
-    return( <>
+    return( <div className="flex flex-col">
     <div className="flex justify-center items-center gap-2">
         {type != 'hidden' && <label htmlFor={name} className="w-24 inline-block text-gray-700 text-sm">{label}:</label>}
         <input
@@ -31,5 +31,5 @@ export function BaseInput({hidden=false, defaultValue, name, disabled=false, lab
         />
     </div>
     <InputErrors error={errors}></InputErrors>
-    </>)
+    </div>)
 }

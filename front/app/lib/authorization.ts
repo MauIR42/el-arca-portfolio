@@ -21,8 +21,6 @@ export async function hasPermission(
   permission: string
 ): Promise<boolean> {
   const session = await authMe();
-  console.log(session.authenticated)
-  console.log(session.authenticated && session.user.permissions)
   return (
     session.authenticated &&
     session.user.permissions.includes(permission)

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { getCategories } from "@/app/lib/category-api";
 import { getTags } from "@/app/lib/tag-api";
 import { ProductForm } from "../../components/product-form";
-import { getById } from "@/app/lib/common-api";
+import { get, getById } from "@/app/lib/common-api";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -11,10 +11,10 @@ type Props = {
 
 export async function FormLoader({ params }: Props){
     let loaded = await params;
-    let [categories,tags, user] = await Promise.all([getCategories(), getTags(), getById("product",parseInt(loaded.id))]);
-    console.log(user);
+    let [categories,tags, product, materials] = await Promise.all([getCategories(), getTags(), getById("product",parseInt(loaded.id)), get("material")]);
+    // console.log(product);
 
-    return <ProductForm data={user} categories={categories} tags={tags}></ProductForm>
+    return <ProductForm data={product} categories={categories} tags={tags} materials={materials}></ProductForm>
 }
 
 export default function main({ params }: Props){

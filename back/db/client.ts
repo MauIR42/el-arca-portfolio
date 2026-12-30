@@ -3,7 +3,7 @@ import { config } from "dotenv";
 import { Pool } from "pg";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { defineRelations } from "drizzle-orm";
-import { categoryTable, productTable, productTagsTable, tagTable, mediaTable, productImageTable, UserTable, RoleTable, UserRoleTable, PermissionTable, RolePermissionTable } from "./schema";
+import { categoryTable, productTable, productTagsTable, tagTable, mediaTable, productImageTable, UserTable, RoleTable, UserRoleTable, PermissionTable, RolePermissionTable, materialTable, productMaterialTable } from "./schema";
 
 config({ path: fileURLToPath(new URL("../.env", import.meta.url)) });
 
@@ -17,7 +17,7 @@ export const pool = new Pool({
 });
 
 const relations = defineRelations(
-  { categoryTable, productTable, productTagsTable, tagTable, productImageTable, mediaTable, UserTable, RoleTable, UserRoleTable, PermissionTable, RolePermissionTable },
+  { categoryTable, productTable, productTagsTable, tagTable, productImageTable, productMaterialTable, materialTable, mediaTable, UserTable, RoleTable, UserRoleTable, PermissionTable, RolePermissionTable },
   (r) => ({
     productTable: {
       category: r.one.categoryTable({
@@ -33,6 +33,10 @@ const relations = defineRelations(
         from: r.productTable.id,
         to: r.productImageTable.productId,
       }),
+      materials: r.many.materialTable({
+        from: r.productTable.id.through(r.productMaterialTable.productId),
+        to: r.materialTable.id.through(r.productMaterialTable.materialId)
+      })
     },
     productImageTable: {
       media: r.one.mediaTable({

@@ -5,7 +5,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import type { DBRawProduct, Product, ProductResponse } from "@el-arca/shared/types/product";
 import type { PagginationResponse } from "@el-arca/shared/types/common";
 import { BadRequestError } from "@/shared/errors";
-import type { ProductSchema } from "@el-arca/shared/schemas/product";
+import type { ProductFormattedSchema, ProductSchema } from "@el-arca/shared/schemas/product";
 import { Storage } from "@/utils/cloud/aws";
 
 
@@ -54,7 +54,7 @@ export async function getById(id: string |string[]){
   return  mapUser( await productsRepository.findById(Number(id)))
 }
 
-export async function create(raw: ProductSchema): Promise<ProductResponse>{
+export async function create(raw: ProductFormattedSchema): Promise<ProductResponse>{
 
   let product = await productsRepository.create(raw);
   if(!product)

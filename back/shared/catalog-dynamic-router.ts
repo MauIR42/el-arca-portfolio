@@ -36,12 +36,9 @@ export function createCatalogRouter<T extends RepositoryTable>(config: CatalogCo
   let { controller, permissions, table, service, repository  } = config;
 
   if(!controller){
-    console.log("no está, se crea dinamicamente")
     repository ??= new GenericRepositoryBuilder(table)
     service ??= new GenericServiceBuilder(repository)
     controller = new GenericControllerBuilder(service)
-    console.log(controller)
-    console.log(service)
   }
 
 

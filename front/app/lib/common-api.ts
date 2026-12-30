@@ -2,22 +2,24 @@ import { PagginationResponse } from "@el-arca/shared/types/common";
 import { QueryParams } from "../types/query-params";
 import { apiDelete, apiFetchData, apiPatch, apiPost, generateQueryParams } from "./api-connection";
 import { BasicSchema, CatalogSchema } from "@el-arca/shared/schemas/common";
-import { Category, Product, ProductResponse, Tag } from "@el-arca/shared/types/product";
+import { Category, Material, Product, ProductResponse, Tag } from "@el-arca/shared/types/product";
 
 export type CatalogMap = {
     tag: Tag;
     category: Category;
     product: Product;
+    material: Material;
 };
 
 export type CatalogMutationMap = {
     tag: Tag;
     category: Category;
     product: ProductResponse;
+    material: Material;
 };
 
-type PaginatedCatalog = Extract<CatalogType, "tag" | "category" | "product">;
-export type WritableCatalog = Extract<CatalogType, "tag" | "category" | "product">;
+type PaginatedCatalog = Extract<CatalogType, "tag" | "category" | "product" | "material">;
+export type WritableCatalog = Extract<CatalogType, "tag" | "category" | "product" | 'material'>;
 
 export type CatalogType = keyof CatalogMap;
 
@@ -25,6 +27,12 @@ export async function getPaging<K extends PaginatedCatalog>(type: K, params: Que
     const search = generateQueryParams(params);
     let url: `/api/${string}` = search ? `/api/v1/${type}/admin/?${search}` : `/api/v1/${type}/admin/`;
     return apiFetchData<PagginationResponse<CatalogMap[K]>>(url,{authenticated: true});
+}
+
+export async function get<K extends PaginatedCatalog>(type: K, params: QueryParams = {}  ) : Promise<CatalogMap[K][]>{
+    // "use cache";
+    // cacheLife("hours");
+    return apiFetchData<CatalogMap[K][]>(`/api/v1/${type}/all`)
 }
 
 export async function getById<K extends PaginatedCatalog>(type: K, id:number  ) : Promise<CatalogMap[K]>{

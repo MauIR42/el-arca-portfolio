@@ -1,0 +1,44 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "2690b614-16b2-4b3a-8014-ec269d9a8873",
+  "prevIds": [
+    "6d5dd4d2-7475-42be-b134-1ca8929284c5"
+  ],
+  "footprints": [
+    {
+      "statementType": "recreate_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "product_image"
+      ],
+      "writes": [
+        "s|fk|public.product_image.product_image_media_id_media_id_fkey",
+        "n|fk|public.product_image.product_image_media_id_media_id_fkey",
+        "e|fk|public.product_image.product_image_media_id_media_id_fkey",
+        "n|con|public.product_image.product_image_media_id_media_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.product_image",
+        "n|sch|public",
+        "n|tbl|public.media",
+        "n|sch|public",
+        "n|col|public.product_image.media_id",
+        "n|col|public.media.id",
+        "e|uniqueness|public.media.id"
+      ],
+      "sqlHash": "a9a7ff43dc5c4b47"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "fks\u0000[\"public\",\"product_image\",\"product_image_media_id_media_id_fkey\"]",
+      "set": {
+        "onDelete": "CASCADE"
+      }
+    }
+  ]
+}

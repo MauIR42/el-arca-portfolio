@@ -17,7 +17,11 @@ export function CategoryForm(props: FormComponentProps<Category>) {
     return <GenericForm catalog="category" {...props} />;
 }
 
-export function GenericForm({catalog, data, onClose }: {catalog: WritableCatalog,data?: BaseCatalog, onClose: (()=>void)}){
+export function MaterialForm(props: FormComponentProps<Category>) {
+    return <GenericForm catalog="material" hasSlug={false} {...props} />;
+}
+
+export function GenericForm({catalog, data, onClose, hasSlug = false }: {catalog: WritableCatalog,data?: BaseCatalog, onClose: (()=>void), hasSlug?:boolean}){
     let action : 'edit' | 'create'  = data ? 'edit' : 'create';
     let actionProps = {
         edit: {
@@ -65,8 +69,8 @@ export function GenericForm({catalog, data, onClose }: {catalog: WritableCatalog
                         />
                     </div>
                     
-                    <div className="flex justify-center items-center gap-2">
-                        <label htmlFor="name" className="w-24   text-gray-700 text-sm">Nombre (url):</label>
+                    {hasSlug && <div className="flex justify-center items-center gap-2">
+                        <label htmlFor="slug" className="w-24   text-gray-700 text-sm">Nombre (url):</label>
                         <input
                         name="slug"
                         defaultValue={data?.slug ?? ''}
@@ -74,7 +78,7 @@ export function GenericForm({catalog, data, onClose }: {catalog: WritableCatalog
                         border-2 border-gray-200 rounded-xl 
                         focus:border-[#D4516A] focus:outline-none transition-colors"
                         />
-                    </div>
+                    </div> }
                     <div className="flex  items-center gap-2">
                         <SwitchCheck label="Activo" name="active"></SwitchCheck>
                     </div>

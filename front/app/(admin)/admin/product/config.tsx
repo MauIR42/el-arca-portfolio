@@ -1,17 +1,10 @@
-'use client';
-
-import Table, { TableColumn } from "../../components/table";
-import { PagginationResponse } from "@el-arca/shared/types/common";
-import Pagination from "@/app/(main)/gallery/components/paggination";
-import { ActionButtons } from "../../components/table-actions";
-import { handleDelete } from "../../actions";
-import { CategoryForm } from "../../components/generic-form";
 import { Product } from "@el-arca/shared/types/product";
+import { TableColumn } from "../components/table";
 import Image from "next/image";
+import { ActionButtons } from "../components/table-actions";
+import { handleDelete } from "../actions";
 
-export default function ProductTable({paginationData}:{paginationData: PagginationResponse<Product>|undefined}){
-
-    const columns: TableColumn<Product>[] = [
+export const ProductColumns: TableColumn<Product>[] = [
     {
         header: "Imagen",
         enableSorting: false,
@@ -50,12 +43,3 @@ export default function ProductTable({paginationData}:{paginationData: Pagginati
             ),
             enableSorting: false,
         }]
-
-    const data: Product[] = paginationData?.items ?? [];
-
-    return (<div>
-        {/* <Table data={[]} columns={columns}></Table> */}
-        <Table columns={columns} data={data} keyTable="tag-table"></Table>
-        {paginationData && <Pagination totalPages={paginationData.pagination.totalPages}></Pagination>}
-    </div>)
-}

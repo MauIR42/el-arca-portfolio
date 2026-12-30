@@ -2,7 +2,7 @@ import express, { type Express, type Request, type Response } from 'express';
 import 'dotenv/config';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { productRouter } from './paths/product/product.routes.ts';
-import { tagRouter } from './paths/tag/tag.routes.ts';
+import { tagConfig, tagRouter } from './paths/tag/tag.routes.ts';
 import { categoryConfig, categoryRouter } from './paths/category/category.routes.ts';
 import { contactRouter } from './paths/contact/contact.routes.ts';
 import { authRouter } from './paths/auth/auth.routes.ts';
@@ -12,6 +12,7 @@ import pg from 'pg';
 import { userRouter } from './paths/user/user.routes.ts';
 import { errorHandler } from './middleware/error-handler.ts';
 import { createCatalogRouter } from './shared/catalog-dynamic-router.ts';
+import { materialConfig } from './paths/material/material.routes.ts';
 
  
 const { Pool } = pg;
@@ -55,9 +56,9 @@ app.use(session({
 }))
 
 app.use("/api/v1/product", productRouter);
-// app.use("/api/v1/category", categoryRouter);
 app.use("/api/v1/category", createCatalogRouter(categoryConfig));
-app.use("/api/v1/tag", tagRouter);
+app.use("/api/v1/tag", createCatalogRouter(tagConfig));
+app.use("/api/v1/material", createCatalogRouter(materialConfig));
 app.use("/api/v1/contact", contactRouter);
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/user", userRouter);

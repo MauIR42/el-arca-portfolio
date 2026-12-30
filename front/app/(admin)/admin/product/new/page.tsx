@@ -4,10 +4,11 @@ import { Suspense } from "react";
 import { getGalleryFilters } from "@/app/lib/catalog-api";
 import { getCategories } from "@/app/lib/category-api";
 import { getTags } from "@/app/lib/tag-api";
+import { get } from "@/app/lib/common-api";
 
 export async function FormLoader(){
-    let [categories,tags] = await Promise.all([getCategories(), getTags()]);
-    return <ProductForm categories={categories} tags={tags}></ProductForm>
+    let [categories,tags, materials] = await Promise.all([getCategories(), getTags(), get("material")]);
+    return <ProductForm materials={materials} categories={categories} tags={tags}></ProductForm>
 }
 
 

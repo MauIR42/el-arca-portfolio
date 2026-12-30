@@ -23,7 +23,8 @@ export type ProductResponse = Omit<BaseProduct, "images"> & {
 
 export type Product = Omit<BaseProduct, 'categoryId' | 'images'> & {
     tags: Tag[]
-    images: Image[]
+    images: Image[],
+    materials: Material[]
     category: Category
     
 }
@@ -62,6 +63,7 @@ export type ProductMaterial = {
 export type Material = {
     id: number;
     name: string;
+    active: boolean;
 };
 
 export type ProductTag = {
